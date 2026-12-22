@@ -1,0 +1,14 @@
+BROTE: LOS MÉDANOS - Multijugador Local por IP
+==============================================
+Conexión real y directa solo ingresando la IP (puerto 8765) + Apodo en sala.
+
+MODO 1: APK Android (Capacitor) - El anfitrión crea la sala directo desde su celular
+  1. Ejecuta instalar_plugins_android.bat (Windows) o ./instalar_plugins_android.sh (Linux/Termux).
+  2. Compila e instala el APK desde Android Studio.
+  3. Anfitrión: Campaña > Multijugador (IP) > Crear Sala (muestra su IP).
+  4. Amigos (desde otro APK o incluso desde Chrome): escriben la IP y pulsan Unirse.
+
+MODO 2: Desde Navegador sin compilar APK (Termux o PC en la misma red / Hotspot)
+  1. Ejecuta:  python3 servidor_local.py
+  2. Abre en ambos celulares la dirección que muestra (ej: http://192.168.43.1:8765).
+  3. Uno pulsa "Crear Sala" y el otro pulsa "Unirse" (la IP ya viene cargada).
