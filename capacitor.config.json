@@ -1,0 +1,14 @@
+{
+  "appId": "com.losmedanos.brote2d",
+  "appName": "BROTE: LOS MEDANOS",
+  "webDir": ".",
+  "bundledWebRuntime": false,
+  "server": {
+    "androidScheme": "http",
+    "cleartext": true
+  },
+  "android": {
+    "allowMixedContent": true,
+    "backgroundColor": "#050505"
+  }
+}

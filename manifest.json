@@ -1,0 +1,10 @@
+{
+  "name": "BROTE: LOS MÉDANOS",
+  "short_name": "Los Médanos",
+  "start_url": "./index.html",
+  "display": "fullscreen",
+  "orientation": "landscape",
+  "background_color": "#050505",
+  "theme_color": "#050505",
+  "description": "Juego móvil 2D de supervivencia zombie ambientado en Urb. Los Médanos, Ica."
+}
