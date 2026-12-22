@@ -753,9 +753,9 @@ const DEFAULT_CTRLS = {
 let ctrlLayout = Object.assign({}, JSON.parse(JSON.stringify(DEFAULT_CTRLS)), Store.get('ctrls', {}));
 Object.keys(DEFAULT_CTRLS).forEach(k => { ctrlLayout[k] = Object.assign({}, DEFAULT_CTRLS[k], ctrlLayout[k] || {}); });
 const MAP_W = 7800, MAP_H = 1160;
-const DEFAULT_MAP_SPEC = {"v":1,"houses":[{"x":641,"y":29,"w":480,"h":240,"roof":"#6b655e","doors":["S","E"],"ruined":false,"twoStory":false,"tent":false,"medTent":false},{"x":615,"y":900,"w":380,"h":240,"roof":"#6e5245","doors":["W","N"],"ruined":false,"twoStory":false,"tent":false,"medTent":false},{"x":1870,"y":900,"w":520,"h":240,"roof":"#6e5245","doors":["W","E","N"],"ruined":true,"twoStory":false,"tent":false,"medTent":false},{"x":1910,"y":25,"w":460,"h":240,"roof":"#6b655e","doors":["W","E"],"ruined":false,"twoStory":false,"tent":false,"medTent":false},{"x":3540,"y":22,"w":290,"h":236,"roof":"#a83632","doors":["E","S"],"ruined":true,"twoStory":false,"tent":false,"medTent":false},{"x":4313,"y":18,"w":460,"h":240,"roof":"#8a6b54","doors":["S","E"],"ruined":false,"twoStory":false,"tent":false,"medTent":false},{"x":4408,"y":896,"w":460,"h":240,"roof":"#7a513e","doors":["W","E","N"],"ruined":true,"twoStory":false,"tent":false,"medTent":false},{"x":5760,"y":52,"w":480,"h":232,"roof":"#4a5c3c","doors":["W","E","S"],"ruined":false,"twoStory":false,"tent":true,"medTent":true},{"x":6346,"y":910,"w":480,"h":232,"roof":"#425236","doors":["W","E","N"],"ruined":false,"twoStory":false,"tent":true,"medTent":false},{"x":1109,"y":29,"w":480,"h":240,"roof":"#6b655e","doors":["W","S"],"ruined":false,"twoStory":false,"tent":false,"medTent":false}],"walls":[{"x":3100,"y":142,"w":18,"h":18,"kind":"pillar","col":"#8a9096","bv":false},{"x":3420,"y":142,"w":18,"h":18,"kind":"pillar","col":"#8a9096","bv":false},{"x":3160,"y":136,"w":26,"h":30,"kind":"pump_red","col":"#c92a2a","bv":false},{"x":3254,"y":136,"w":26,"h":30,"kind":"pump_green","col":"#2b8a3e","bv":false},{"x":3348,"y":136,"w":26,"h":30,"kind":"pump_yellow","col":"#e0a81b","bv":false},{"x":5610,"y":40,"w":26,"h":240,"kind":"hesco","col":"#9e8f70","bv":true},{"x":5610,"y":875,"w":26,"h":235,"kind":"hesco","col":"#9e8f70","bv":true},{"x":7010,"y":40,"w":26,"h":240,"kind":"hesco","col":"#9e8f70","bv":true},{"x":7018,"y":888,"w":26,"h":235,"kind":"hesco","col":"#9e8f70","bv":true},{"x":5650,"y":290,"w":120,"h":16,"kind":"barbed_wire","col":"#5e6368","bv":false},{"x":5650,"y":854,"w":120,"h":16,"kind":"barbed_wire","col":"#5e6368","bv":false},{"x":6860,"y":290,"w":120,"h":16,"kind":"barbed_wire","col":"#5e6368","bv":false},{"x":6860,"y":854,"w":120,"h":16,"kind":"barbed_wire","col":"#5e6368","bv":false},{"x":880,"y":456,"w":210,"h":52,"kind":"wreck_truck","col":"#4c593c","bv":true},{"x":1572,"y":472,"w":148,"h":44,"kind":"wreck_combi","col":"#d4a63b","bv":false},{"x":2374,"y":461,"w":138,"h":42,"kind":"wreck_police","col":"#1b2b42","bv":false},{"x":1172,"y":585,"w":210,"h":52,"kind":"wreck_truck","col":"#4c593c","bv":true},{"x":2210,"y":621,"w":54,"h":94,"kind":"concrete","col":"#8b8d8f","bv":true},{"x":2203,"y":797,"w":54,"h":102,"kind":"concrete","col":"#787a7c","bv":true},{"x":3418,"y":300,"w":54,"h":78,"kind":"sandbags","col":"#9c8c68","bv":true},{"x":3386,"y":412,"w":138,"h":42,"kind":"wreck_police","col":"#1b2b42","bv":false},{"x":3411,"y":573,"w":210,"h":52,"kind":"wreck_truck","col":"#4c593c","bv":false},{"x":4127,"y":497,"w":158,"h":46,"kind":"wreck_humvee","col":"#b5a27d","bv":false},{"x":3653,"y":678,"w":54,"h":94,"kind":"concrete","col":"#8b8d8f","bv":true},{"x":3682,"y":757,"w":54,"h":102,"kind":"concrete","col":"#787a7c","bv":true},{"x":3706,"y":858,"w":46,"h":270,"kind":"concrete","col":"#707275","bv":true},{"x":4812,"y":390,"w":138,"h":42,"kind":"wreck_police","col":"#1b2b42","bv":false},{"x":4342,"y":484,"w":210,"h":52,"kind":"wreck_truck","col":"#4c593c","bv":false},{"x":4794,"y":536,"w":158,"h":46,"kind":"wreck_humvee","col":"#b5a27d","bv":false},{"x":4618,"y":584,"w":54,"h":94,"kind":"concrete","col":"#8b8d8f","bv":true},{"x":4505,"y":742,"w":148,"h":44,"kind":"wreck_combi","col":"#d4a63b","bv":true},{"x":4712,"y":793,"w":54,"h":102,"kind":"concrete","col":"#787a7c","bv":true},{"x":5904,"y":452,"w":210,"h":52,"kind":"wreck_truck","col":"#4c593c","bv":true},{"x":967,"y":732,"w":28,"h":160,"kind":"hesco","col":"#9e8f70","bv":true},{"x":966,"y":571,"w":28,"h":160,"kind":"hesco","col":"#9e8f70","bv":true},{"x":970,"y":270,"w":28,"h":160,"kind":"hesco","col":"#9e8f70","bv":true},{"x":2207,"y":706,"w":54,"h":94,"kind":"concrete","col":"#8b8d8f","bv":true},{"x":2198,"y":531,"w":54,"h":94,"kind":"concrete","col":"#8b8d8f","bv":true},{"x":2205,"y":442,"w":54,"h":94,"kind":"concrete","col":"#8b8d8f","bv":true},{"x":2216,"y":351,"w":54,"h":94,"kind":"concrete","col":"#8b8d8f","bv":true},{"x":2238,"y":263,"w":54,"h":94,"kind":"concrete","col":"#8b8d8f","bv":true},{"x":2402,"y":656,"w":148,"h":44,"kind":"wreck_combi","col":"#d4a63b","bv":false},{"x":3582,"y":631,"w":158,"h":46,"kind":"wreck_humvee","col":"#b5a27d","bv":false},{"x":3456,"y":275,"w":54,"h":78,"kind":"sandbags","col":"#9c8c68","bv":true},{"x":3486,"y":237,"w":54,"h":78,"kind":"sandbags","col":"#9c8c68","bv":true},{"x":4701,"y":702,"w":54,"h":102,"kind":"concrete","col":"#787a7c","bv":true},{"x":4658,"y":634,"w":54,"h":102,"kind":"concrete","col":"#787a7c","bv":true},{"x":4609,"y":493,"w":54,"h":94,"kind":"concrete","col":"#8b8d8f","bv":true},{"x":4611,"y":406,"w":54,"h":94,"kind":"concrete","col":"#8b8d8f","bv":true},{"x":4596,"y":316,"w":54,"h":94,"kind":"concrete","col":"#8b8d8f","bv":true},{"x":4637,"y":256,"w":54,"h":94,"kind":"concrete","col":"#8b8d8f","bv":true}],"cars":[{"x":200,"y":380,"kind":"humvee","col":"#b5a27d","dir":1},{"x":647,"y":490,"kind":"police","col":"#1d3252","dir":1},{"x":1709,"y":644,"kind":"ambulance","col":"#ececec","dir":1},{"x":2580,"y":415,"kind":"apc","col":"#52594a","dir":1},{"x":3115,"y":236,"kind":"combi","col":"#d4a63b","dir":1},{"x":3180,"y":48,"kind":"sedan","col":"#3d5a80","dir":1},{"x":3920,"y":410,"kind":"police","col":"#1d3252","dir":1},{"x":4370,"y":1018,"kind":"sedan","col":"#52594a","dir":1},{"x":5120,"y":415,"kind":"ambulance","col":"#ececec","dir":1},{"x":5340,"y":680,"kind":"combi","col":"#d4a63b","dir":1},{"x":6580,"y":670,"kind":"apc","col":"#52594a","dir":-1},{"x":6760,"y":400,"kind":"mil_truck","col":"#4c593c","dir":1},{"x":683,"y":651,"kind":"police","col":"#1d3252","dir":1},{"x":617,"y":362,"kind":"police","col":"#1d3252","dir":-1},{"x":920,"y":525,"kind":"apc","col":"#52594a","dir":-1},{"x":2767,"y":618,"kind":"combi","col":"#a83632","dir":-1},{"x":3043,"y":475,"kind":"combi","col":"#52594a","dir":1},{"x":2637,"y":738,"kind":"combi","col":"#52594a","dir":1},{"x":1827,"y":511,"kind":"combi","col":"#3d5a80","dir":1},{"x":3308,"y":223,"kind":"combi","col":"#52594a","dir":1},{"x":6002,"y":626,"kind":"apc","col":"#52594a","dir":1},{"x":6186,"y":510,"kind":"mil_truck","col":"#4c593c","dir":1},{"x":6511,"y":506,"kind":"apc","col":"#52594a","dir":-1},{"x":6887,"y":631,"kind":"apc","col":"#52594a","dir":1}],"items":[{"x":205,"y":450,"type":"weapon","wid":"uzi"},{"x":255,"y":450,"type":"weapon","wid":"remington"},{"x":305,"y":460,"type":"medkit"},{"x":210,"y":484,"type":"weapon","wid":"uzi"},{"x":255,"y":492,"type":"weapon","wid":"remington"},{"x":305,"y":500,"type":"medkit"},{"x":336,"y":508,"type":"medkit"},{"x":340,"y":473,"type":"medkit"},{"x":270,"y":531,"type":"ammo_pile"},{"x":2233,"y":73,"type":"weapon","wid":"ak47"},{"x":2186,"y":73,"type":"weapon","wid":"benelli"},{"x":2285,"y":81,"type":"medkit"},{"x":2088,"y":192,"type":"medkit"},{"x":2321,"y":109,"type":"medkit"},{"x":2319,"y":83,"type":"ammo_pile"},{"x":3583,"y":61,"type":"weapon","wid":"m16"},{"x":3639,"y":62,"type":"weapon","wid":"m14"},{"x":3796,"y":83,"type":"medkit"},{"x":3754,"y":60,"type":"medkit"},{"x":3798,"y":62,"type":"ammo_pile"},{"x":6643,"y":1045,"type":"weapon","wid":"m16"},{"x":6623,"y":1078,"type":"weapon","wid":"ak47"},{"x":6694,"y":1060,"type":"medkit"},{"x":6678,"y":1080,"type":"medkit"},{"x":6725,"y":1063,"type":"ammo_pile"},{"x":932,"y":942,"type":"weapon","wid":"ak47"},{"x":5858,"y":254,"type":"weapon","wid":"benelli"},{"x":6134,"y":253,"type":"weapon","wid":"m16"}],"props":[{"x":880,"y":118,"kind":"counter"},{"x":820,"y":990,"kind":"counter"},{"x":2050,"y":990,"kind":"rubble"},{"x":2240,"y":960,"kind":"rubble"},{"x":3740,"y":120,"kind":"counter"},{"x":3740,"y":200,"kind":"shelf"},{"x":3075,"y":895,"kind":"palm"},{"x":3645,"y":895,"kind":"palm"},{"x":5900,"y":120,"kind":"stretcher"},{"x":6060,"y":120,"kind":"stretcher"},{"x":6192,"y":111,"kind":"med_crate"},{"x":6473,"y":993,"kind":"tac_table"},{"x":6699,"y":996,"kind":"mil_crate"},{"x":5700,"y":260,"kind":"floodlight_on"},{"x":6290,"y":260,"kind":"floodlight_off"},{"x":6260,"y":895,"kind":"floodlight_on"},{"x":6920,"y":895,"kind":"floodlight_on"},{"x":320,"y":312,"kind":"pole"},{"x":560,"y":846,"kind":"pole"},{"x":568,"y":562,"kind":"cone"},{"x":416,"y":318,"kind":"dumpster"},{"x":1120,"y":846,"kind":"pole"},{"x":1440,"y":312,"kind":"pole"},{"x":1680,"y":846,"kind":"pole"},{"x":1486,"y":342,"kind":"cone"},{"x":1536,"y":318,"kind":"dumpster"},{"x":2000,"y":312,"kind":"pole"},{"x":2305,"y":844,"kind":"pole"},{"x":2046,"y":342,"kind":"cone"},{"x":2096,"y":318,"kind":"dumpster"},{"x":2560,"y":312,"kind":"pole"},{"x":2800,"y":846,"kind":"pole"},{"x":2606,"y":342,"kind":"cone"},{"x":2656,"y":318,"kind":"dumpster"},{"x":3120,"y":312,"kind":"pole"},{"x":3360,"y":846,"kind":"pole"},{"x":3166,"y":342,"kind":"cone"},{"x":3216,"y":318,"kind":"dumpster"},{"x":3900,"y":308,"kind":"pole"},{"x":3920,"y":846,"kind":"pole"},{"x":3726,"y":342,"kind":"cone"},{"x":3776,"y":318,"kind":"dumpster"},{"x":4243,"y":329,"kind":"pole"},{"x":4480,"y":846,"kind":"pole"},{"x":4286,"y":342,"kind":"cone"},{"x":4336,"y":318,"kind":"dumpster"},{"x":4800,"y":312,"kind":"pole"},{"x":5040,"y":846,"kind":"pole"},{"x":4846,"y":342,"kind":"cone"},{"x":4896,"y":318,"kind":"dumpster"},{"x":5360,"y":312,"kind":"pole"},{"x":5600,"y":846,"kind":"pole"},{"x":5406,"y":342,"kind":"cone"},{"x":5456,"y":318,"kind":"dumpster"},{"x":5920,"y":312,"kind":"pole"},{"x":6160,"y":846,"kind":"pole"},{"x":6359,"y":313,"kind":"cone"},{"x":6214,"y":319,"kind":"dumpster"},{"x":6480,"y":312,"kind":"pole"},{"x":6720,"y":846,"kind":"pole"},{"x":6526,"y":342,"kind":"cone"},{"x":6576,"y":318,"kind":"dumpster"},{"x":7040,"y":312,"kind":"pole"},{"x":7280,"y":846,"kind":"pole"},{"x":7086,"y":342,"kind":"cone"},{"x":7136,"y":318,"kind":"dumpster"},{"x":616,"y":763,"kind":"cone"},{"x":577,"y":369,"kind":"cone"},{"x":580,"y":636,"kind":"cone"},{"x":556,"y":495,"kind":"cone"},{"x":585,"y":699,"kind":"cone"},{"x":557,"y":426,"kind":"cone"},{"x":949,"y":977,"kind":"trash"},{"x":447,"y":852,"kind":"dumpster"},{"x":3039,"y":934,"kind":"palm"},{"x":2805,"y":985,"kind":"palm"},{"x":2731,"y":1012,"kind":"palm"},{"x":2665,"y":1054,"kind":"palm"},{"x":2761,"y":1086,"kind":"palm"},{"x":2839,"y":1084,"kind":"palm"},{"x":2697,"y":224,"kind":"palm"},{"x":2793,"y":255,"kind":"palm"},{"x":2552,"y":160,"kind":"palm"},{"x":2857,"y":153,"kind":"palm"},{"x":2908,"y":244,"kind":"palm"},{"x":6203,"y":254,"kind":"med_crate"},{"x":5802,"y":257,"kind":"med_crate"},{"x":5802,"y":93,"kind":"med_crate"},{"x":853,"y":309,"kind":"trash"},{"x":530,"y":316,"kind":"trash"},{"x":234,"y":301,"kind":"trash"},{"x":105,"y":307,"kind":"trash"},{"x":171,"y":177,"kind":"palm"},{"x":311,"y":247,"kind":"palm"},{"x":423,"y":191,"kind":"palm"},{"x":311,"y":1128,"kind":"palm"},{"x":503,"y":999,"kind":"palm"}],"safeZone":{"x":7578,"y":435,"w":220,"h":320}};
+const DEFAULT_MAP_SPEC = {"v":1,"houses":[{"x":641,"y":29,"w":480,"h":240,"roof":"#6b655e","doors":["S","E"],"ruined":false,"twoStory":false,"tent":false,"medTent":false},{"x":618,"y":916,"w":380,"h":240,"roof":"#6e5245","doors":["W","N"],"ruined":false,"twoStory":false,"tent":false,"medTent":false},{"x":1870,"y":900,"w":520,"h":240,"roof":"#6e5245","doors":["W","E","N"],"ruined":true,"twoStory":false,"tent":false,"medTent":false},{"x":1910,"y":25,"w":460,"h":240,"roof":"#6b655e","doors":["W","E"],"ruined":false,"twoStory":false,"tent":false,"medTent":false},{"x":3540,"y":22,"w":290,"h":236,"roof":"#a83632","doors":["E","S"],"ruined":true,"twoStory":false,"tent":false,"medTent":false},{"x":4313,"y":18,"w":460,"h":240,"roof":"#8a6b54","doors":["S","E"],"ruined":false,"twoStory":false,"tent":false,"medTent":false},{"x":4408,"y":896,"w":460,"h":240,"roof":"#7a513e","doors":["W","E","N"],"ruined":true,"twoStory":false,"tent":false,"medTent":false},{"x":5760,"y":52,"w":480,"h":232,"roof":"#4a5c3c","doors":["W","E","S"],"ruined":false,"twoStory":false,"tent":true,"medTent":true},{"x":6346,"y":910,"w":480,"h":232,"roof":"#425236","doors":["W","E","N"],"ruined":false,"twoStory":false,"tent":true,"medTent":false},{"x":1109,"y":29,"w":480,"h":240,"roof":"#6b655e","doors":["W","S"],"ruined":false,"twoStory":false,"tent":false,"medTent":false}],"walls":[{"x":3100,"y":142,"w":18,"h":18,"kind":"pillar","col":"#8a9096","bv":false},{"x":3420,"y":142,"w":18,"h":18,"kind":"pillar","col":"#8a9096","bv":false},{"x":3160,"y":136,"w":26,"h":30,"kind":"pump_red","col":"#c92a2a","bv":false},{"x":3254,"y":136,"w":26,"h":30,"kind":"pump_green","col":"#2b8a3e","bv":false},{"x":3348,"y":136,"w":26,"h":30,"kind":"pump_yellow","col":"#e0a81b","bv":false},{"x":5610,"y":40,"w":26,"h":240,"kind":"hesco","col":"#9e8f70","bv":true},{"x":5610,"y":875,"w":26,"h":235,"kind":"hesco","col":"#9e8f70","bv":true},{"x":7010,"y":40,"w":26,"h":240,"kind":"hesco","col":"#9e8f70","bv":true},{"x":7018,"y":888,"w":26,"h":235,"kind":"hesco","col":"#9e8f70","bv":true},{"x":5650,"y":290,"w":120,"h":16,"kind":"barbed_wire","col":"#5e6368","bv":false},{"x":5650,"y":854,"w":120,"h":16,"kind":"barbed_wire","col":"#5e6368","bv":false},{"x":6860,"y":290,"w":120,"h":16,"kind":"barbed_wire","col":"#5e6368","bv":false},{"x":6860,"y":854,"w":120,"h":16,"kind":"barbed_wire","col":"#5e6368","bv":false},{"x":1409,"y":479,"w":148,"h":44,"kind":"wreck_combi","col":"#d4a63b","bv":false},{"x":2210,"y":621,"w":54,"h":94,"kind":"concrete","col":"#8b8d8f","bv":true},{"x":2203,"y":797,"w":54,"h":102,"kind":"concrete","col":"#787a7c","bv":true},{"x":4127,"y":497,"w":158,"h":46,"kind":"wreck_humvee","col":"#b5a27d","bv":false},{"x":3653,"y":678,"w":54,"h":94,"kind":"concrete","col":"#8b8d8f","bv":true},{"x":3682,"y":757,"w":54,"h":102,"kind":"concrete","col":"#787a7c","bv":true},{"x":3706,"y":858,"w":46,"h":270,"kind":"concrete","col":"#707275","bv":true},{"x":4618,"y":584,"w":54,"h":94,"kind":"concrete","col":"#8b8d8f","bv":true},{"x":4505,"y":742,"w":148,"h":44,"kind":"wreck_combi","col":"#d4a63b","bv":true},{"x":4712,"y":793,"w":54,"h":102,"kind":"concrete","col":"#787a7c","bv":true},{"x":5904,"y":452,"w":210,"h":52,"kind":"wreck_truck","col":"#4c593c","bv":true},{"x":965,"y":742,"w":28,"h":160,"kind":"hesco","col":"#9e8f70","bv":true},{"x":966,"y":577,"w":28,"h":160,"kind":"hesco","col":"#9e8f70","bv":true},{"x":970,"y":270,"w":28,"h":160,"kind":"hesco","col":"#9e8f70","bv":true},{"x":2207,"y":706,"w":54,"h":94,"kind":"concrete","col":"#8b8d8f","bv":true},{"x":2198,"y":531,"w":54,"h":94,"kind":"concrete","col":"#8b8d8f","bv":true},{"x":2144,"y":477,"w":54,"h":94,"kind":"concrete","col":"#8b8d8f","bv":true},{"x":2216,"y":351,"w":54,"h":94,"kind":"concrete","col":"#8b8d8f","bv":true},{"x":2238,"y":263,"w":54,"h":94,"kind":"concrete","col":"#8b8d8f","bv":true},{"x":3582,"y":631,"w":158,"h":46,"kind":"wreck_humvee","col":"#b5a27d","bv":false},{"x":4701,"y":702,"w":54,"h":102,"kind":"concrete","col":"#787a7c","bv":true},{"x":4658,"y":634,"w":54,"h":102,"kind":"concrete","col":"#787a7c","bv":true},{"x":4609,"y":493,"w":54,"h":94,"kind":"concrete","col":"#8b8d8f","bv":true},{"x":4611,"y":406,"w":54,"h":94,"kind":"concrete","col":"#8b8d8f","bv":true},{"x":4596,"y":316,"w":54,"h":94,"kind":"concrete","col":"#8b8d8f","bv":true},{"x":4637,"y":256,"w":54,"h":94,"kind":"concrete","col":"#8b8d8f","bv":true}],"cars":[{"x":254,"y":395,"kind":"combi","col":"#b5a27d","dir":1},{"x":722,"y":531,"kind":"police","col":"#1d3252","dir":-1},{"x":1872,"y":671,"kind":"ambulance","col":"#ececec","dir":1},{"x":2580,"y":415,"kind":"apc","col":"#52594a","dir":1},{"x":3115,"y":236,"kind":"combi","col":"#d4a63b","dir":1},{"x":3180,"y":48,"kind":"sedan","col":"#3d5a80","dir":1},{"x":3843,"y":500,"kind":"apc","col":"#1d3252","dir":1},{"x":4370,"y":1018,"kind":"sedan","col":"#52594a","dir":1},{"x":5120,"y":415,"kind":"ambulance","col":"#ececec","dir":1},{"x":5340,"y":680,"kind":"combi","col":"#d4a63b","dir":1},{"x":6580,"y":670,"kind":"apc","col":"#52594a","dir":-1},{"x":6760,"y":400,"kind":"mil_truck","col":"#4c593c","dir":1},{"x":722,"y":672,"kind":"police","col":"#1d3252","dir":-1},{"x":707,"y":391,"kind":"apc","col":"#1d3252","dir":-1},{"x":989,"y":551,"kind":"apc","col":"#52594a","dir":-1},{"x":2767,"y":618,"kind":"combi","col":"#a83632","dir":-1},{"x":3043,"y":475,"kind":"combi","col":"#52594a","dir":1},{"x":2637,"y":738,"kind":"combi","col":"#52594a","dir":1},{"x":1919,"y":530,"kind":"combi","col":"#3d5a80","dir":1},{"x":3332,"y":243,"kind":"combi","col":"#52594a","dir":1},{"x":5770,"y":617,"kind":"apc","col":"#52594a","dir":1},{"x":6186,"y":510,"kind":"mil_truck","col":"#4c593c","dir":1},{"x":6511,"y":506,"kind":"apc","col":"#52594a","dir":-1},{"x":6887,"y":631,"kind":"apc","col":"#52594a","dir":1},{"x":5039,"y":582,"kind":"mil_truck","col":"#b5a27d","dir":1},{"x":5505,"y":473,"kind":"police","col":"#b5a27d","dir":1},{"x":4491,"y":590,"kind":"sedan","col":"#b5a27d","dir":1},{"x":3173,"y":599,"kind":"sedan","col":"#1d3252","dir":1},{"x":3592,"y":530,"kind":"sedan","col":"#b5a27d","dir":1},{"x":2187,"y":478,"kind":"humvee","col":"#a83632","dir":-1},{"x":1014,"y":485,"kind":"mil_truck","col":"#52594a","dir":-1}],"items":[{"x":205,"y":450,"type":"weapon","wid":"beretta"},{"x":255,"y":450,"type":"weapon","wid":"remington"},{"x":305,"y":460,"type":"medkit"},{"x":219,"y":480,"type":"weapon","wid":"uzi"},{"x":255,"y":492,"type":"weapon","wid":"remington"},{"x":305,"y":500,"type":"medkit"},{"x":336,"y":508,"type":"medkit"},{"x":340,"y":473,"type":"medkit"},{"x":270,"y":531,"type":"ammo_pile"},{"x":2233,"y":73,"type":"weapon","wid":"beretta"},{"x":2186,"y":73,"type":"weapon","wid":"benelli"},{"x":2285,"y":81,"type":"medkit"},{"x":2088,"y":192,"type":"medkit"},{"x":2321,"y":109,"type":"medkit"},{"x":2319,"y":83,"type":"ammo_pile"},{"x":3583,"y":61,"type":"weapon","wid":"m16"},{"x":3639,"y":62,"type":"weapon","wid":"m14"},{"x":3796,"y":83,"type":"medkit"},{"x":3754,"y":60,"type":"medkit"},{"x":3798,"y":62,"type":"ammo_pile"},{"x":6643,"y":1045,"type":"weapon","wid":"m16"},{"x":6623,"y":1078,"type":"weapon","wid":"ak47"},{"x":6694,"y":1060,"type":"medkit"},{"x":6678,"y":1080,"type":"medkit"},{"x":6725,"y":1063,"type":"ammo_pile"},{"x":932,"y":942,"type":"weapon","wid":"ak47"},{"x":5858,"y":254,"type":"weapon","wid":"benelli"},{"x":6134,"y":253,"type":"weapon","wid":"m16"}],"props":[{"x":880,"y":118,"kind":"counter"},{"x":820,"y":990,"kind":"counter"},{"x":2050,"y":990,"kind":"rubble"},{"x":2240,"y":960,"kind":"rubble"},{"x":3740,"y":120,"kind":"counter"},{"x":3740,"y":200,"kind":"shelf"},{"x":3075,"y":895,"kind":"palm"},{"x":3645,"y":895,"kind":"palm"},{"x":5900,"y":120,"kind":"stretcher"},{"x":6060,"y":120,"kind":"stretcher"},{"x":6192,"y":111,"kind":"med_crate"},{"x":6473,"y":993,"kind":"tac_table"},{"x":6699,"y":996,"kind":"mil_crate"},{"x":5700,"y":260,"kind":"floodlight_on"},{"x":6290,"y":260,"kind":"floodlight_off"},{"x":6260,"y":895,"kind":"floodlight_on"},{"x":6920,"y":895,"kind":"floodlight_on"},{"x":320,"y":312,"kind":"pole"},{"x":560,"y":846,"kind":"pole"},{"x":568,"y":562,"kind":"cone"},{"x":416,"y":318,"kind":"dumpster"},{"x":1120,"y":846,"kind":"pole"},{"x":1440,"y":312,"kind":"pole"},{"x":1680,"y":846,"kind":"pole"},{"x":1486,"y":342,"kind":"cone"},{"x":1536,"y":318,"kind":"dumpster"},{"x":2000,"y":312,"kind":"pole"},{"x":2305,"y":844,"kind":"pole"},{"x":2046,"y":342,"kind":"cone"},{"x":2096,"y":318,"kind":"dumpster"},{"x":2560,"y":312,"kind":"pole"},{"x":2800,"y":846,"kind":"pole"},{"x":2606,"y":342,"kind":"cone"},{"x":2656,"y":318,"kind":"dumpster"},{"x":3120,"y":312,"kind":"pole"},{"x":3360,"y":846,"kind":"pole"},{"x":3166,"y":342,"kind":"cone"},{"x":3216,"y":318,"kind":"dumpster"},{"x":3900,"y":308,"kind":"pole"},{"x":3920,"y":846,"kind":"pole"},{"x":3726,"y":342,"kind":"cone"},{"x":3776,"y":318,"kind":"dumpster"},{"x":4243,"y":329,"kind":"pole"},{"x":4480,"y":846,"kind":"pole"},{"x":4286,"y":342,"kind":"cone"},{"x":4336,"y":318,"kind":"dumpster"},{"x":4800,"y":312,"kind":"pole"},{"x":5040,"y":846,"kind":"pole"},{"x":4846,"y":342,"kind":"cone"},{"x":4896,"y":318,"kind":"dumpster"},{"x":5360,"y":312,"kind":"pole"},{"x":5600,"y":846,"kind":"pole"},{"x":5406,"y":342,"kind":"cone"},{"x":5456,"y":318,"kind":"dumpster"},{"x":5920,"y":312,"kind":"pole"},{"x":6160,"y":846,"kind":"pole"},{"x":6359,"y":313,"kind":"cone"},{"x":6214,"y":319,"kind":"dumpster"},{"x":6480,"y":312,"kind":"pole"},{"x":6720,"y":846,"kind":"pole"},{"x":6526,"y":342,"kind":"cone"},{"x":6576,"y":318,"kind":"dumpster"},{"x":7040,"y":312,"kind":"pole"},{"x":7280,"y":846,"kind":"pole"},{"x":7086,"y":342,"kind":"cone"},{"x":7136,"y":318,"kind":"dumpster"},{"x":616,"y":763,"kind":"cone"},{"x":577,"y":369,"kind":"cone"},{"x":580,"y":636,"kind":"cone"},{"x":556,"y":495,"kind":"cone"},{"x":585,"y":699,"kind":"cone"},{"x":557,"y":426,"kind":"cone"},{"x":949,"y":977,"kind":"trash"},{"x":447,"y":852,"kind":"dumpster"},{"x":3039,"y":934,"kind":"palm"},{"x":2805,"y":985,"kind":"palm"},{"x":2731,"y":1012,"kind":"palm"},{"x":2665,"y":1054,"kind":"palm"},{"x":2761,"y":1086,"kind":"palm"},{"x":2839,"y":1084,"kind":"palm"},{"x":2697,"y":224,"kind":"palm"},{"x":2793,"y":255,"kind":"palm"},{"x":2552,"y":160,"kind":"palm"},{"x":2857,"y":153,"kind":"palm"},{"x":2908,"y":244,"kind":"palm"},{"x":6203,"y":254,"kind":"med_crate"},{"x":5802,"y":257,"kind":"med_crate"},{"x":5802,"y":93,"kind":"med_crate"},{"x":853,"y":309,"kind":"trash"},{"x":530,"y":316,"kind":"trash"},{"x":234,"y":301,"kind":"trash"},{"x":105,"y":307,"kind":"trash"},{"x":171,"y":177,"kind":"palm"},{"x":311,"y":247,"kind":"palm"},{"x":423,"y":191,"kind":"palm"},{"x":311,"y":1128,"kind":"palm"},{"x":503,"y":999,"kind":"palm"}],"safeZone":{"x":7578,"y":435,"w":220,"h":320}};
 function cloneObj(o){ return JSON.parse(JSON.stringify(o)); }
-let mapSpec = Store.get('custom_map_v5', null) || cloneObj(DEFAULT_MAP_SPEC);
+let mapSpec = Store.get('custom_map_v6', null) || cloneObj(DEFAULT_MAP_SPEC);
 function clamp(v, a, b){ return v < a ? a : (v > b ? b : v); }
 function dist(x1, y1, x2, y2){ return Math.hypot(x2 - x1, y2 - y1); }
 function rand(a, b){ return a + Math.random() * (b - a); }
@@ -3181,7 +3181,7 @@ const GoogleAuth = {
           btn.textContent = 'Creando sala...';
           btn.disabled = true;
           MP.channel = 'online';
-          await MP.hostIp();
+          await MP.startHost();
           // Wait briefly for room code to be ready
           for(let w = 0; w < 20 && !MP.active; w++) await new Promise(r => setTimeout(r, 200));
           btn.disabled = false;
@@ -3834,6 +3834,20 @@ const MP = {
     return this.slots.filter(s => s && s.isHuman).length;
   },
 
+  syncFirestoreRoomPresence(){
+    if(!this.active || !this.isHost()) return;
+    const hc = this.humanCount();
+    if(hc <= 0){
+      this.disconnect();
+      return;
+    }
+    if(this.fsRoomRef){
+      try {
+        this.fsRoomRef.update({ playerCount: hc, updatedAt: Date.now() }).catch(() => {});
+      } catch(e){}
+    }
+  },
+
   // 2s active heartbeat + 6.5s dead-peer / dead-host watchdog (zero ghost players!)
   startHeartbeat(){
     this.stopHeartbeat();
@@ -3844,6 +3858,7 @@ const MP = {
       if(this.isHost()){
         // Send heartbeat to all guests & drop any silent/closed peer after 6.5s
         this.sendRaw({ t: 'hb' });
+        if(!this._lastFsPing || now - this._lastFsPing > 12000){ this._lastFsPing = now; this.syncFirestoreRoomPresence(); }
         Object.keys(this.peers).forEach(addr => {
           const p = this.peers[addr];
           const conn = this.peerConns[addr];
@@ -4047,7 +4062,7 @@ const MP = {
     }
   },
 
-  async hostIp(){
+  async startHost(){
     this.readNameFromInput();
     this.bindNativeListeners();
     const opId = ++this._hostOpId;
@@ -4212,7 +4227,9 @@ const MP = {
         hostName: this.playerName,
         mode: this.roomMode,
         hasPass: !!this.roomPass,
-        createdAt: Date.now()
+        playerCount: 1,
+        createdAt: Date.now(),
+        updatedAt: Date.now()
       });
       if(this._hostOpId !== myOp) return;
       this.hostIp = code;
@@ -4297,6 +4314,12 @@ const MP = {
       const roomRef = db.collection('mp_rooms').doc(code);
       const snap = await roomRef.get();
       if(!snap.exists) return false;
+      const rdata = snap.data() || {};
+      const staleMs = rdata.updatedAt ? (Date.now() - rdata.updatedAt) : (rdata.createdAt ? (Date.now() - rdata.createdAt) : 0);
+      if((typeof rdata.playerCount === 'number' && rdata.playerCount <= 0) || staleMs > 65000){
+        try { roomRef.delete().catch(() => {}); } catch(e){}
+        return false;
+      }
       this.setStatus('Conectando a sala ' + code + ' (Google)...');
       const joinId = 'g_' + Math.random().toString(36).slice(2, 9);
       const pc = new RTCPeerConnection(PEER_ICE);
@@ -4611,6 +4634,7 @@ const MP = {
     this.peers[addr] = { slot: free.slot, cid: null, name: free.name, outfit: null, lastSeen: Date.now() };
     this.broadcastLobby();
     this.renderRoomUI();
+    this.syncFirestoreRoomPresence();
     this.setStatus(free.name + ' se unió (' + this.humanCount() + '/4).');
   },
 
@@ -4641,6 +4665,7 @@ const MP = {
     }
     this.broadcastLobby();
     this.renderRoomUI();
+    this.syncFirestoreRoomPresence();
     this.setStatus(oldName + ' salió de la sala (' + this.humanCount() + '/4).');
   },
 
@@ -4705,6 +4730,7 @@ const MP = {
     this.stopReconnectTimer();
     this.stopHeartbeat();
     this.mySlot = 0;
+    this.hostIp = '';
     this.peers = {};
     this.slots = [];
     const pill = document.getElementById('mpHudPill');
@@ -8080,7 +8106,7 @@ function openMapEditor(ret){
 }
 function closeMapEditor(playNow){
   editorState.active = false;
-  Store.set('custom_map_v5', mapSpec);
+  Store.set('custom_map_v6', mapSpec);
   document.getElementById('mapEditorLayer').classList.remove('active');
   if(playNow){ startCampaign(); return; }
   if(editorState.ret === 'pause'){
@@ -8264,7 +8290,7 @@ function bindUI(){
       if(MP.fsRoomRef){ try { MP.fsRoomRef.delete(); } catch(e){} }
     }
   });
-  document.getElementById('btnMpHostIp').addEventListener('click', () => MP.hostIp());
+  document.getElementById('btnMpHostIp').addEventListener('click', () => MP.startHost());
   document.getElementById('btnMpJoinIp').addEventListener('click', () => {
     MP.joinIp(document.getElementById('mpIpInput').value, document.getElementById('mpPortInput').value);
   });
@@ -8396,14 +8422,17 @@ function bindUI(){
     if(MP.active){ MP.returnToRoomLobby(); return; }
     startCampaign('solo', { matchMode: matchMode });
   });
-  document.getElementById('btnEndMenu').addEventListener('click', () => {
+  document.getElementById('btnEndMenu').addEventListener('click', async () => {
     clearEndAutoLobby();
-    if(MP.active) MP.disconnect();
+    if(MP.active) await MP.disconnect();
     resetAllInputs();
     closeAllModals();
+    document.getElementById('hudLayer').classList.remove('active');
+    document.getElementById('ctrlLayer').classList.remove('active');
     document.getElementById('menuBgCanvas').style.display = 'block';
     document.getElementById('menuScreen').classList.add('active');
     gameMode = 'menu';
+    syncScreenLayers();
   });
   document.getElementById('ceDone').addEventListener('click', closeCtrlEditor);
   document.getElementById('ceReset').addEventListener('click', () => {
@@ -8524,14 +8553,14 @@ function bindUI(){
       const parsed = JSON.parse(raw);
       if(!parsed.houses || !parsed.cars) throw new Error('Formato inválido');
       mapSpec = parsed;
-      Store.set('custom_map_v5', mapSpec);
+      Store.set('custom_map_v6', mapSpec);
       rebuildMapRuntime(false);
       document.getElementById('mapCodeMsg').textContent = 'Mapa importado correctamente.';
     } catch(e){ document.getElementById('mapCodeMsg').textContent = 'Error: código BLM1 no válido.'; }
   });
   document.getElementById('btnResetMapBase').addEventListener('click', () => {
     mapSpec = cloneObj(DEFAULT_MAP_SPEC);
-    Store.set('custom_map_v5', mapSpec);
+    Store.set('custom_map_v6', mapSpec);
     rebuildMapRuntime(false);
     document.getElementById('mapCodeArea').value = 'BLM1:' + JSON.stringify(mapSpec);
     document.getElementById('mapCodeMsg').textContent = 'Mapa oficial restablecido.';
@@ -8593,7 +8622,7 @@ function bindUI(){
   window.addEventListener('focus', () => { lastTs = 0; accum = 0; MP.onAppResume(); });
   window.addEventListener('pageshow', () => { lastTs = 0; accum = 0; resetAllInputs(); MP.onAppResume(); });
   window.addEventListener('pagehide', () => { MP.sendByeNow(); });
-  window.addEventListener('beforeunload', () => { MP.sendByeNow(); });
+  window.addEventListener('beforeunload', () => { MP.sendByeNow(); if(MP.active && MP.isHost() && MP.fsRoomRef){ try { MP.fsRoomRef.delete(); } catch(e){} } });
   window.addEventListener('online', () => { MP.onAppResume(); });
   document.addEventListener('visibilitychange', () => {
     if(document.hidden){
