@@ -12,6 +12,9 @@
 * { box-sizing: border-box; margin: 0; padding: 0; -webkit-tap-highlight-color: transparent; user-select: none; -webkit-user-select: none; }
 html, body { width: 100%; height: 100%; overflow: hidden; background: #050505; color: #f2f2f2; font-family: system-ui, -apple-system, Segoe UI, Roboto, sans-serif; }
 canvas { display: block; }
+
+#bileScreenFx { position: fixed; inset: 0; width: 100vw; height: 100vh; z-index: 20; pointer-events: none; display: none; overflow: hidden; will-change: opacity; }
+#bileScreenFx svg { width: 100%; height: 108%; display: block; will-change: transform; }
 #gameCanvas { position: fixed; inset: 0; width: 100%; height: 100%; touch-action: none; background: #1e1e1e; z-index: 1; }
 #menuBgCanvas { position: fixed; inset: 0; width: 100%; height: 100%; z-index: 10; pointer-events: none; }
 .screen { position: fixed; inset: 0; z-index: 20; display: none; flex-direction: column; align-items: center; justify-content: center; }
@@ -269,6 +272,8 @@ canvas { display: block; }
 .ars-name { font-size: 0.82rem; font-weight: 800; color: #fff; }
 .ars-kind { font-size: 0.64rem; font-weight: 700; color: #cbd5e1; background: rgba(255,255,255,0.1); padding: 2px 6px; border-radius: 999px; }
 .ars-canvas { width: 100%; aspect-ratio: 4 / 1; height: auto; max-height: 68px; object-fit: contain; background: rgba(0,0,0,0.45); border: 1px solid rgba(255,255,255,0.1); border-radius: 7px; display: block; }
+  .inf-canvas { width: 100%; aspect-ratio: 11 / 6; height: auto; max-height: 118px; object-fit: contain; background: radial-gradient(circle at 50% 68%, rgba(255,255,255,0.06), rgba(0,0,0,0.48)); border-radius: 7px; border: 1px solid rgba(255,255,255,0.06); display: block; }
+  .inf-desc { font-size: 10.5px; color: #b8c0cc; line-height: 1.32; margin-top: 2px; }
 .ars-stats { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 4px 10px; font-size: 0.68rem; color: #cbd5e1; }
 .ars-st { display: flex; justify-content: space-between; gap: 4px; }
 .ars-st b { color: #fff; font-weight: 800; }
@@ -303,6 +308,7 @@ canvas { display: block; }
   <div class="menu-btns">
     <button class="bw-btn primary" id="btnPlay">Jugar</button>
     <button class="bw-btn" id="btnArmas">Armas</button>
+    <button class="bw-btn" id="btnInfectados">Infectados</button>
     <button class="bw-btn" id="btnLogros">Logros</button>
     <button class="bw-btn" id="btnVestimenta">Vestimenta</button>
     <button class="bw-btn" id="btnAjustes">Ajustes</button>
@@ -310,6 +316,7 @@ canvas { display: block; }
   <button class="bw-btn btnFull" id="btnFullMenu">Pantalla completa</button>
 </div>
 
+<div id="bileScreenFx"><svg id="bileScreenSvg" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1000 560" preserveAspectRatio="none"><defs><radialGradient id="bileVig" cx="50%" cy="50%" r="68%"><stop offset="0%" stop-color="#8a0a14" stop-opacity="0.62"/><stop offset="52%" stop-color="#7a0610" stop-opacity="0.80"/><stop offset="100%" stop-color="#3d0208" stop-opacity="0.97"/></radialGradient></defs><rect x="0" y="0" width="1000" height="560" fill="url(#bileVig)"/><path d="M0 0 H1000 V92 Q960 175 925 110 Q890 215 845 128 Q800 245 755 115 Q710 198 665 132 Q615 260 565 125 Q515 230 465 135 Q415 270 365 122 Q315 215 265 130 Q210 250 160 118 Q110 205 60 135 Q28 190 0 120 Z" fill="#8f0a16" opacity="0.90"/><path d="M0 0 H1000 V58 Q930 130 870 72 Q805 180 740 80 Q670 155 600 84 Q530 195 460 76 Q390 165 320 82 Q250 190 180 75 Q110 155 45 86 L0 68 Z" fill="#5e040c" opacity="0.88"/><g fill="#7d0712" opacity="0.92"><ellipse cx="510" cy="265" rx="135" ry="96"/><ellipse cx="325" cy="215" rx="108" ry="82"/><ellipse cx="705" cy="240" rx="118" ry="88"/><ellipse cx="430" cy="365" rx="105" ry="76"/><ellipse cx="640" cy="385" rx="112" ry="78"/><ellipse cx="205" cy="335" rx="98" ry="78"/><ellipse cx="835" cy="350" rx="104" ry="80"/><ellipse cx="115" cy="145" rx="92" ry="72"/><ellipse cx="895" cy="140" rx="96" ry="74"/><ellipse cx="135" cy="465" rx="108" ry="80"/><ellipse cx="875" cy="470" rx="115" ry="82"/><ellipse cx="505" cy="485" rx="96" ry="66"/></g><g fill="#b51220" opacity="0.86"><circle cx="495" cy="255" r="72"/><rect x="478" y="270" width="32" height="155" rx="16"/><circle cx="315" cy="205" r="58"/><rect x="302" y="218" width="26" height="142" rx="13"/><circle cx="710" cy="230" r="64"/><rect x="696" y="242" width="28" height="165" rx="14"/><circle cx="425" cy="355" r="54"/><rect x="414" y="365" width="22" height="135" rx="11"/><circle cx="635" cy="375" r="58"/><rect x="622" y="388" width="24" height="132" rx="12"/><circle cx="200" cy="325" r="52"/><rect x="188" y="340" width="24" height="140" rx="12"/><circle cx="835" cy="340" r="56"/><rect x="822" y="355" width="24" height="145" rx="12"/><circle cx="110" cy="140" r="52"/><rect x="96" y="155" width="24" height="165" rx="12"/><circle cx="890" cy="135" r="54"/><rect x="878" y="150" width="24" height="170" rx="12"/></g><g fill="#4d030a" opacity="0.92"><circle cx="445" cy="215" r="18"/><circle cx="575" cy="295" r="22"/><circle cx="370" cy="280" r="16"/><circle cx="620" cy="195" r="19"/><circle cx="260" cy="260" r="15"/><circle cx="775" cy="285" r="20"/><circle cx="545" cy="395" r="18"/><circle cx="350" cy="420" r="17"/><circle cx="735" cy="430" r="19"/><circle cx="485" cy="145" r="16"/><circle cx="170" cy="220" r="14"/><circle cx="845" cy="230" r="16"/></g><g fill="#ff6b78" opacity="0.30"><ellipse cx="472" cy="232" rx="22" ry="12"/><ellipse cx="296" cy="186" rx="18" ry="10"/><ellipse cx="688" cy="208" rx="20" ry="11"/><ellipse cx="408" cy="336" rx="16" ry="9"/><ellipse cx="618" cy="356" rx="18" ry="10"/><ellipse cx="184" cy="306" rx="15" ry="8"/><ellipse cx="818" cy="322" rx="16" ry="9"/></g></svg></div>
 <div id="hudLayer">
   <div class="hud-top">
     <div class="hud-left">
@@ -642,6 +649,14 @@ canvas { display: block; }
     <div class="modal-head"><h3>Armas</h3><button class="modal-close" data-close="modalArmas">✕</button></div>
     <div class="modal-body">
       <div class="arsenal-grid" id="arsenalGrid"></div>
+    </div>
+  </div>
+</div>
+<div id="modalInfectados" class="modal-backdrop">
+  <div class="modal-box" style="max-width:620px;width:94vw;">
+    <div class="modal-head"><h3>Infectados Especiales</h3><button class="modal-close" data-close="modalInfectados">✕</button></div>
+    <div class="modal-body">
+      <div class="arsenal-grid" id="infectedGrid"></div>
     </div>
   </div>
 </div>
@@ -1463,7 +1478,69 @@ function drawDetailedProfileHead(ctx, hx, hy, cfg){
       ctx.beginPath(); ctx.arc(-0.8, -2.0, 6.8, Math.PI * 0.85, Math.PI * 1.92, false); ctx.lineTo(4.5, -3.5); ctx.lineTo(-3.5, 2.0); ctx.closePath(); ctx.fill();
     }
   }
+  // Face accessories (rendered BEFORE helmet so helmets sit naturally over straps/balaclavas)
   const hg = cfg.headgear || 'none';
+  const face = cfg.face || (hg === 'gasmask' ? 'gasmask' : 'none');
+  if(face === 'balaclava'){
+    // Full tactical black ski-mask covering skull & jaw with eye opening
+    ctx.fillStyle = '#1b1f26';
+    ctx.beginPath(); ctx.arc(-0.6, -1.2, 6.8, 0, Math.PI * 2); ctx.fill();
+    ctx.fillRect(-3.6, 1.5, 9.6, 4.2);
+    ctx.fillStyle = skin;
+    ctx.beginPath(); ctx.roundRect(1.8, -2.8, 4.4, 2.6, 1.0); ctx.fill();
+    ctx.fillStyle = '#ffffff'; ctx.fillRect(3.2, -2.0, 2.0, 1.2);
+    ctx.fillStyle = '#111'; ctx.fillRect(4.2, -1.8, 0.9, 1.0);
+  } else if(face === 'bandana_face'){
+    // Tactical lower-face bandana mask with rear knot/strap
+    ctx.strokeStyle = '#1f2329'; ctx.lineWidth = 1.6;
+    ctx.beginPath(); ctx.moveTo(-7.2, 1.0); ctx.lineTo(5.6, 1.2); ctx.stroke();
+    ctx.fillStyle = cfg.faceCol || '#2b3038';
+    ctx.beginPath();
+    ctx.moveTo(0.2, 0.4); ctx.lineTo(6.6, 0.2); ctx.lineTo(6.0, 5.0); ctx.lineTo(1.2, 5.2);
+    ctx.closePath(); ctx.fill();
+    ctx.strokeStyle = '#14171c'; ctx.lineWidth = 0.8; ctx.stroke();
+    // Rear knot tails
+    ctx.fillStyle = cfg.faceCol || '#2b3038';
+    ctx.beginPath(); ctx.moveTo(-7.0, 1.0); ctx.lineTo(-10.2, 2.6); ctx.lineTo(-9.0, 3.8); ctx.lineTo(-6.4, 2.0); ctx.fill();
+  } else if(face === 'goggles'){
+    // Tactical ballistic goggles with elastic rear head strap
+    ctx.strokeStyle = '#1c1f24'; ctx.lineWidth = 2.0;
+    ctx.beginPath(); ctx.moveTo(-7.2, -1.4); ctx.lineTo(3.5, -1.4); ctx.stroke();
+    ctx.fillStyle = '#1b1f26';
+    ctx.beginPath(); ctx.roundRect(2.2, -3.1, 4.8, 3.3, 1.0); ctx.fill();
+    ctx.fillStyle = '#38bdf8';
+    ctx.beginPath(); ctx.roundRect(3.0, -2.5, 3.4, 2.1, 0.7); ctx.fill();
+  } else if(face === 'gasmask'){
+    // Complete gas mask WITH dark elastic rear head harness/straps wrapping around the skull!
+    ctx.strokeStyle = '#181b20'; ctx.lineWidth = 1.9; ctx.lineCap = 'round';
+    ctx.beginPath();
+    ctx.moveTo(-7.2, -2.2); ctx.quadraticCurveTo(-2.0, -3.0, 3.4, -1.2);
+    ctx.moveTo(-6.8, 2.2); ctx.quadraticCurveTo(-2.0, 2.4, 3.0, 2.2);
+    ctx.stroke();
+    // Rear harness buckle pad
+    ctx.fillStyle = '#252930';
+    ctx.fillRect(-7.8, -2.8, 2.4, 5.6);
+    // Rubber respirator faceplate + tinted lens + side canister filter
+    ctx.fillStyle = '#22262c';
+    ctx.beginPath(); ctx.arc(3.8, 1.4, 4.3, 0, Math.PI * 2); ctx.fill();
+    ctx.strokeStyle = '#0e1014'; ctx.lineWidth = 0.9; ctx.stroke();
+    ctx.fillStyle = '#38bdf8';
+    ctx.beginPath(); ctx.ellipse(4.4, -0.6, 2.4, 1.7, 0, 0, Math.PI * 2); ctx.fill();
+    ctx.fillStyle = '#3f4752';
+    ctx.beginPath(); ctx.arc(6.8, 3.1, 2.2, 0, Math.PI * 2); ctx.fill();
+    ctx.strokeStyle = '#111418'; ctx.lineWidth = 0.8; ctx.stroke();
+  } else if(face === 'nvg'){
+    // Night Vision Goggles with rear strap, forehead mount & glowing green optics
+    ctx.strokeStyle = '#181b20'; ctx.lineWidth = 2.0;
+    ctx.beginPath(); ctx.moveTo(-7.2, -2.4); ctx.lineTo(4.2, -2.4); ctx.stroke();
+    ctx.fillStyle = '#252a32';
+    ctx.beginPath(); ctx.roundRect(2.6, -3.8, 6.2, 3.4, 1.0); ctx.fill();
+    ctx.fillStyle = '#4ade80';
+    ctx.beginPath(); ctx.arc(7.8, -2.1, 1.5, 0, Math.PI * 2); ctx.fill();
+    ctx.fillStyle = '#bbf7d0';
+    ctx.beginPath(); ctx.arc(7.6, -2.3, 0.7, 0, Math.PI * 2); ctx.fill();
+  }
+  // Headgear / Helmets (color-matched & distinct SWAT / Military / Desert / Medic)
   if(hg === 'cap'){
     ctx.fillStyle = cfg.hgCol || '#252a32';
     ctx.beginPath(); ctx.arc(-0.5, -3.0, 7.3, Math.PI, Math.PI * 2, false); ctx.closePath(); ctx.fill();
@@ -1472,32 +1549,57 @@ function drawDetailedProfileHead(ctx, hx, hy, cfg){
     ctx.fillStyle = cfg.hgCol || '#8c2323';
     ctx.fillRect(-7.2, -5.2, 13.5, 2.8);
     ctx.beginPath(); ctx.moveTo(-7.2, -3.8); ctx.lineTo(-11.4, -1.6); ctx.lineTo(-10.4, 0.2); ctx.lineTo(-6.8, -2.4); ctx.fill();
-  } else if(hg === 'helmet' || hg === 'mil_helmet'){
-    const hc = hg === 'mil_helmet' ? '#46543a' : '#2a3d54';
-    ctx.fillStyle = hc;
+  } else if(hg === 'swat_helmet' || hg === 'helmet'){
+    // Matte ballistic SWAT helmet with side rail, NVG mount, chinstrap & dark-tinted ballistic visor
+    ctx.fillStyle = '#1b212b';
     ctx.beginPath();
-    ctx.arc(-0.6, -2.4, 8.2, Math.PI * 0.84, Math.PI * 2.04, false);
-    ctx.lineTo(7.0, -2.2);
-    ctx.lineTo(-5.2, 2.6);
+    ctx.arc(-0.6, -2.6, 8.6, Math.PI * 0.80, Math.PI * 2.04, false);
+    ctx.lineTo(7.4, -2.4);
+    ctx.lineTo(-5.8, 2.8);
     ctx.closePath();
     ctx.fill();
-    ctx.strokeStyle = 'rgba(0,0,0,0.45)'; ctx.lineWidth = 0.9; ctx.stroke();
-    if(hg === 'helmet'){
-      ctx.fillStyle = 'rgba(135,205,235,0.52)';
-      ctx.beginPath(); ctx.roundRect(2.6, -2.8, 5.2, 4.8, 1.4); ctx.fill();
-      ctx.strokeStyle = '#18222e'; ctx.lineWidth = 0.9; ctx.stroke();
+    ctx.strokeStyle = '#0b0d12'; ctx.lineWidth = 1.0; ctx.stroke();
+    // Side tactical rail + highlight
+    ctx.fillStyle = '#333d4d';
+    ctx.fillRect(-3.6, -4.2, 6.2, 1.6);
+    // Front NVG mount bracket
+    ctx.fillStyle = '#0f131a';
+    ctx.fillRect(5.2, -5.4, 2.6, 2.4);
+    // Chin strap
+    ctx.strokeStyle = '#14171c'; ctx.lineWidth = 1.3;
+    ctx.beginPath(); ctx.moveTo(-1.8, 0.8); ctx.lineTo(1.8, 5.2); ctx.stroke();
+    // Dark ballistic SWAT face visor shield
+    ctx.fillStyle = 'rgba(30,58,95,0.72)';
+    ctx.beginPath(); ctx.roundRect(3.0, -3.2, 5.4, 5.2, 1.5); ctx.fill();
+    ctx.strokeStyle = '#0d1117'; ctx.lineWidth = 1.0; ctx.stroke();
+    ctx.fillStyle = 'rgba(186,230,253,0.45)';
+    ctx.fillRect(4.0, -2.4, 3.2, 1.1);
+  } else if(hg === 'mil_helmet' || hg === 'desert_helmet' || hg === 'medic_helmet'){
+    const hc = hg === 'desert_helmet' ? '#9c845e' : (hg === 'medic_helmet' ? '#e2e8f0' : '#46543a');
+    const hRim = hg === 'desert_helmet' ? '#6e5b3e' : (hg === 'medic_helmet' ? '#94a3b8' : '#2c3624');
+    ctx.fillStyle = hc;
+    ctx.beginPath();
+    ctx.arc(-0.6, -2.4, 8.4, Math.PI * 0.82, Math.PI * 2.04, false);
+    ctx.lineTo(7.3, -2.2);
+    ctx.lineTo(-5.4, 2.6);
+    ctx.closePath();
+    ctx.fill();
+    ctx.strokeStyle = hRim; ctx.lineWidth = 1.0; ctx.stroke();
+    // Helmet band + chinstrap
+    ctx.fillStyle = hRim;
+    ctx.fillRect(-7.8, -4.0, 14.8, 1.5);
+    ctx.strokeStyle = '#1f231c'; ctx.lineWidth = 1.2;
+    ctx.beginPath(); ctx.moveTo(-1.5, 0.8); ctx.lineTo(1.6, 5.0); ctx.stroke();
+    if(hg === 'medic_helmet'){
+      ctx.fillStyle = '#dc2626';
+      ctx.fillRect(0.6, -7.8, 1.8, 4.4);
+      ctx.fillRect(-0.7, -6.5, 4.4, 1.8);
     }
-  } else if(hg === 'gasmask'){
-    ctx.fillStyle = '#24272c';
-    ctx.beginPath(); ctx.arc(3.8, 1.5, 4.2, 0, Math.PI * 2); ctx.fill();
-    ctx.fillStyle = '#38bdf8';
-    ctx.beginPath(); ctx.ellipse(4.4, -0.4, 2.4, 1.7, 0, 0, Math.PI * 2); ctx.fill();
-    ctx.fillStyle = '#475569';
-    ctx.beginPath(); ctx.arc(6.6, 3.0, 2.1, 0, Math.PI * 2); ctx.fill();
   } else if(hg === 'beret'){
-    ctx.fillStyle = '#991b1b';
-    ctx.beginPath(); ctx.ellipse(-1.2, -6.2, 7.6, 3.3, -0.18, 0, Math.PI * 2); ctx.fill();
-    ctx.strokeStyle = '#450a0a'; ctx.lineWidth = 0.8; ctx.stroke();
+    ctx.fillStyle = cfg.hgCol || '#991b1b';
+    ctx.beginPath(); ctx.ellipse(-1.2, -6.2, 7.8, 3.4, -0.18, 0, Math.PI * 2); ctx.fill();
+    ctx.strokeStyle = '#290707'; ctx.lineWidth = 0.9; ctx.stroke();
+    ctx.fillStyle = '#facc15'; ctx.beginPath(); ctx.arc(3.0, -6.2, 1.1, 0, Math.PI * 2); ctx.fill();
   } else if(hg === 'beanie'){
     ctx.fillStyle = '#374151';
     ctx.beginPath(); ctx.arc(-0.4, -2.6, 7.6, Math.PI * 0.92, Math.PI * 2.04, false); ctx.closePath(); ctx.fill();
@@ -1573,6 +1675,47 @@ const WEAPON_SVG_SPRITES = {
     sp.img = img;
   });
 })();
+const SPECIAL_SVG_PARTS = {
+  charger_torso: { svg: '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 120 110"><path d="M18 46 C14 22, 34 8, 62 12 C84 15, 98 28, 96 52 L88 94 L28 92 Z" fill="#cfa591" stroke="#18120e" stroke-width="3.2" stroke-linejoin="round"/><path d="M22 44 C20 26, 38 14, 62 16 C72 18, 78 24, 74 36 C60 28, 40 30, 26 48 Z" fill="#e6c3b1"/><path d="M24 52 C34 40, 56 38, 72 46 L68 70 L28 66 Z" fill="#b18470" opacity="0.65"/><path d="M40 20 L48 25 L43 28 Z M66 22 L73 20 L71 27 Z" fill="#9e1b22"/><path d="M52 24 Q60 30 68 27" fill="none" stroke="#5f5878" stroke-width="2" stroke-linecap="round"/><path d="M36 42 L86 40 L92 88 L76 96 L34 92 L30 64 Z" fill="#596142" stroke="#161910" stroke-width="3" stroke-linejoin="round"/><path d="M36 14 L52 12 L64 44 L48 46 Z" fill="#68704e" stroke="#161910" stroke-width="2.6" stroke-linejoin="round"/><path d="M41 20 L51 19 M44 27 L55 26 M47 34 L58 33" stroke="#363b27" stroke-width="2.2" stroke-linecap="round"/><path d="M72 18 L84 22 L88 44 L76 44 Z" fill="#4c5338" stroke="#161910" stroke-width="2.4" stroke-linejoin="round"/><path d="M42 48 L84 46 L86 58 L40 60 Z" fill="#464d33" stroke="#1c2015" stroke-width="1.6"/><path d="M44 53 L82 51" stroke="#2c3120" stroke-width="2" stroke-dasharray="6,4"/><path d="M34 64 L48 64 L47 88 L33 87 Z" fill="#636b49" stroke="#161910" stroke-width="2.2" stroke-linejoin="round"/><path d="M34 64 L48 64 L47 72 L34 72 Z" fill="#77805a" stroke="#161910" stroke-width="1.8"/><path d="M49 65 L63 65 L62 90 L48 89 Z" fill="#5f6746" stroke="#161910" stroke-width="2.2" stroke-linejoin="round"/><path d="M49 65 L63 65 L62 73 L49 73 Z" fill="#737c56" stroke="#161910" stroke-width="1.8"/><path d="M64 64 L78 63 L77 89 L63 89 Z" fill="#5b6343" stroke="#161910" stroke-width="2.2" stroke-linejoin="round"/><path d="M64 64 L78 63 L77 72 L64 72 Z" fill="#6e7752" stroke="#161910" stroke-width="1.8"/><path d="M79 62 L91 61 L90 85 L78 86 Z" fill="#4f563a" stroke="#161910" stroke-width="2.2" stroke-linejoin="round"/><path d="M79 62 L91 61 L90 70 L79 70 Z" fill="#636b49" stroke="#161910" stroke-width="1.8"/><path d="M64 46 C72 44, 82 50, 78 60 C72 64, 60 58, 64 46 Z" fill="#8f171d" opacity="0.88"/><path d="M52 74 L58 76 L56 85 L50 82 Z M72 72 L76 78 L71 84 Z" fill="#7d1218" opacity="0.82"/></svg>' },
+  charger_head: { svg: '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 90 90"><path d="M22 36 C20 20, 36 14, 56 18 C72 22, 78 36, 74 52 C70 68, 54 78, 36 74 C22 70, 18 54, 22 36 Z" fill="#cfa490" stroke="#18120e" stroke-width="3" stroke-linejoin="round"/><path d="M24 44 C30 56, 44 68, 62 66 L54 75 L30 70 Z" fill="#ab7d69"/><path d="M44 46 L76 42 L74 68 L52 72 L42 60 Z" fill="#6b0d14" stroke="#18120e" stroke-width="2.4" stroke-linejoin="round"/><path d="M38 44 L48 52 L44 64 L34 54 Z" fill="#a81d26"/><path d="M40 48 L48 56 M38 54 L46 60" stroke="#e06c6c" stroke-width="1.6"/><path d="M48 46 L52 55 L56 45 L60 56 L64 44 L68 55 L72 43 Z" fill="#f7f4e8" stroke="#18120e" stroke-width="1.2" stroke-linejoin="round"/><path d="M50 68 L54 60 L58 69 L62 60 L66 68 L70 59 L73 66 Z" fill="#f2eee0" stroke="#18120e" stroke-width="1.2" stroke-linejoin="round"/><path d="M56 70 L58 84 L54 81 Z M66 68 L69 78 L65 76 Z" fill="#c81e25"/><path d="M62 70 L62 85" stroke="#d9e8ec" stroke-width="2" stroke-linecap="round" opacity="0.8"/><path d="M44 33 L62 31 L66 37 L46 39 Z" fill="#8f6353"/><ellipse cx="56" cy="37" rx="4.2" ry="3.0" fill="#1c120e"/><circle cx="57" cy="36.8" r="2.2" fill="#f5faad"/><ellipse cx="69" cy="36" rx="3.0" ry="2.4" fill="#1c120e"/><circle cx="69.5" cy="36" r="1.6" fill="#f5faad"/><path d="M14 40 C12 16, 32 4, 58 6 C76 8, 84 20, 84 32 L72 34 C56 30, 38 32, 24 44 Z" fill="#586141" stroke="#151910" stroke-width="3.2" stroke-linejoin="round"/><path d="M22 28 C28 14, 48 10, 68 14 C74 16, 78 22, 74 26 C56 20, 38 20, 22 28 Z" fill="#758059"/><path d="M16 38 C32 30, 56 26, 82 31 L78 35 C54 31, 34 34, 22 43 Z" fill="#3b422b"/><path d="M46 14 L54 18 M50 12 L48 21" stroke="#222619" stroke-width="1.8" stroke-linecap="round"/><path d="M62 18 C67 16, 72 22, 68 26 C64 28, 60 22, 62 18 Z" fill="#8f171d" opacity="0.85"/><path d="M30 40 L36 68 L41 66 L35 39 Z" fill="#323826" stroke="#14170f" stroke-width="1.8"/></svg>' },
+  charger_arm: { svg: '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 95 160"><path d="M34 10 C56 6, 78 20, 76 46 C74 66, 66 78, 72 98 C78 118, 86 132, 74 148 C62 158, 36 156, 26 142 C18 128, 22 108, 16 86 C10 62, 12 20, 34 10 Z" fill="#d4ab97" stroke="#18120e" stroke-width="3.4" stroke-linejoin="round"/><path d="M34 16 C50 14, 66 26, 66 44 C60 56, 44 62, 32 52 C24 40, 24 22, 34 16 Z" fill="#ecc9b8"/><path d="M52 54 C64 56, 70 72, 64 92 C52 88, 44 74, 52 54 Z" fill="#b48671"/><path d="M24 88 C36 82, 54 88, 64 106 L58 134 C42 130, 28 112, 24 88 Z" fill="#e5c1af"/><path d="M20 74 C30 98, 34 122, 30 140 L20 132 C16 112, 16 92, 20 74 Z" fill="#a87965"/><path d="M40 26 L54 20 L58 29 L44 35 Z" fill="#8f141b" stroke="#2e090b" stroke-width="1.6"/><path d="M44 28 L53 24" stroke="#e86868" stroke-width="1.8" stroke-linecap="round"/><path d="M54 34 Q62 46 56 60 M58 46 L68 42 M46 66 Q58 76 52 94 M36 102 Q48 114 44 132" fill="none" stroke="#5b547a" stroke-width="2.4" stroke-linecap="round"/><path d="M26 86 C38 96, 48 110, 42 124 C32 116, 22 102, 26 86 Z" fill="#9c161e"/><path d="M30 94 L38 114 M24 106 L28 128" stroke="#c81e25" stroke-width="3" stroke-linecap="round"/><path d="M30 132 C42 126, 64 128, 74 138 C76 148, 64 156, 46 154 C32 152, 24 142, 30 132 Z" fill="#b31b22" opacity="0.88"/><path d="M36 140 L38 152 M48 140 L49 154 M60 139 L61 153 M70 138 L69 149" stroke="#1d0d0d" stroke-width="2.6" stroke-linecap="round"/><circle cx="42" cy="144" r="3.4" fill="#d99a8a" opacity="0.7"/><circle cx="54" cy="145" r="3.6" fill="#d99a8a" opacity="0.7"/><circle cx="65" cy="143" r="3.2" fill="#d99a8a" opacity="0.7"/></svg>' },
+  tank_torso: { svg: '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 150 125"><path d="M14 48 L10 36 L22 33 L28 19 L42 21 L54 8 L68 14 L82 6 L96 15 L108 13 L114 27 Z" fill="#e8cbbd" stroke="#1d130e" stroke-width="2.8" stroke-linejoin="round"/><path d="M28 22 L40 23 M54 11 L66 16 M82 9 L94 17" stroke="#9e1b22" stroke-width="2.4" stroke-linecap="round"/><path d="M10 56 C8 22, 42 8, 86 12 C122 16, 142 38, 134 72 C126 92, 108 104, 96 114 L34 112 C20 98, 12 78, 10 56 Z" fill="#cfa694" stroke="#1d130e" stroke-width="3.6" stroke-linejoin="round"/><path d="M18 48 C26 22, 64 14, 98 22 C112 28, 114 44, 96 50 C70 42, 42 42, 18 48 Z" fill="#ebd0c1"/><path d="M24 52 C40 44, 62 46, 72 60 C54 66, 34 64, 24 52 Z" fill="#e0bca9" stroke="#7d5342" stroke-width="1.6"/><path d="M74 44 C100 38, 130 48, 128 74 C112 86, 84 82, 72 62 Z" fill="#e6c3b1" stroke="#6e4637" stroke-width="2.2"/><path d="M84 64 C104 64, 120 70, 116 84 L80 82 Z" fill="#b48570" opacity="0.8"/><path d="M22 66 C44 62, 68 72, 64 104 L34 104 C24 92, 20 80, 22 66 Z" fill="#ad7f6b"/><path d="M68 84 L106 82 L98 106 L66 106 Z" fill="#bd8f7b" stroke="#7d5342" stroke-width="1.4"/><path d="M76 88 L98 87 M74 96 L94 95" stroke="#855a48" stroke-width="2.0" stroke-linecap="round"/><path d="M34 38 Q50 26 66 32 Q52 40 34 38 Z" fill="#8f141b" stroke="#2e090b" stroke-width="1.5"/><path d="M40 34 L58 32" stroke="#e86868" stroke-width="1.8" stroke-linecap="round"/><path d="M96 62 Q110 54 122 62 Q108 70 96 62 Z" fill="#9c161e"/><path d="M62 24 Q78 36 94 34 M78 34 L74 50 M84 36 L100 46 M46 52 Q60 62 64 78" fill="none" stroke="#565e80" stroke-width="2.4" stroke-linecap="round"/><path d="M34 100 L46 107 L58 100 L72 108 L86 100 L98 106 L100 118 L32 118 Z" fill="#323b45" stroke="#15191e" stroke-width="2.6" stroke-linejoin="round"/></svg>' },
+  tank_head: { svg: '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 85 85"><path d="M16 32 C16 14, 34 8, 54 12 C70 16, 76 30, 72 48 C68 66, 52 72, 34 68 C18 64, 14 48, 16 32 Z" fill="#d4ad9a" stroke="#1d130e" stroke-width="3.2" stroke-linejoin="round"/><path d="M22 24 C32 14, 52 14, 64 22 C52 24, 36 24, 22 24 Z" fill="#ebd0c2"/><path d="M18 44 C26 56, 38 64, 52 64 L36 68 C22 64, 16 54, 18 44 Z" fill="#af816d"/><path d="M40 28 L66 26 L68 34 L42 36 Z" fill="#9e715e"/><ellipse cx="53" cy="33" rx="4.0" ry="2.7" fill="#1a100c"/><circle cx="54" cy="33" r="2.1" fill="#f7fca8"/><ellipse cx="66" cy="33" rx="2.7" ry="2.2" fill="#1a100c"/><circle cx="66.5" cy="33" r="1.5" fill="#f7fca8"/><path d="M36 42 L48 48 L44 62 L32 52 Z" fill="#9e1922"/><path d="M42 42 L72 38 L70 64 L50 68 L40 56 Z" fill="#6b0d14" stroke="#1d130e" stroke-width="2.2" stroke-linejoin="round"/><path d="M46 42 L50 51 L54 41 L58 52 L62 40 L66 51 L70 39 Z" fill="#f6f3e6" stroke="#1d130e" stroke-width="1.1"/><path d="M48 64 L52 56 L56 65 L60 56 L64 64 L68 56 Z" fill="#f0ece0" stroke="#1d130e" stroke-width="1.1"/><path d="M54 66 L57 78 L52 75 Z M64 64 L67 74 L63 72 Z" fill="#c81e25"/><path d="M30 20 L38 25 M24 36 L32 40" stroke="#8f1a20" stroke-width="1.8" stroke-linecap="round"/></svg>' },
+  tank_arm: { svg: '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 125 170"><path d="M42 8 C76 4, 102 26, 94 60 C88 78, 86 90, 98 112 C110 132, 112 148, 94 162 C74 170, 42 164, 30 146 C20 130, 28 108, 18 84 C8 60, 12 16, 42 8 Z" fill="#d4ad9a" stroke="#1d130e" stroke-width="3.6" stroke-linejoin="round"/><path d="M42 14 C68 12, 86 28, 82 52 C72 66, 48 70, 32 56 C22 40, 26 20, 42 14 Z" fill="#efd2c4"/><path d="M64 60 C80 64, 88 82, 82 102 C66 96, 54 80, 64 60 Z" fill="#b48570" stroke="#7d5342" stroke-width="1.6"/><path d="M30 90 C48 82, 74 92, 86 116 L78 144 C56 138, 36 118, 30 90 Z" fill="#e8c6b5"/><path d="M24 76 C36 100, 42 126, 38 146 L26 138 C20 116, 18 96, 24 76 Z" fill="#a67763"/><path d="M38 28 Q56 18 70 30 Q56 42 38 28 Z" fill="#8f141b" stroke="#2e090b" stroke-width="1.6"/><path d="M44 29 L62 29" stroke="#e86868" stroke-width="1.8" stroke-linecap="round"/><path d="M62 42 Q78 56 70 76 M70 58 L86 54 M52 78 Q70 92 66 118 M46 114 Q62 128 58 142" fill="none" stroke="#565e80" stroke-width="2.5" stroke-linecap="round"/><path d="M32 96 Q50 108 52 130 Q36 122 32 96 Z" fill="#9c161e"/><path d="M36 102 L46 124 M28 116 L34 140" stroke="#c81e25" stroke-width="3.0" stroke-linecap="round"/><path d="M34 138 C52 130, 82 134, 98 146 C100 158, 82 166, 58 164 C38 162, 28 150, 34 138 Z" fill="#b31b22" opacity="0.9"/><path d="M46 146 L48 162 M62 147 L63 164 M78 146 L79 162 M92 145 L91 156" stroke="#1c0d0c" stroke-width="2.8" stroke-linecap="round"/></svg>' },
+  tank_arm_back: { svg: '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 125 170"><path d="M42 8 C76 4, 102 26, 94 60 C88 78, 86 90, 98 112 C110 132, 112 148, 94 162 C74 170, 42 164, 30 146 C20 130, 28 108, 18 84 C8 60, 12 16, 42 8 Z" fill="#b58b79" stroke="#1d130e" stroke-width="3.6" stroke-linejoin="round"/><path d="M42 14 C66 14, 82 28, 78 50 C68 62, 46 64, 32 52 Z" fill="#cba18e"/><path d="M34 92 C52 84, 74 94, 84 118 L76 142 C56 136, 38 118, 34 92 Z" fill="#c49a87"/><path d="M62 44 Q76 60 68 80 M52 82 Q66 96 62 120" fill="none" stroke="#4f5673" stroke-width="2.4" stroke-linecap="round"/><path d="M34 138 C52 130, 82 134, 98 146 C100 158, 82 166, 58 164 C38 162, 28 150, 34 138 Z" fill="#99161d" opacity="0.92"/><path d="M46 146 L48 162 M62 147 L63 164 M78 146 L79 162" stroke="#1c0d0c" stroke-width="2.7" stroke-linecap="round"/></svg>' },
+  smoker_torso: { svg: '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 110 115"><path d="M18 32 Q6 18 16 6 Q24 14 28 24 Z" fill="#6ab023" opacity="0.55"/><path d="M10 58 Q0 46 12 36 Q18 46 18 56 Z" fill="#82cc29" opacity="0.45"/><path d="M24 32 C28 16, 56 12, 82 22 L92 50 L84 102 L72 90 L60 106 L48 92 L36 108 L26 92 L18 100 L22 58 Z" fill="#4d5939" stroke="#161c12" stroke-width="3.2" stroke-linejoin="round"/><path d="M36 42 L76 38 L72 86 L40 84 Z" fill="#3c462c"/><path d="M52 54 L66 50 L62 62 L50 60 Z" fill="#82a686" stroke="#161c12" stroke-width="1.6"/><path d="M38 72 L48 70 L45 80 Z" fill="#739477"/><circle cx="48" cy="24" r="14" fill="#50871d" stroke="#17240a" stroke-width="2.6"/><circle cx="48" cy="24" r="10.5" fill="#99eb1c"/><ellipse cx="44" cy="20" rx="4.8" ry="3.2" fill="#e5ff8a"/><circle cx="30" cy="36" r="13" fill="#4c801b" stroke="#17240a" stroke-width="2.6"/><circle cx="30" cy="36" r="9.5" fill="#a8f522"/><ellipse cx="27" cy="32" rx="4.2" ry="2.8" fill="#ebff96"/><circle cx="64" cy="30" r="10.5" fill="#528a1e" stroke="#17240a" stroke-width="2.4"/><circle cx="64" cy="30" r="7.5" fill="#b4f736"/><circle cx="61" cy="27" r="3" fill="#efff9e"/><circle cx="24" cy="54" r="9.5" fill="#4b7d1a" stroke="#17240a" stroke-width="2.4"/><circle cx="24" cy="54" r="6.8" fill="#93e319"/><circle cx="22" cy="51" r="2.6" fill="#dfff7a"/><circle cx="42" cy="46" r="8.5" fill="#4f851c" stroke="#17240a" stroke-width="2.2"/><circle cx="42" cy="46" r="5.8" fill="#9ef01a"/><path d="M76 26 Q92 34 88 52 M80 34 Q96 42 94 56" fill="none" stroke="#c82644" stroke-width="3.6" stroke-linecap="round"/><path d="M76 26 Q92 34 88 52" fill="none" stroke="#f05675" stroke-width="1.6" stroke-linecap="round"/></svg>' },
+  smoker_head: { svg: '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 85 85"><path d="M20 34 C18 16, 34 8, 52 10 C68 12, 74 26, 70 44 C66 64, 52 74, 36 68 C22 62, 18 48, 20 34 Z" fill="#84a888" stroke="#162118" stroke-width="3.2" stroke-linejoin="round"/><path d="M26 20 C36 12, 52 12, 62 20 C50 22, 36 22, 26 20 Z" fill="#a5c7a9"/><path d="M18 32 C16 18, 26 10, 42 10 L36 20 L26 22 L22 34 Z" fill="#232924" stroke="#111512" stroke-width="1.8"/><circle cx="42" cy="22" r="3.4" fill="#9ef01a" stroke="#1a290b" stroke-width="1.4"/><circle cx="34" cy="30" r="2.6" fill="#9ef01a" stroke="#1a290b" stroke-width="1.2"/><ellipse cx="55" cy="32" rx="6.5" ry="5.0" fill="#1e2920"/><circle cx="56" cy="32" r="2.8" fill="#e8ffd4"/><path d="M42 42 L72 38 L68 68 L48 70 L38 56 Z" fill="#6b0d1b" stroke="#162118" stroke-width="2.4" stroke-linejoin="round"/><path d="M46 42 L50 52 L54 41 L58 53 L62 40 L66 51 L70 39 Z" fill="#f5f3e6" stroke="#162118" stroke-width="1.2"/><path d="M48 66 L52 57 L56 67 L60 58 L64 66 L68 58 Z" fill="#efeadd" stroke="#162118" stroke-width="1.2"/><path d="M36 46 L46 56 L40 62 Z" fill="#b31b2c"/><path d="M56 68 L58 82 L54 79 Z" fill="#9ef01a"/></svg>' },
+  hunter_torso: { svg: '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 110"><path d="M20 20 L80 20 L84 96 L16 96 Z" fill="#1e242d" stroke="#0d1014" stroke-width="3.2" stroke-linejoin="round"/><path d="M24 18 L76 18 L80 86 L20 86 Z" fill="#787046" stroke="#14160e" stroke-width="3" stroke-linejoin="round"/><path d="M26 10 L42 10 L44 30 L24 30 Z" fill="#5e5735" stroke="#14160e" stroke-width="2.4"/><path d="M58 10 L74 10 L76 30 L56 30 Z" fill="#5e5735" stroke="#14160e" stroke-width="2.4"/><path d="M30 28 L70 28 L72 48 L28 48 Z" fill="#8b8254"/><rect x="26" y="34" width="48" height="6" rx="1.5" fill="#595232" stroke="#14160e" stroke-width="1.6"/><rect x="26" y="46" width="48" height="6" rx="1.5" fill="#595232" stroke="#14160e" stroke-width="1.6"/><rect x="26" y="58" width="48" height="6" rx="1.5" fill="#595232" stroke="#14160e" stroke-width="1.6"/><rect x="20" y="66" width="18" height="22" rx="2.5" fill="#6b643d" stroke="#14160e" stroke-width="2.2"/><rect x="41" y="66" width="18" height="22" rx="2.5" fill="#6b643d" stroke="#14160e" stroke-width="2.2"/><rect x="62" y="66" width="18" height="22" rx="2.5" fill="#6b643d" stroke="#14160e" stroke-width="2.2"/><rect x="18" y="88" width="64" height="10" rx="2" fill="#544e2f" stroke="#14160e" stroke-width="2.2"/><path d="M46 28 C58 26, 68 38, 62 50 C54 56, 42 46, 46 28 Z" fill="#c81e25"/><path d="M52 46 L56 64 L49 60 Z M60 44 L64 56 L59 54 Z" fill="#a8161d"/></svg>' },
+  hunter_head: { svg: '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 80 80"><path d="M18 34 C16 14, 34 6, 52 10 C68 14, 72 28, 70 46 C66 64, 52 70, 34 68 C20 66, 16 50, 18 34 Z" fill="#1c2026" stroke="#0b0d10" stroke-width="3.2" stroke-linejoin="round"/><path d="M24 22 C32 12, 48 12, 60 18 C48 20, 36 20, 24 22 Z" fill="#323842"/><path d="M40 24 L62 22 L66 36 L44 38 L38 30 Z" fill="#7c9b78" stroke="#0d1014" stroke-width="2" stroke-linejoin="round"/><ellipse cx="54" cy="30" rx="4.5" ry="3.2" fill="#161d17"/><circle cx="55" cy="30" r="2.2" fill="#e8ffd4"/><path d="M34 15 L40 13 L38 19 Z" fill="#7c9b78"/><path d="M42 42 L72 38 L68 64 L48 66 L38 54 Z" fill="#7a0f17" stroke="#0d1014" stroke-width="2.4" stroke-linejoin="round"/><path d="M46 42 L50 51 L54 41 L58 52 L62 40 L66 51 L70 39 Z" fill="#f7f5eb" stroke="#0d1014" stroke-width="1.2"/><path d="M48 62 L52 55 L56 63 L60 55 L64 62 Z" fill="#f0ede2" stroke="#0d1014" stroke-width="1.2"/><path d="M44 62 L46 76 L41 72 Z M56 64 L59 78 L54 75 Z M65 60 L68 72 L64 70 Z" fill="#c81e25"/></svg>' },
+  boomer_torso: { svg: '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 135 125"><path d="M18 52 C14 22, 42 10, 78 18 C104 24, 118 46, 122 72 C126 98, 106 118, 76 118 C46 118, 20 96, 18 52 Z" fill="#d4c2ae" stroke="#1c1410" stroke-width="3.4" stroke-linejoin="round"/><path d="M26 42 C32 20, 62 16, 88 26 C96 34, 92 48, 76 50 C54 44, 38 44, 26 42 Z" fill="#eadccb"/><path d="M56 54 C84 52, 114 66, 114 92 C108 110, 82 114, 58 102 C46 88, 46 66, 56 54 Z" fill="#e5d4c0"/><path d="M24 72 C34 98, 66 116, 104 108 C88 122, 44 120, 24 72 Z" fill="#ab9480"/><path d="M62 48 Q84 56 102 48" fill="none" stroke="#856d5c" stroke-width="2.4" stroke-linecap="round"/><ellipse cx="94" cy="92" rx="3.2" ry="2.2" fill="#7a5e4e"/><path d="M44 36 Q58 46 54 62 M54 46 L68 42 M68 88 Q82 96 96 86 M80 94 L86 108" fill="none" stroke="#5e5a78" stroke-width="2.0" stroke-linecap="round"/><circle cx="48" cy="24" r="9.5" fill="#9e141c" stroke="#2e0709" stroke-width="2"/><circle cx="48" cy="24" r="6.8" fill="#d9232e"/><ellipse cx="45" cy="21" rx="2.8" ry="1.8" fill="#ff9e9e"/><circle cx="30" cy="36" r="8.5" fill="#9e141c" stroke="#2e0709" stroke-width="2"/><circle cx="30" cy="36" r="6.0" fill="#d9232e"/><ellipse cx="28" cy="33" rx="2.4" ry="1.6" fill="#ff9e9e"/><circle cx="64" cy="28" r="7.2" fill="#9e141c" stroke="#2e0709" stroke-width="1.8"/><circle cx="64" cy="28" r="5.0" fill="#e02b36"/><circle cx="62" cy="26" r="1.8" fill="#ffb0b0"/><circle cx="68" cy="100" r="12.5" fill="#7d0e15" stroke="#2b0608" stroke-width="2.2"/><circle cx="68" cy="100" r="9.0" fill="#cf1d28"/><ellipse cx="65" cy="96" rx="3.8" ry="2.4" fill="#ff8f8f"/><path d="M66 108 L68 124 L63 118 Z M74 106 L76 118 L72 115 Z" fill="#c91822"/><circle cx="108" cy="86" r="7.5" fill="#9e141c" stroke="#2e0709" stroke-width="1.8"/><circle cx="108" cy="86" r="5.2" fill="#d9232e"/><path d="M98 64 L106 74 L96 78 Z M46 86 L54 96 L48 100 Z" fill="#a81620" opacity="0.88"/></svg>' },
+  boomer_head: { svg: '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 95 85"><path d="M16 36 C16 14, 34 8, 54 12 C70 16, 76 30, 72 48 C68 68, 50 74, 30 70 C16 66, 14 52, 16 36 Z" fill="#d4c2ae" stroke="#1c1410" stroke-width="3.2" stroke-linejoin="round"/><path d="M24 22 C34 12, 52 12, 64 20 C52 22, 36 22, 24 22 Z" fill="#ece0d0"/><path d="M18 28 Q26 10 44 12 M22 22 Q34 8 50 13" fill="none" stroke="#36322d" stroke-width="2.2" stroke-linecap="round"/><circle cx="54" cy="18" r="3.4" fill="#c91c26" stroke="#2e0709" stroke-width="1.2"/><ellipse cx="54" cy="32" rx="5.0" ry="4.2" fill="#f7e6e6" stroke="#3b1114" stroke-width="1.6"/><circle cx="55.5" cy="32" r="2.0" fill="#a8151d"/><ellipse cx="67" cy="32" rx="3.4" ry="3.4" fill="#f7e6e6" stroke="#3b1114" stroke-width="1.4"/><circle cx="68" cy="32" r="1.5" fill="#a8151d"/><path d="M40 42 L74 38 L70 64 L48 68 L38 56 Z" fill="#6b0a12" stroke="#1c1410" stroke-width="2.2" stroke-linejoin="round"/><path d="M44 42 L48 50 L52 41 L56 51 L60 40 L64 50 L68 39 Z" fill="#f5f0e0" stroke="#1c1410" stroke-width="1.1"/><path d="M46 64 L50 56 L54 65 L58 56 L62 64 Z" fill="#ede6d5" stroke="#1c1410" stroke-width="1.1"/><path d="M56 48 Q74 52 88 64 L80 68 Q68 58 54 58 Z" fill="#cf1b26" stroke="#4d080d" stroke-width="1.4"/><circle cx="88" cy="56" r="2.6" fill="#e02430"/><circle cx="91" cy="70" r="2.2" fill="#cf1b26"/><path d="M52 66 L54 78 L49 75 Z" fill="#b81620"/></svg>' },
+  boomer_arm: { svg: '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 90 120"><path d="M32 10 C54 8, 70 24, 66 48 C62 64, 66 76, 76 92 C82 102, 74 114, 58 112 C44 110, 32 96, 26 76 C18 56, 16 18, 32 10 Z" fill="#d2bfa9" stroke="#1c1410" stroke-width="3.2" stroke-linejoin="round"/><path d="M32 16 C48 14, 60 26, 58 44 C50 54, 36 56, 28 46 Z" fill="#e8dac8"/><circle cx="44" cy="28" r="9.5" fill="#9e141c" stroke="#2e0709" stroke-width="2"/><circle cx="44" cy="28" r="6.8" fill="#d9232e"/><ellipse cx="42" cy="25" rx="2.6" ry="1.6" fill="#ff9e9e"/><circle cx="46" cy="64" r="8.2" fill="#9e141c" stroke="#2e0709" stroke-width="1.8"/><circle cx="46" cy="64" r="5.6" fill="#d9232e"/><circle cx="44" cy="61" r="2.0" fill="#ffa3a3"/><path d="M52 40 Q60 54 54 70 M40 74 Q52 84 56 96" fill="none" stroke="#5e5a78" stroke-width="2.0" stroke-linecap="round"/><path d="M46 98 L44 114 M58 100 L60 116 M70 96 L76 110" stroke="#9e141c" stroke-width="3.2" stroke-linecap="round"/></svg>' },
+  jockey_head: { svg: '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 85 85"><path d="M18 32 C18 14, 34 8, 52 10 C68 14, 74 28, 70 46 C66 64, 52 72, 34 68 C18 64, 16 48, 18 32 Z" fill="#ccc7b0" stroke="#1a1814" stroke-width="3.2" stroke-linejoin="round"/><path d="M24 20 C34 12, 50 12, 62 20 C50 22, 36 22, 24 20 Z" fill="#e5e0ca"/><path d="M18 32 Q24 12 42 12 M22 24 Q34 10 48 14" fill="none" stroke="#2e2b26" stroke-width="2.4" stroke-linecap="round"/><ellipse cx="53" cy="31" rx="5.0" ry="4.2" fill="#f7e6e6" stroke="#2b1111" stroke-width="1.6"/><circle cx="54.5" cy="31" r="2.0" fill="#a8151d"/><ellipse cx="66" cy="31" rx="3.4" ry="3.4" fill="#f7e6e6" stroke="#2b1111" stroke-width="1.4"/><circle cx="67" cy="31" r="1.5" fill="#a8151d"/><path d="M36 42 L48 48 L44 62 L32 52 Z" fill="#9e1922"/><path d="M42 42 L72 38 L68 66 L48 68 L38 56 Z" fill="#6b0c14" stroke="#1a1814" stroke-width="2.2" stroke-linejoin="round"/><path d="M46 42 L50 51 L54 41 L58 52 L62 40 L66 51 L70 39 Z" fill="#f6f3e6" stroke="#1a1814" stroke-width="1.1"/><path d="M48 64 L52 56 L56 65 L60 56 L64 64 Z" fill="#efeadd" stroke="#1a1814" stroke-width="1.1"/><path d="M56 66 L58 78 L53 75 Z" fill="#c81e25"/><path d="M62 66 L62 82" stroke="#dce8eb" stroke-width="1.8" stroke-linecap="round" opacity="0.8"/></svg>' },
+  spitter_torso: { svg: '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 140 130"><path d="M68 24 C86 16, 108 18, 124 24 L120 44 C102 42, 86 46, 70 50 Z" fill="#c9a094" stroke="#1a120e" stroke-width="2.8" stroke-linejoin="round"/><path d="M74 28 Q96 24 118 28 M76 38 Q98 34 116 38" fill="none" stroke="#a61e2a" stroke-width="2.2" stroke-linecap="round"/><circle cx="92" cy="28" r="7.5" fill="#9c141c" stroke="#2b0608" stroke-width="1.8"/><circle cx="92" cy="28" r="5.2" fill="#e02430"/><ellipse cx="90" cy="26" rx="2.2" ry="1.4" fill="#ff9e9e"/><circle cx="106" cy="34" r="5.0" fill="#9c141c" stroke="#2b0608" stroke-width="1.4"/><circle cx="106" cy="34" r="3.4" fill="#e02430"/><circle cx="52" cy="18" r="6.8" fill="#9c141c" stroke="#2b0608" stroke-width="1.6"/><circle cx="52" cy="18" r="4.6" fill="#d9232e"/><circle cx="50" cy="16" r="1.6" fill="#ffa3a3"/><path d="M46 38 L86 42 L82 96 L48 94 Z" fill="#8c866e" stroke="#1a1712" stroke-width="2.2"/><path d="M54 66 L76 62 L72 76 L56 78 Z" fill="#8f1820" opacity="0.82"/><path d="M22 44 C26 22, 48 16, 72 22 L80 42 L68 58 L84 62 L92 106 L80 96 L72 114 L60 98 L48 118 L36 102 L20 120 L14 96 Z" fill="#735e4a" stroke="#1a140f" stroke-width="3.2" stroke-linejoin="round"/><path d="M26 42 C30 26, 48 22, 64 26 L56 54 L26 68 Z" fill="#8f775f"/><path d="M20 82 L54 78 L46 112 L22 110 Z" fill="#4f3f31" opacity="0.72"/><path d="M62 24 L76 42 L64 56 L54 38 Z" fill="#5e4b3a" stroke="#1a140f" stroke-width="2"/><path d="M36 62 L46 58 L48 72 L36 74 Z" fill="#8f141c" stroke="#1a140f" stroke-width="1.6"/><path d="M40 64 L44 70" stroke="#e86868" stroke-width="1.4"/><path d="M68 78 L78 76 L76 88 L68 86 Z" fill="#423428"/></svg>' },
+  spitter_head: { svg: '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 115 90"><path d="M74 16 Q88 6 102 10 Q90 18 78 24 Z" fill="#cfd6de" opacity="0.45"/><path d="M18 34 C18 14, 34 8, 52 12 C68 16, 74 30, 70 48 C66 66, 50 74, 34 68 C20 64, 16 50, 18 34 Z" fill="#ccc5b4" stroke="#1a1612" stroke-width="3.2" stroke-linejoin="round"/><path d="M24 22 C34 12, 50 12, 62 20 C50 22, 36 22, 24 22 Z" fill="#e5dfd0"/><path d="M18 32 Q12 20 26 12 Q36 10 46 13 M16 40 Q6 48 14 58" fill="none" stroke="#3b3833" stroke-width="2.6" stroke-linecap="round"/><ellipse cx="53" cy="31" rx="5.2" ry="4.4" fill="#f7e6e6" stroke="#2e1012" stroke-width="1.6"/><circle cx="54.5" cy="31" r="2.0" fill="#a8151d"/><ellipse cx="66" cy="31" rx="3.4" ry="3.4" fill="#f7e6e6" stroke="#2e1012" stroke-width="1.4"/><circle cx="67" cy="31" r="1.4" fill="#a8151d"/><path d="M36 42 L48 48 L44 64 L32 54 Z" fill="#9e1922"/><path d="M42 40 L72 38 L68 68 L48 70 L38 56 Z" fill="#6b0a12" stroke="#1a1612" stroke-width="2.2" stroke-linejoin="round"/><path d="M46 40 L50 50 L54 39 L58 51 L62 39 L66 49 L70 38 Z" fill="#f6f3e6" stroke="#1a1612" stroke-width="1.1"/><path d="M48 66 L52 57 L56 67 L60 57 L64 66 Z" fill="#efeadd" stroke="#1a1612" stroke-width="1.1"/><path d="M56 48 Q84 52 112 66 L104 76 Q78 62 54 60 Z" fill="#d91e2a" stroke="#59090f" stroke-width="1.6" stroke-linejoin="round"/><path d="M62 52 Q86 58 106 68" fill="none" stroke="#ff7a6b" stroke-width="2.4" stroke-linecap="round"/><circle cx="102" cy="54" r="3.0" fill="#e82a36"/><circle cx="110" cy="76" r="2.6" fill="#d91e2a"/><path d="M52 68 L54 82 L49 78 Z" fill="#b81620"/></svg>' },
+  jockey_torso: { svg: '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 140 100"><path d="M24 54 C14 60, 8 74, 16 86 C22 92, 34 86, 36 74 Z" fill="#8f1219" stroke="#260608" stroke-width="2.2"/><path d="M20 66 L10 76 L18 82 L26 72 Z" fill="#e3dac8" stroke="#261a14" stroke-width="1.8"/><path d="M26 68 Q18 88 28 94 Q38 92 34 74 M36 66 Q42 84 36 92 M18 60 Q8 68 4 74" fill="none" stroke="#c91c26" stroke-width="3.6" stroke-linecap="round"/><path d="M26 68 Q18 88 28 94" fill="none" stroke="#f05a65" stroke-width="1.4" stroke-linecap="round"/><path d="M36 28 L42 18 L52 22 L60 12 L70 18 L80 12 L90 22 Z" fill="#dfd9c3" stroke="#1c1914" stroke-width="2.4" stroke-linejoin="round"/><path d="M24 58 C24 30, 50 14, 86 18 C110 22, 124 36, 122 56 C118 72, 98 78, 72 76 L32 72 Z" fill="#c9c4ac" stroke="#1a1814" stroke-width="3.2" stroke-linejoin="round"/><path d="M34 46 C44 26, 72 20, 98 28 C102 38, 92 48, 72 46 Z" fill="#e0dbc5"/><path d="M32 48 C40 24, 68 18, 94 26 L102 58 L88 74 L76 64 L62 76 L48 64 L32 74 L26 60 Z" fill="#c4bfb2" stroke="#1c1a16" stroke-width="2.6" stroke-linejoin="round"/><path d="M44 36 L86 34 L82 64 L42 62 Z" fill="#9c9689" opacity="0.6"/><path d="M78 22 Q94 34 86 52" fill="none" stroke="#d9d4c7" stroke-width="4.2" stroke-linecap="round"/><path d="M78 22 Q94 34 86 52" fill="none" stroke="#24201b" stroke-width="1.8" stroke-linecap="round"/><path d="M46 42 L60 48 L52 60 Z M76 48 L88 54 L82 64 Z" fill="#a81820" opacity="0.88"/></svg>' },
+};
+(function initSpecialSvgParts(){
+  Object.keys(SPECIAL_SVG_PARTS).forEach(k => {
+    const sp = SPECIAL_SVG_PARTS[k];
+    const img = new Image();
+    img.onload = () => {
+      if(document.getElementById('modalInfectados')?.classList.contains('active')) renderInfectedModal();
+    };
+    img.src = 'data:image/svg+xml;charset=utf-8,' + encodeURIComponent(sp.svg);
+    sp.img = img;
+  });
+})();
+function drawSvgPart(ctx, key, x, y, w, h, rot, ox, oy){
+  const sp = SPECIAL_SVG_PARTS[key];
+  if(!sp || !sp.img || !sp.img.complete || !sp.img.naturalWidth) return false;
+  ctx.save();
+  ctx.translate(x, y);
+  if(rot) ctx.rotate(rot);
+  ctx.drawImage(sp.img, -(ox || 0), -(oy || 0), w, h);
+  ctx.restore();
+  return true;
+}
 function drawWeaponDetailed(ctx, wid, muzzleFlash){
   const w = WEAPONS[wid] || WEAPONS.beretta;
   const M = '#2b2f37', MH = '#5b626d', ML = '#101215', PL = '#1a1c20', PH = '#30343c';
@@ -1735,16 +1878,16 @@ function weaponHold(wid){
   return w.kind === 'shotgun' ? 'hip' : 'stock';
 }
 function weaponPivotLocalXY(wid, shX, shY, lAim, healing){
-  if(healing) return { x: shX + 1.8, y: shY + 2.0 };
+  if(healing) return { x: shX + 2.4, y: shY + 2.2 };
   const hold = weaponHold(wid);
-  if(hold === 'hip') return { x: shX + 4.0, y: shY + 12.5 };
-  if(hold === 'stock') return { x: shX + 2.2 + Math.cos(lAim) * 8.0, y: shY + 1.5 + Math.sin(lAim) * 8.0 };
-  return { x: shX + 3.0, y: shY + 2.0 };
+  if(hold === 'hip') return { x: shX + 6.5, y: shY + 12.2 };
+  if(hold === 'stock') return { x: shX + 3.4 + Math.cos(lAim) * 9.8, y: shY + 1.6 + Math.sin(lAim) * 9.8 };
+  return { x: shX + 4.8 + Math.cos(lAim) * 11.8, y: shY + 1.8 + Math.sin(lAim) * 11.8 };
 }
 function getWeaponPivotWorld(s){
   const dir = Math.cos(s.aim) >= 0 ? 1 : -1;
   if(s.incap){
-    return { x: s.x + dir * 8, y: s.y - 10, dir };
+    return { x: s.x + dir * 2, y: s.y - 12, dir };
   }
   const spd = s.speedRatio || 0;
   const breath = Math.sin(gameTime * 2.5 + (s.id || 0)) * 0.45;
@@ -1814,10 +1957,15 @@ function drawSurvivorModel(ctx, s, isPreview){
     ctx.lineWidth = s.incap ? 3.2 : 2.6;
     if(s.incap){
       ctx.globalAlpha = 0.20;
-      ctx.beginPath(); ctx.roundRect(-21, -16, 36, 17, 7); ctx.fill();
+      ctx.beginPath();
+      ctx.roundRect(-25, -16, 51, 16, 7);
+      ctx.fill();
+      ctx.beginPath(); ctx.arc(-17, -18, 7.6, 0, Math.PI * 2); ctx.fill();
       ctx.globalAlpha = 0.92;
+      ctx.beginPath();
+      ctx.roundRect(-25, -16, 51, 16, 7);
       ctx.stroke();
-      ctx.beginPath(); ctx.arc(10, -14, 7.5, 0, Math.PI * 2); ctx.stroke();
+      ctx.beginPath(); ctx.arc(-17, -18, 7.6, 0, Math.PI * 2); ctx.stroke();
     } else {
       ctx.globalAlpha = 0.16;
       ctx.beginPath();
@@ -1837,32 +1985,56 @@ function drawSurvivorModel(ctx, s, isPreview){
     ctx.restore();
   }
   ctx.fillStyle = 'rgba(0,0,0,0.34)';
-  ctx.beginPath(); ctx.ellipse(0, 1.5, s.incap ? 19 : 13, s.incap ? 6 : 4.5, 0, 0, Math.PI * 2); ctx.fill();
+  ctx.beginPath(); ctx.ellipse(0, 2.0, s.incap ? 27 : 13, s.incap ? 7 : 4.5, 0, 0, Math.PI * 2); ctx.fill();
   ctx.scale(dir, 1);
   if(s.incap){
-    ctx.fillStyle = pants.thigh;
-    drawTaperedLimb(ctx, -18, -3, -8, -5, 4.2, 3.6, shadeHex(pants.thigh, -15), null, null);
-    drawTaperedLimb(ctx, -8, -5, 2, -2, 3.4, 3.0, shadeHex(pants.shin, -15), null, pants.stripes);
-    drawCombatBoot(ctx, 2, -2, -0.4, pants.boot, true);
-    drawTaperedLimb(ctx, -15, -2, -4, -7, 4.4, 3.6, pants.thigh, null, null);
-    drawTaperedLimb(ctx, -4, -7, 6, -1, 3.5, 3.0, pants.shin, null, pants.stripes);
-    drawCombatBoot(ctx, 6, -1, 0.25, pants.boot, false);
-    ctx.fillStyle = topCol;
-    ctx.beginPath(); ctx.roundRect(-22, -13, 18, 10, 4); ctx.fill();
-    drawDetailedProfileHead(ctx, -4, -15, { gender:cfg.gender, hair:cfg.hair, hairCol:cfg.hairCol, headgear:cfg.headgear, skin });
+    const br = Math.sin(gameTime * 3.8 + (s.id || 0)) * 0.65;
+    // Support back arm propped against the ground
+    drawTaperedLimb(ctx, -14, -11 + br, -22, -5, 3.1, 2.6, topDark, null, null);
+    drawTaperedLimb(ctx, -22, -5, -18, -1, 2.5, 2.2, skin, null, null);
+    ctx.fillStyle = '#16181c'; ctx.beginPath(); ctx.arc(-18, -0.5, 2.2, 0, Math.PI * 2); ctx.fill();
+    // Back leg stretched forward on the ground
+    drawTaperedLimb(ctx, -4, -5.5, 10, -7.5, 4.3, 3.5, shadeHex(pants.thigh, -16), null, null);
+    drawTaperedLimb(ctx, 10, -7.5, 23.5, -3.0, 3.4, 2.9, shadeHex(pants.shin, -16), null, pants.stripes);
+    drawCombatBoot(ctx, 24.5, -2.5, -1.15, pants.boot, true);
+    // Reclined torso leaning back on the ground with jacket & belt
     ctx.save();
-    ctx.translate(8, -10);
-    ctx.rotate(localAim);
-    drawTaperedLimb(ctx, -11, 0, -3, 2, 3.2, 2.7, topCol, null, null);
-    drawTaperedLimb(ctx, -3, 2, 2, 0, 2.6, 2.3, topCol, null, null);
+    ctx.translate(-5, -5.5);
+    ctx.rotate(-1.02 + br * 0.03);
+    ctx.fillStyle = topCol;
+    ctx.beginPath(); ctx.roundRect(isFem ? -5.0 : -5.8, -16.5, isFem ? 10.0 : 11.6, 17.5, 4.2); ctx.fill();
+    ctx.fillStyle = topDark;
+    ctx.fillRect(isFem ? -4.8 : -5.5, -15.5, 3.4, 15.5);
+    ctx.fillStyle = '#23262b';
+    ctx.fillRect(isFem ? -5.0 : -5.8, -1.8, isFem ? 10.0 : 11.6, 2.8);
+    ctx.restore();
+    // Front leg slightly bent at knee, resting on heel
+    drawTaperedLimb(ctx, -2.5, -4.0, 10.5, -11.5, 4.5, 3.6, pants.thigh, null, null);
+    drawTaperedLimb(ctx, 10.5, -11.5, 22.0, -1.5, 3.5, 3.0, pants.shin, null, pants.stripes);
+    drawCombatBoot(ctx, 23.0, -1.0, -0.65, pants.boot, false);
+    // Head propped up looking forward
+    ctx.save();
+    ctx.translate(-16.5, -17.5 + br);
+    ctx.rotate(clamp(localAim * 0.14, -0.22, 0.22));
+    drawDetailedProfileHead(ctx, 0, 0, { gender:cfg.gender, hair:cfg.hair, hairCol:cfg.hairCol, headgear:cfg.headgear, face:cfg.face || 'none', skin });
+    ctx.restore();
+    // Aiming arm & actual secondary weapon (Beretta / Dual Beretta / Deagle / Recortada)
     const incapWid = getPistolWid(s);
+    const shX = -12.5, shY = -12.0 + br;
+    const pvX = 2.0, pvY = -12.0 + br;
+    const elbX = (shX + pvX) * 0.5 - 1.5, elbY = Math.max(shY, pvY) + 3.2;
+    drawTaperedLimb(ctx, shX, shY, elbX, elbY, 3.3, 2.7, topCol, null, null);
+    drawTaperedLimb(ctx, elbX, elbY, pvX, pvY, 2.7, 2.3, topCol, null, null);
+    ctx.save();
+    ctx.translate(pvX, pvY);
+    ctx.rotate(localAim);
     if(incapWid === 'dual_beretta'){
       ctx.save(); ctx.translate(4.2, 2.8); drawWeaponDetailed(ctx, 'beretta', s.dualHand === 1 ? s.flashT : 0); ctx.restore();
       ctx.save(); ctx.translate(0, -1.2); drawWeaponDetailed(ctx, 'beretta', s.dualHand === 0 ? s.flashT : 0); ctx.restore();
     } else {
-      drawWeaponDetailed(ctx, 'beretta', s.flashT);
+      drawWeaponDetailed(ctx, incapWid, s.flashT);
     }
-    ctx.fillStyle = '#141518'; ctx.beginPath(); ctx.arc(0, 1, 2.4, 0, Math.PI * 2); ctx.fill();
+    ctx.fillStyle = '#141518'; ctx.beginPath(); ctx.arc(0, 1.2, 2.3, 0, Math.PI * 2); ctx.fill();
     ctx.restore();
     ctx.restore();
     return;
@@ -1888,7 +2060,7 @@ function drawSurvivorModel(ctx, s, isPreview){
       drawCombatBoot(ctx, 7, -1 + str * 3, 0.25 - str * 0.3, pants.boot, false);
       ctx.fillStyle = topCol;
       ctx.beginPath(); ctx.roundRect(-22, -13, 18, 10, 4); ctx.fill();
-      drawDetailedProfileHead(ctx, -4, -15 + str2 * 1.4, { gender:cfg.gender, hair:cfg.hair, hairCol:cfg.hairCol, headgear:cfg.headgear, skin });
+      drawDetailedProfileHead(ctx, -4, -15 + str2 * 1.4, { gender:cfg.gender, hair:cfg.hair, hairCol:cfg.hairCol, headgear:cfg.headgear, face:cfg.face || 'none', skin });
       // Flailing arms trying to push attacker off
       drawTaperedLimb(ctx, -12, -10, -4 + str * 4, -19 + str2 * 3, 3.2, 2.6, topDark, null, null);
       drawTaperedLimb(ctx, -8, -10, 2 - str * 4, -18 - str2 * 3, 3.2, 2.6, topCol, null, null);
@@ -1915,7 +2087,7 @@ function drawSurvivorModel(ctx, s, isPreview){
         const ty = shY + 2 + k * 4.5;
         ctx.beginPath(); ctx.ellipse(shX, ty, 7.2, 2.2, 0.15, 0, Math.PI * 2); ctx.stroke();
       }
-      drawDetailedProfileHead(ctx, shX - 1.5, shY - 7.5 + choke * 1.2, { gender:cfg.gender, hair:cfg.hair, hairCol:cfg.hairCol, headgear:cfg.headgear, skin });
+      drawDetailedProfileHead(ctx, shX - 1.5, shY - 7.5 + choke * 1.2, { gender:cfg.gender, hair:cfg.hair, hairCol:cfg.hairCol, headgear:cfg.headgear, face:cfg.face || 'none', skin });
       // Hands clawing at throat
       drawTaperedLimb(ctx, shX + 1, shY + 2, shX + 3, shY - 4 + choke * 1.5, 3.2, 2.5, topCol, null, null);
       ctx.fillStyle = '#16181c'; ctx.beginPath(); ctx.arc(shX + 3, shY - 4 + choke * 1.5, 2.3, 0, Math.PI * 2); ctx.fill();
@@ -1935,7 +2107,7 @@ function drawSurvivorModel(ctx, s, isPreview){
       drawCombatBoot(ctx, 6 + sway, 0, 0.2, pants.boot, false);
       ctx.fillStyle = topCol;
       ctx.beginPath(); ctx.roundRect(shX - 7, shY, 12, 14, 4); ctx.fill();
-      drawDetailedProfileHead(ctx, shX + 2.5, shY - 4.5, { gender:cfg.gender, hair:cfg.hair, hairCol:cfg.hairCol, headgear:cfg.headgear, skin });
+      drawDetailedProfileHead(ctx, shX + 2.5, shY - 4.5, { gender:cfg.gender, hair:cfg.hair, hairCol:cfg.hairCol, headgear:cfg.headgear, face:cfg.face || 'none', skin });
       // Hands raised trying to pull Jockey off head
       drawTaperedLimb(ctx, shX, shY + 2, shX + 3, shY - 11 + sway * 0.6, 3.2, 2.5, topCol, null, null);
       ctx.fillStyle = '#16181c'; ctx.beginPath(); ctx.arc(shX + 3, shY - 11 + sway * 0.6, 2.3, 0, Math.PI * 2); ctx.fill();
@@ -2050,49 +2222,67 @@ function drawSurvivorModel(ctx, s, isPreview){
     ctx.fillRect(shX - 3.2, shY + 6.0, 6.4, 2.4);
   }
   if(cfg.top === 'hazmat'){
-    ctx.fillStyle = '#d4a017';
-    ctx.fillRect(shX - 5.4, shY + 0.5, 10.8, 13.5);
-    ctx.fillStyle = '#202428';
-    ctx.fillRect(shX - 5.4, shY + 10.5, 10.8, 2.2);
-  }
-  if(cfg.top === 'vest' || cfg.top === 'tactical'){
-    const vc = '#2c2f2a';
-    const strapC = '#20221e';
+    // Bright yellow sealed NBQ Hazmat suit with black chemical seal stripes
+    ctx.fillStyle = '#eab308';
+    ctx.fillRect(shX - 6.0, shY - 0.5, 12.2, 16.5);
+    ctx.fillStyle = '#181b20';
+    ctx.fillRect(shX - 6.0, shY + 5.0, 12.2, 2.0);
+    ctx.fillRect(shX - 6.0, shY + 11.2, 12.2, 2.2);
+  } else if(cfg.top === 'medic'){
+    // Tactical Medic jacket with bright white patch & bold red cross
+    ctx.fillStyle = '#f8fafc';
+    ctx.beginPath(); ctx.roundRect(shX - 3.6, shY + 2.4, 8.2, 8.2, 1.5); ctx.fill();
+    ctx.fillStyle = '#dc2626';
+    ctx.fillRect(shX - 0.6, shY + 3.6, 2.2, 5.8);
+    ctx.fillRect(shX - 2.4, shY + 5.4, 5.8, 2.2);
+    ctx.fillStyle = '#1e293b';
+    ctx.fillRect(hipX - waistW, hipY - 4.2, waistW * 2 + 1.2, 3.2);
+  } else if(cfg.top === 'tactical'){
+    // Heavy SWAT Ballistic Armor: shoulder pauldrons, matte dark armor plate & bright SWAT chest bar
+    ctx.fillStyle = '#141820';
+    ctx.beginPath(); ctx.roundRect(shX - 6.6, shY - 1.6, 13.4, 5.2, 2.0); ctx.fill();
+    ctx.fillStyle = '#1f2633';
+    ctx.beginPath(); ctx.roundRect(hipX - waistW - 0.8, shY + 2.6, waistW * 2 + 2.4, 12.8, 2.2); ctx.fill();
+    ctx.strokeStyle = '#090b0f'; ctx.lineWidth = 1.0; ctx.stroke();
+    // High-contrast white SWAT badge bar across chest
+    ctx.fillStyle = '#e2e8f0';
+    ctx.fillRect(shX - 3.6, shY + 4.4, 8.4, 2.2);
+    // Heavy utility belt & pouches
+    ctx.fillStyle = '#0f131a';
+    ctx.fillRect(hipX - waistW - 0.6, hipY - 4.4, waistW * 2 + 2.0, 3.6);
+    ctx.fillStyle = '#475569';
+    ctx.fillRect(hipX - 4.0, hipY - 4.0, 2.6, 2.8);
+    ctx.fillRect(hipX + 1.2, hipY - 4.0, 2.6, 2.8);
+  } else if(cfg.top === 'vest'){
+    // Military MOLLE Plate Carrier (color-matched olive or desert tan) with 3 distinct ammo pouches
+    const isSand = (topCol === '#8c6c4a' || topCol === '#967a54' || topCol === '#8c724d' || cfg.pants === 'sand');
+    const vc = isSand ? '#7a6343' : '#33402b';
+    const strapC = isSand ? '#5c4a31' : '#232d1e';
+    const pouchC = isSand ? '#634f34' : '#263020';
     ctx.fillStyle = strapC;
-    ctx.beginPath();
-    ctx.moveTo(shX - 4.8, shY - 1.8); ctx.lineTo(shX - 1.2, shY - 1.5); ctx.lineTo(shX - 1.8, shY + 4.5); ctx.lineTo(shX - 5.4, shY + 4.2);
-    ctx.closePath(); ctx.fill();
-    ctx.beginPath();
-    ctx.moveTo(shX + 1.0, shY - 1.4); ctx.lineTo(shX + 4.6, shY - 0.8); ctx.lineTo(shX + 4.2, shY + 4.8); ctx.lineTo(shX + 0.6, shY + 4.4);
-    ctx.closePath(); ctx.fill();
-    ctx.fillStyle = '#6f7378';
-    ctx.fillRect(shX - 4.2, shY + 1.2, 2.2, 1.3);
-    ctx.fillRect(shX + 1.6, shY + 1.4, 2.2, 1.3);
+    ctx.fillRect(shX - 4.8, shY - 1.8, 3.4, 6.2);
+    ctx.fillRect(shX + 1.2, shY - 1.4, 3.4, 6.2);
     ctx.fillStyle = vc;
-    ctx.beginPath(); ctx.roundRect(hipX - waistW - 0.4, shY + 3.2, waistW * 2 + 1.8, 12.2, 2.2); ctx.fill();
-    ctx.strokeStyle = 'rgba(0,0,0,0.45)'; ctx.lineWidth = 0.85; ctx.stroke();
-    ctx.strokeStyle = 'rgba(255,255,255,0.12)'; ctx.lineWidth = 0.7;
+    ctx.beginPath(); ctx.roundRect(hipX - waistW - 0.4, shY + 3.0, waistW * 2 + 1.8, 12.4, 2.2); ctx.fill();
+    ctx.strokeStyle = 'rgba(0,0,0,0.5)'; ctx.lineWidth = 0.9; ctx.stroke();
     for(let pc = 0; pc < 3; pc++){
-      const px = hipX - waistW + 0.9 + pc * ((waistW * 2 - 2.6) / 2);
-      ctx.fillStyle = '#23251f';
-      ctx.beginPath(); ctx.roundRect(px, shY + 5.6, 3.4, 4.6, 0.8); ctx.fill();
-      ctx.strokeStyle = 'rgba(0,0,0,0.5)'; ctx.lineWidth = 0.5; ctx.stroke();
-      ctx.fillStyle = '#7a7e84'; ctx.fillRect(px + 1.0, shY + 5.6, 1.4, 1.0);
+      const px = hipX - waistW + 0.8 + pc * ((waistW * 2 - 2.4) / 2);
+      ctx.fillStyle = pouchC;
+      ctx.beginPath(); ctx.roundRect(px, shY + 6.4, 3.4, 5.2, 0.8); ctx.fill();
+      ctx.strokeStyle = 'rgba(0,0,0,0.55)'; ctx.lineWidth = 0.6; ctx.stroke();
     }
-    ctx.fillStyle = 'rgba(255,255,255,0.10)';
-    ctx.fillRect(hipX - waistW + 0.6, shY + 3.4, waistW * 2 - 0.8, 0.8);
-    ctx.fillStyle = '#3c3e36';
-    ctx.fillRect(hipX - 4.6, hipY - 4.5, 4.2, 5.2);
-    ctx.fillRect(hipX + 0.8, hipY - 4.5, 4.2, 5.2);
   } else {
-    ctx.strokeStyle = '#3b372e'; ctx.lineWidth = 2.6;
-    ctx.beginPath(); ctx.moveTo(shX - 4.2, shY + 0.5); ctx.quadraticCurveTo(shX + 1.5, shY + 5.5, hipX - 5.2, hipY - 2.0); ctx.stroke();
-    ctx.fillStyle = '#423d33';
-    ctx.fillRect(hipX - 6.6, hipY - 3.6, 5.0, 4.4);
-    ctx.fillRect(hipX + 0.6, hipY - 3.2, 5.2, 4.4);
+    // Open Civilian Jacket with clearly visible light inner t-shirt & folded lapels
+    ctx.fillStyle = '#e5e7eb';
+    ctx.fillRect(shX - 1.6, shY + 0.5, 4.4, 14.5);
+    ctx.fillStyle = shadeHex(topCol, -30);
+    ctx.fillRect(shX - 3.6, shY + 0.5, 2.0, 14.5);
+    ctx.fillRect(shX + 2.8, shY + 0.5, 2.0, 14.5);
+    ctx.fillStyle = '#292524';
+    ctx.fillRect(hipX - waistW, hipY - 3.4, waistW * 2 + 0.8, 2.8);
   }
   ctx.restore();
-  drawDetailedProfileHead(ctx, shX + 1.5, shY - 8.2, { gender:cfg.gender, hair:cfg.hair, hairCol:cfg.hairCol, headgear:cfg.headgear, skin });
+  drawDetailedProfileHead(ctx, shX + 1.5, shY - 8.2, { gender:cfg.gender, hair:cfg.hair, hairCol:cfg.hairCol, headgear:cfg.headgear, face:cfg.face || 'none', skin });
   if(!isHealing){
     if(isDual){
       ctx.save();
@@ -2114,7 +2304,7 @@ function drawSurvivorModel(ctx, s, isPreview){
     }
     ctx.restore();
   }
-  const ikArmFront = solveIK(shX - 1.2, shY + 2.2, hbX, hbY, 9.6, 9.2, -1);
+  const ikArmFront = solveIK(shX - 1.0, shY + 2.2, hbX, hbY, 10.6, 10.2, -1);
   drawTaperedLimb(ctx, shX - 1.2, shY + 2.2, ikArmFront.x, ikArmFront.y, 3.8, 3.1, topCol, 'rgba(0,0,0,0.24)', null);
   const uaAng = Math.atan2(ikArmFront.y - (shY + 2.2), ikArmFront.x - (shX - 1.2));
   ctx.save();
@@ -2159,7 +2349,7 @@ function drawSurvivorModel(ctx, s, isPreview){
     ctx.fillStyle = '#6dff8b'; ctx.fillRect(s.x - 17, s.y - 65, 34 * pct, 3);
   }
   if(s.bileT > 0 && !isPreview){
-    ctx.fillStyle = 'rgba(130,210,50,0.28)';
+    ctx.fillStyle = 'rgba(185,20,32,0.34)';
     ctx.beginPath(); ctx.arc(s.x, s.y - 26, 20, 0, Math.PI * 2); ctx.fill();
   }
 }
@@ -2233,176 +2423,406 @@ function drawSpecialZombie(ctx, z){
   ctx.translate(z.x, z.y - (z.zH || 0));
   if(z.kind === 'tank'){
     ctx.fillStyle = 'rgba(0,0,0,0.44)';
-    ctx.beginPath(); ctx.ellipse(0, 3 + (z.zH || 0), 30, 10, 0, 0, Math.PI * 2); ctx.fill();
+    ctx.beginPath(); ctx.ellipse(0, 3 + (z.zH || 0), 32, 10, 0, 0, Math.PI * 2); ctx.fill();
     ctx.scale(dir, 1);
-    const bob = spd > 0.05 ? -Math.abs(Math.sin(z.walkPhase * Math.PI * 2)) * 4.5 : Math.sin(gameTime * 3.0) * 1.2;
+    const bob = spd > 0.05 ? -Math.abs(Math.sin(z.walkPhase * Math.PI * 2)) * 4.2 : Math.sin(gameTime * 3.0) * 1.1;
     const ripping = z.rockRipT > 0;
-    const hipX = -4, hipY = -28 + bob + (ripping ? 7 : 0);
-    const shX = hipX + (ripping ? 16 : 12), shY = hipY - 27 + (ripping ? 8 : 0);
-    const fB = calcGaitFoot(z.walkPhase, true, spd, 1.3, 1.2);
-    const fF = calcGaitFoot(z.walkPhase, false, spd, 1.3, 1.2);
-    const ikB = solveIK(hipX - 4, hipY + 2, fB.x - 3, fB.y - 2, 15.5, 15.5, 1);
-    const ikF = solveIK(hipX + 4, hipY + 2, fF.x + 3, fF.y - 2, 15.5, 15.5, 1);
-    const punch = z.atkAnim > 0 ? Math.sin((z.atkAnim / 0.4) * Math.PI) * 22 : 0;
-    const armBx = ripping ? (shX + 12) : (shX + 14 + Math.sin(z.walkPhase * Math.PI * 2) * 12 + punch);
-    const armBy = ripping ? 0 : (shY + 34 + Math.cos(z.walkPhase * Math.PI * 2) * 6 - punch * 0.4);
-    const ikAB = solveIK(shX + 5, shY + 2, armBx, armBy, 19, 19, -1);
-    const armFx = ripping ? (shX + 8) : (shX + 10 - Math.sin(z.walkPhase * Math.PI * 2) * 12 + punch);
-    const armFy = ripping ? 2 : (shY + 36 - Math.cos(z.walkPhase * Math.PI * 2) * 6 - punch * 0.4);
-    const ikAF = solveIK(shX - 5, shY + 4, armFx, armFy, 19.5, 19.5, -1);
+    const hipX = -6, hipY = -27 + bob + (ripping ? 7 : 0);
+    const shX = hipX + (ripping ? 15 : 11), shY = hipY - 26 + (ripping ? 7 : 0);
+    const fB = calcGaitFoot(z.walkPhase, true, spd, 1.32, 1.18);
+    const fF = calcGaitFoot(z.walkPhase, false, spd, 1.32, 1.18);
+    const ikB = solveIK(hipX - 4, hipY + 2, fB.x - 4, fB.y - 2, 15.8, 15.8, 1);
+    const ikF = solveIK(hipX + 5, hipY + 2, fF.x + 4, fF.y - 2, 15.8, 15.8, 1);
+    const walkSw = spd > 0.04 ? Math.sin(z.walkPhase * Math.PI * 2) : Math.sin(gameTime * 2.4) * 0.14;
+    const punchP = z.atkAnim > 0 ? Math.sin(clamp(z.atkAnim / 0.4, 0, 1) * Math.PI) : 0;
     const INK = '#1d130f';
-    const torso = () => {
-      ctx.beginPath();
-      ctx.moveTo(hipX - 11, hipY + 4);
-      ctx.quadraticCurveTo(hipX - 18, shY - 6, shX - 6, shY - 12);
-      ctx.quadraticCurveTo(shX + 16, shY - 10, shX + 15, shY + 12);
-      ctx.lineTo(hipX + 10, hipY + 5);
-      ctx.closePath();
-    };
-    // Pasada 1 (silueta): todas las piezas en un color oscuro y algo mas gruesas.
-    // Pasada 2 (color): las piezas se pintan sin contorno interior, asi no quedan costuras ni huecos.
-    const pass = (sil) => {
-      const e = sil ? 1.6 : 0;
-      const C = (c) => (sil ? INK : c);
-      const L = (x1, y1, x2, y2, r1, r2, c) => drawTaperedLimb(ctx, x1, y1, x2, y2, r1 + e, r2 + e, C(c), null, null);
-      L(hipX - 4, hipY + 2, ikB.x, ikB.y, 8.2, 6.8, '#4a4845');
-      L(ikB.x, ikB.y, ikB.ex, ikB.ey, 6.5, 5.2, '#4a4845');
-      if(!sil) drawCombatBoot(ctx, ikB.ex, ikB.ey + 2, fB.ang, '#2b2420', true);
-      L(shX + 5, shY + 2, ikAB.x, ikAB.y, 9.2, 8.0, '#8f6c5c');
-      L(ikAB.x, ikAB.y, ikAB.ex, ikAB.ey, 8.2, 7.6, '#8f6c5c');
-      L(hipX + 4, hipY + 2, ikF.x, ikF.y, 8.6, 7.0, '#5a5550');
-      L(ikF.x, ikF.y, ikF.ex, ikF.ey, 6.8, 5.4, '#5a5550');
-      if(!sil) drawCombatBoot(ctx, ikF.ex, ikF.ey + 2, fF.ang, '#2b2420', false);
-      ctx.fillStyle = C('#4c4a46');
-      ctx.beginPath(); ctx.roundRect(hipX - 10 - e, hipY - 1 - e, 20 + 2 * e, 9 + 2 * e, 4); ctx.fill();
-      torso();
-      ctx.fillStyle = C('#a88372'); ctx.fill();
-      if(sil){ ctx.strokeStyle = INK; ctx.lineWidth = 3; ctx.stroke(); }
-      else { ctx.strokeStyle = 'rgba(59,37,28,0.7)'; ctx.lineWidth = 1.2; ctx.stroke(); }
-      ctx.beginPath(); ctx.arc(shX + 10, shY - 8, 7.8 + e, 0, Math.PI * 2);
-      ctx.fillStyle = C('#b8907e'); ctx.fill();
-      if(!sil){
-        ctx.strokeStyle = '#3b251c'; ctx.lineWidth = 1.2; ctx.stroke();
-        ctx.fillStyle = '#520c0c'; ctx.fillRect(shX + 12, shY - 6, 5.5, 4.0);
-        ctx.fillStyle = '#ffd166'; ctx.fillRect(shX + 13, shY - 10.5, 2.6, 1.8);
-      }
-      L(shX - 5, shY + 4, ikAF.x, ikAF.y, 9.8, 8.6, '#a88372');
-      L(ikAF.x, ikAF.y, ikAF.ex, ikAF.ey, 8.8, 8.2, '#a88372');
-    };
-    pass(true);
-    pass(false);
+    // Back ripped charcoal jeans leg + exposed fleshy knee + laced brown boot
+    drawTaperedLimb(ctx, hipX - 4, hipY + 2, ikB.x, ikB.y, 11.2, 9.2, INK, null, null);
+    drawTaperedLimb(ctx, ikB.x, ikB.y, ikB.ex, ikB.ey, 7.8, 6.2, INK, null, null);
+    drawTaperedLimb(ctx, hipX - 4, hipY + 2, ikB.x, ikB.y, 9.6, 7.8, '#2b323b', null, null);
+    drawTaperedLimb(ctx, ikB.x, ikB.y, ikB.ex, ikB.ey, 6.4, 5.1, '#2b323b', null, null);
+    ctx.fillStyle = '#c99f8d'; ctx.beginPath(); ctx.arc(ikB.x + 1.2, ikB.y, 3.2, 0, Math.PI * 2); ctx.fill();
+    drawCombatBoot(ctx, ikB.ex, ikB.ey + 2, fB.ang, '#4b4136', true);
+    // Back massive gorilla arm (darker shaded, positioned forward-right behind the chest)
+    const rotBack = ripping ? -0.35 : (-0.36 - walkSw * 0.28 - punchP * 0.72);
+    if(!drawSvgPart(ctx, 'tank_arm_back', shX + 14, shY + 8, 35, 48, rotBack, 16, 9)){
+      drawTaperedLimb(ctx, shX + 12, shY + 9, shX + 24, shY + 42, 9.2, 7.8, '#b58b79', INK, null);
+    }
+    // Front ripped charcoal jeans leg + exposed knee tear + laced brown boot
+    drawTaperedLimb(ctx, hipX + 5, hipY + 2, ikF.x, ikF.y, 11.6, 9.4, INK, null, null);
+    drawTaperedLimb(ctx, ikF.x, ikF.y, ikF.ex, ikF.ey, 8.0, 6.4, INK, null, null);
+    drawTaperedLimb(ctx, hipX + 5, hipY + 2, ikF.x, ikF.y, 10.0, 8.0, '#38414d', null, null);
+    drawTaperedLimb(ctx, ikF.x, ikF.y, ikF.ex, ikF.ey, 6.6, 5.3, '#38414d', null, null);
+    ctx.fillStyle = '#d4ad9a'; ctx.beginPath(); ctx.arc(ikF.x + 1.6, ikF.y, 3.8, 0, Math.PI * 2); ctx.fill();
+    ctx.fillStyle = '#a31c24'; ctx.beginPath(); ctx.arc(ikF.x - 1, ikF.y - 3, 2.0, 0, Math.PI * 2); ctx.fill();
+    drawCombatBoot(ctx, ikF.ex, ikF.ey + 2, fF.ang, '#54493d', false);
+    // High-polygon SVG Tank hunched torso (wide shoulders, bony dorsal spine ridge, sculpted chest)
+    if(!drawSvgPart(ctx, 'tank_torso', hipX + 6, hipY + 6, 66, 54, ripping ? 0.22 : 0.06, 31, 47)){
+      ctx.fillStyle = '#cfa896'; ctx.beginPath(); ctx.ellipse(hipX + 4, hipY - 14, 20, 17, 0, 0, Math.PI * 2); ctx.fill();
+    }
+    // High-polygon SVG Tank snarling head tucked low & forward into the hunched shoulders (matches reference!)
+    if(!drawSvgPart(ctx, 'tank_head', shX + 21, shY + 3, 21, 21, ripping ? 0.22 : 0.06, 9.5, 10.5)){
+      ctx.fillStyle = '#d6b2a1'; ctx.beginPath(); ctx.arc(shX + 17, shY + 5, 8.0, 0, Math.PI * 2); ctx.fill();
+    }
+    // Front massive gorilla arm anchored on near shoulder framing the chest cleanly
+    const rotFront = ripping ? -0.45 : (-0.08 + walkSw * 0.28 - punchP * 0.92);
+    if(!drawSvgPart(ctx, 'tank_arm', shX - 11, shY + 8, 37, 51, rotFront, 17, 10)){
+      drawTaperedLimb(ctx, shX - 9, shY + 9, shX - 4, shY + 46, 10.0, 8.6, '#d4ad9a', INK, null);
+    }
+    if(z.atkAnim > 0 && !z.ghost){
+      const pA = punchP;
+      ctx.strokeStyle = 'rgba(248,113,113,' + (0.85 * pA).toFixed(2) + ')'; ctx.lineWidth = 3.6; ctx.lineCap = 'round';
+      ctx.beginPath(); ctx.arc(shX + 18, shY + 18, 26, -1.05, 0.85); ctx.stroke();
+      ctx.strokeStyle = 'rgba(254,215,170,' + (0.75 * pA).toFixed(2) + ')'; ctx.lineWidth = 2.0;
+      ctx.beginPath(); ctx.arc(shX + 22, shY + 18, 20, -0.85, 0.70); ctx.stroke();
+    }
     if(ripping){
       ctx.fillStyle = '#686a6e';
-      ctx.beginPath(); ctx.ellipse(shX + 12, -2, 13, 8, 0, 0, Math.PI * 2); ctx.fill();
+      ctx.beginPath(); ctx.ellipse(shX + 14, -2, 13, 8, 0, 0, Math.PI * 2); ctx.fill();
       ctx.strokeStyle = '#222'; ctx.lineWidth = 1.2; ctx.stroke();
     }
     ctx.restore();
     return;
   }
-  const rimCols = { hunter:'#ff5a36', smoker:'#7dff6b', spitter:'#94ff2e', boomer:'#b3ff3b', jockey:'#ffae36', charger:'#ff3d6e' };
-  const glyphMap = { hunter:'H', smoker:'S', spitter:'P', boomer:'B', jockey:'J', charger:'C' };
+  const rimCols = { hunter:'#ff5a36', smoker:'#7dff6b', spitter:'#f97316', boomer:'#e02430', jockey:'#ffae36', charger:'#ff3d6e' };
   const rim = rimCols[z.kind] || '#fff';
   ctx.fillStyle = 'rgba(0,0,0,0.38)';
-  ctx.beginPath(); ctx.ellipse(0, 1.5 + (z.zH || 0), z.kind === 'boomer' ? 19 : 14, 5, 0, 0, Math.PI * 2); ctx.fill();
+  ctx.beginPath(); ctx.ellipse(0, 1.5 + (z.zH || 0), z.kind === 'boomer' ? 19 : (z.kind === 'charger' ? 18 : 14), 5.5, 0, 0, Math.PI * 2); ctx.fill();
   ctx.scale(dir, 1);
-  if(z.kind === 'hunter' && (z.crouching || z.pouncing)){
-    ctx.fillStyle = '#333b48';
-    ctx.beginPath(); ctx.ellipse(0, -14, 15, 7.5, 0.15, 0, Math.PI * 2); ctx.fill();
-    ctx.strokeStyle = rim; ctx.lineWidth = 1.5; ctx.stroke();
-    drawTaperedLimb(ctx, -10, -12, -14, -4, 4.2, 3.2, '#272c36', null, null);
-    drawTaperedLimb(ctx, -14, -4, -6, 0, 3.2, 2.5, '#272c36', null, null);
-    drawTaperedLimb(ctx, 9, -12, 16, -2, 3.5, 2.6, '#333b48', null, null);
-    ctx.fillStyle = '#262d38'; ctx.beginPath(); ctx.arc(13, -19, 6.8, 0, Math.PI * 2); ctx.fill();
-    ctx.fillStyle = '#ff4a2b'; ctx.fillRect(15, -20.5, 3, 2);
+  const atkP = z.atkAnim > 0 ? Math.sin(clamp(z.atkAnim / 0.28, 0, 1) * Math.PI) : 0;
+
+  if(z.kind === 'hunter'){
+    const hSkin = '#7c9b78', hSkinD = '#617d5e';
+    const hPants = '#262d37', hPantsD = '#1b2028';
+    const hShirt = '#1f252e', hVest = '#746c44';
+    const hKnee = '#404752', hBlood = '#c81e25', hClaw = '#efe8d4';
+    const drawHunterClaws = (hx, hy, ang, spreadS) => {
+      ctx.save(); ctx.translate(hx, hy); ctx.rotate(ang);
+      for(let c = -1; c <= 1; c++){
+        const cy = c * 2.1 * (spreadS || 1);
+        const clen = c === 0 ? 7.6 : 6.2;
+        ctx.strokeStyle = '#181414'; ctx.lineWidth = 2.0; ctx.lineCap = 'round';
+        ctx.beginPath(); ctx.moveTo(0, cy); ctx.quadraticCurveTo(clen * 0.55, cy - 0.8, clen, cy + 1.4); ctx.stroke();
+        ctx.strokeStyle = hClaw; ctx.lineWidth = 1.25;
+        ctx.beginPath(); ctx.moveTo(0, cy); ctx.quadraticCurveTo(clen * 0.55, cy - 0.8, clen, cy + 1.4); ctx.stroke();
+        ctx.strokeStyle = hBlood; ctx.lineWidth = 1.4;
+        ctx.beginPath(); ctx.moveTo(clen * 0.55, cy - 0.3); ctx.lineTo(clen + 0.6, cy + 1.6); ctx.stroke();
+      }
+      ctx.restore();
+    };
+    const drawHunterHead = (hx, hy, tilt) => {
+      if(drawSvgPart(ctx, 'hunter_head', hx, hy, 18.5, 18.5, tilt || 0, 8.5, 9.2)) return;
+      ctx.save(); ctx.translate(hx, hy); ctx.rotate(tilt || 0);
+      ctx.fillStyle = '#1b1e24'; ctx.beginPath(); ctx.arc(0, 0, 7.0, 0, Math.PI * 2); ctx.fill();
+      ctx.restore();
+    };
+    const drawHunterVestTorso = (x0, y0, tilt) => {
+      if(drawSvgPart(ctx, 'hunter_torso', x0, y0, 21.5, 23.5, tilt || 0, 10.5, 21.5)) return;
+      ctx.save(); ctx.translate(x0, y0); ctx.rotate(tilt || 0);
+      ctx.fillStyle = hVest; ctx.beginPath(); ctx.roundRect(-6, -16, 12, 16, 2.5); ctx.fill();
+      ctx.restore();
+    };
+
+    const isAirPounce = z.pouncing && !z.victim;
+    const isPinning = !!z.victim;
+    const isCoil = z.crouching && !isAirPounce && !isPinning;
+
+    if(isAirPounce){
+      ctx.save();
+      ctx.translate(0, -18);
+      ctx.rotate(0.42);
+      drawTaperedLimb(ctx, -6, 2, -16, 7, 4.3, 3.3, hPantsD, '#0e1116', null);
+      drawTaperedLimb(ctx, -16, 7, -25, 3, 3.3, 2.5, hPantsD, '#0e1116', null);
+      ctx.fillStyle = hKnee; ctx.beginPath(); ctx.arc(-16, 7, 2.8, 0, Math.PI * 2); ctx.fill();
+      drawCombatBoot(ctx, -26, 3, 2.2, '#141518', true);
+      drawTaperedLimb(ctx, -4, 4, -12, 11, 4.5, 3.5, hPants, '#0e1116', null);
+      drawTaperedLimb(ctx, -12, 11, -21, 9, 3.5, 2.7, hPants, '#0e1116', null);
+      ctx.fillStyle = hKnee; ctx.beginPath(); ctx.arc(-12, 11, 3.0, 0, Math.PI * 2); ctx.fill();
+      drawCombatBoot(ctx, -22, 9, 1.9, '#191b1f', false);
+      drawTaperedLimb(ctx, 7, -2, 16, -8, 3.3, 2.6, hShirt, '#0e1116', null);
+      drawTaperedLimb(ctx, 16, -8, 24, -5, 2.6, 2.1, hSkinD, '#19241a', null);
+      drawHunterClaws(24.5, -5, 0.2, 1.15);
+      drawHunterVestTorso(-5, 2, 1.22);
+      drawHunterHead(13, -7, 0.25);
+      drawTaperedLimb(ctx, 6, 1, 15, 2, 3.5, 2.8, hShirt, '#0e1116', null);
+      drawTaperedLimb(ctx, 15, 2, 23, 6, 2.8, 2.2, hSkin, '#19241a', null);
+      drawHunterClaws(23.5, 6, 0.35, 1.2);
+      ctx.restore();
+    } else if(isPinning){
+      const sl1 = Math.sin(gameTime * 26);
+      const sl2 = Math.cos(gameTime * 26);
+      drawTaperedLimb(ctx, -6, -11, -13, -6, 4.2, 3.3, hPantsD, '#0e1116', null);
+      drawTaperedLimb(ctx, -13, -6, -8, 0, 3.3, 2.6, hPantsD, '#0e1116', null);
+      ctx.fillStyle = hKnee; ctx.beginPath(); ctx.arc(-13, -6, 2.7, 0, Math.PI * 2); ctx.fill();
+      drawCombatBoot(ctx, -8, 0.5, 0.2, '#141518', true);
+      drawTaperedLimb(ctx, -3, -10, 4, -6, 4.4, 3.5, hPants, '#0e1116', null);
+      drawTaperedLimb(ctx, 4, -6, -1, 1, 3.5, 2.7, hPants, '#0e1116', null);
+      ctx.fillStyle = hKnee; ctx.beginPath(); ctx.arc(4, -6, 2.8, 0, Math.PI * 2); ctx.fill();
+      drawCombatBoot(ctx, -1, 1.5, 0.15, '#191b1f', false);
+      drawTaperedLimb(ctx, 2, -21, 9 + sl2 * 4, -14 - sl2 * 3, 3.2, 2.6, hShirt, '#0e1116', null);
+      drawTaperedLimb(ctx, 9 + sl2 * 4, -14 - sl2 * 3, 14 + sl2 * 3, -6 + sl2 * 4, 2.6, 2.1, hSkinD, '#19241a', null);
+      drawHunterClaws(14 + sl2 * 3, -6 + sl2 * 4, 1.05 + sl2 * 0.4, 1.1);
+      drawHunterVestTorso(-3, -11, 0.48);
+      drawHunterHead(7, -26 + sl1 * 1.2, 0.35);
+      drawTaperedLimb(ctx, 0, -20, 7 + sl1 * 5, -13 + sl1 * 4, 3.4, 2.7, hShirt, '#0e1116', null);
+      drawTaperedLimb(ctx, 7 + sl1 * 5, -13 + sl1 * 4, 13 + sl1 * 4, -4 - sl1 * 5, 2.7, 2.2, hSkin, '#19241a', null);
+      drawHunterClaws(13 + sl1 * 4, -4 - sl1 * 5, 1.15 - sl1 * 0.45, 1.15);
+    } else {
+      const bob = isCoil ? 0 : (spd > 0.04 ? -Math.abs(Math.sin(z.walkPhase * Math.PI * 2)) * 2.8 : Math.sin(gameTime * 3.2) * 0.6);
+      const hY = (isCoil ? -15.5 : -24.5) + bob;
+      const lean = isCoil ? 0.58 : 0.24;
+      const fB = isCoil ? { x: -9, y: 0, ang: 0.1 } : calcGaitFoot(z.walkPhase, true, spd, 1.05, 1.05);
+      const fF = isCoil ? { x: 8, y: 0, ang: -0.1 } : calcGaitFoot(z.walkPhase, false, spd, 1.05, 1.05);
+      const ikB = solveIK(-2.0, hY, fB.x, fB.y, 12.6, 12.6, 1);
+      const ikF = solveIK(2.0, hY, fF.x, fF.y, 12.6, 12.6, 1);
+      drawTaperedLimb(ctx, -2.0, hY, ikB.x, ikB.y, 4.4, 3.5, hPantsD, '#0e1116', null);
+      drawTaperedLimb(ctx, ikB.x, ikB.y, ikB.ex, ikB.ey, 3.4, 2.6, hPantsD, '#0e1116', null);
+      ctx.fillStyle = hKnee; ctx.beginPath(); ctx.arc(ikB.x, ikB.y, 2.8, 0, Math.PI * 2); ctx.fill();
+      drawCombatBoot(ctx, ikB.ex, ikB.ey + 1, fB.ang, '#141518', true);
+      const shX = Math.sin(lean) * 14.5, shY = hY - Math.cos(lean) * 14.5;
+      const sw = spd > 0.04 && !isCoil ? Math.sin(z.walkPhase * Math.PI * 2) * 3.5 : Math.sin(gameTime * 3.6) * 1.2;
+      const ikAB = solveIK(shX + 1.5, shY + 2, shX + 15.5 + sw + atkP * 9, shY + (isCoil ? 11 : 4) - atkP * 5, 8.5, 9.2, -1);
+      drawTaperedLimb(ctx, shX + 1.5, shY + 2, ikAB.x, ikAB.y, 3.1, 2.6, hShirt, '#0e1116', null);
+      drawTaperedLimb(ctx, ikAB.x, ikAB.y, ikAB.ex, ikAB.ey, 2.6, 2.1, hSkinD, '#19241a', null);
+      ctx.fillStyle = hBlood; ctx.beginPath(); ctx.arc((ikAB.x + ikAB.ex) * 0.5, (ikAB.y + ikAB.ey) * 0.5, 1.5, 0, Math.PI * 2); ctx.fill();
+      drawHunterClaws(ikAB.ex, ikAB.ey, isCoil ? 0.45 : 0.15, 1.0);
+      drawTaperedLimb(ctx, 2.0, hY, ikF.x, ikF.y, 4.6, 3.6, hPants, '#0e1116', null);
+      drawTaperedLimb(ctx, ikF.x, ikF.y, ikF.ex, ikF.ey, 3.5, 2.7, hPants, '#0e1116', null);
+      ctx.strokeStyle = hVest; ctx.lineWidth = 1.8;
+      ctx.beginPath(); ctx.moveTo((2.0 + ikF.x) * 0.5 - 3, (hY + ikF.y) * 0.5 - 1); ctx.lineTo((2.0 + ikF.x) * 0.5 + 3, (hY + ikF.y) * 0.5 + 1); ctx.stroke();
+      ctx.fillStyle = hKnee; ctx.beginPath(); ctx.arc(ikF.x, ikF.y, 3.0, 0, Math.PI * 2); ctx.fill();
+      drawCombatBoot(ctx, ikF.ex, ikF.ey + 1, fF.ang, '#191b1f', false);
+      drawHunterVestTorso(0, hY + 2, lean);
+      drawHunterHead(shX + 4.0, shY - 5.2, isCoil ? 0.22 : 0.08);
+      const ikAF = solveIK(shX - 1.5, shY + 3, shX + 13.5 - sw * 0.7 + atkP * 11, shY + (isCoil ? 14 : 10) - atkP * 7, 8.8, 9.4, -1);
+      drawTaperedLimb(ctx, shX - 1.5, shY + 3, ikAF.x, ikAF.y, 3.3, 2.7, hShirt, '#0e1116', null);
+      drawTaperedLimb(ctx, ikAF.x, ikAF.y, ikAF.ex, ikAF.ey, 2.7, 2.2, hSkin, '#19241a', null);
+      ctx.fillStyle = hBlood; ctx.beginPath(); ctx.arc((ikAF.x + ikAF.ex) * 0.5, (ikAF.y + ikAF.ey) * 0.5, 1.7, 0, Math.PI * 2); ctx.fill();
+      drawHunterClaws(ikAF.ex, ikAF.ey, isCoil ? 0.55 : 0.28, 1.05);
+    }
   } else if(z.kind === 'jockey'){
-    const bob = spd > 0.04 ? -Math.abs(Math.sin(z.walkPhase * Math.PI * 2)) * 3.0 : 0;
-    const fB = calcGaitFoot(z.walkPhase, true, spd, 0.8, 1.0);
-    const fF = calcGaitFoot(z.walkPhase, false, spd, 0.8, 1.0);
-    const hY = -17 + bob;
-    const ikB = solveIK(-2, hY, fB.x, fB.y, 9.5, 9.5, 1);
-    const ikF = solveIK(2, hY, fF.x, fF.y, 9.5, 9.5, 1);
-    drawTaperedLimb(ctx, -2, hY, ikB.x, ikB.y, 3.6, 2.8, '#4a453c', null, null);
-    drawTaperedLimb(ctx, ikB.x, ikB.y, ikB.ex, ikB.ey, 2.8, 2.2, '#4a453c', null, null);
-    drawTaperedLimb(ctx, 2, hY, ikF.x, ikF.y, 3.8, 3.0, '#595348', null, null);
-    drawTaperedLimb(ctx, ikF.x, ikF.y, ikF.ex, ikF.ey, 2.9, 2.3, '#595348', null, null);
-    ctx.fillStyle = '#9ca886';
-    ctx.beginPath();
-    ctx.moveTo(-6, hY + 2); ctx.quadraticCurveTo(-10, hY - 16, 4, hY - 14);
-    ctx.lineTo(10, hY - 3); ctx.lineTo(4, hY + 2); ctx.closePath();
-    ctx.fill();
-    ctx.strokeStyle = rim; ctx.lineWidth = 1.4; ctx.stroke();
-    drawDetailedProfileHead(ctx, 10, hY - 11, { gender:'male', hair:'bald', skin:'#a6b08e', isZombie:true, bloodSeed:z.seed });
-    drawTaperedLimb(ctx, 4, hY - 7, 13, hY + 1, 3.0, 2.3, '#9ca886', null, null);
+    // Legless crawling torso (1000091382.jpg) walking on muscular clawed hands & leaping onto survivors
+    const jSkin = '#c9c4ac', jSkinD = '#9e9982', jBlood = '#b81822';
+    const isAir = (z.zH || 0) > 4 || z.pouncing;
+    const isMounted = !!z.victim;
+    const bob = isAir ? 0 : (spd > 0.04 ? -Math.abs(Math.sin(z.walkPhase * Math.PI * 2)) * 2.4 : Math.sin(gameTime * 3.4) * 0.6);
+    const torsoY = (isMounted ? -22 : (isAir ? -24 : -17)) + bob;
+    const shX = 7, shY = torsoY - 1;
+    const drawJockeyClaws = (hx, hy, ang) => {
+      ctx.save(); ctx.translate(hx, hy); ctx.rotate(ang);
+      for(let c = -1; c <= 1; c++){
+        const cy = c * 1.9;
+        ctx.strokeStyle = '#1a1412'; ctx.lineWidth = 2.0; ctx.lineCap = 'round';
+        ctx.beginPath(); ctx.moveTo(0, cy); ctx.lineTo(5.6, cy + 1.1); ctx.stroke();
+        ctx.strokeStyle = jBlood; ctx.lineWidth = 1.25;
+        ctx.beginPath(); ctx.moveTo(1.5, cy + 0.2); ctx.lineTo(5.8, cy + 1.2); ctx.stroke();
+      }
+      ctx.restore();
+    };
+    // Back crawling/leaping arm
+    let bx, by, fx, fy;
+    if(isAir){
+      bx = shX + 16; by = shY + 2;
+      fx = shX + 15; fy = shY + 9;
+    } else if(isMounted){
+      const sl = Math.sin(gameTime * 26);
+      bx = shX + 11 + sl * 4; by = shY + 11 - sl * 4;
+      fx = shX + 9 - sl * 4; fy = shY + 13 + sl * 4;
+    } else {
+      const hB = calcGaitFoot(z.walkPhase, true, spd, 1.05, 1.15);
+      const hF = calcGaitFoot(z.walkPhase, false, spd, 1.05, 1.15);
+      bx = shX + 7 + hB.x * 0.95 + atkP * 9; by = Math.min(0, hB.y) - atkP * 7;
+      fx = shX + 1 + hF.x * 0.95 + atkP * 11; fy = Math.min(0, hF.y) - atkP * 9;
+    }
+    const ikAB = solveIK(shX + 3, shY - 2, bx, by, 12.2, 12.6, -1);
+    drawTaperedLimb(ctx, shX + 3, shY - 2, ikAB.x, ikAB.y, 4.1, 3.2, jSkinD, '#1a1814', null);
+    drawTaperedLimb(ctx, ikAB.x, ikAB.y, ikAB.ex, ikAB.ey, 3.2, 2.4, jSkinD, '#1a1814', null);
+    drawJockeyClaws(ikAB.ex, ikAB.ey, isAir ? 0.25 : 0.65);
+    // High-polygon SVG legless severed torso with spine & entrails
+    if(!drawSvgPart(ctx, 'jockey_torso', -2, torsoY + 10, 36, 26, isAir ? -0.18 : 0.10, 18, 20)){
+      ctx.fillStyle = jSkin; ctx.beginPath(); ctx.ellipse(0, torsoY, 12, 8, 0, 0, Math.PI * 2); ctx.fill();
+    }
+    // High-polygon SVG balding snarling Jockey head tucked forward
+    if(!drawSvgPart(ctx, 'jockey_head', shX + 9.5, shY - 6.5, 17.5, 17.5, isAir ? -0.1 : 0.14, 8, 8.8)){
+      ctx.fillStyle = jSkin; ctx.beginPath(); ctx.arc(shX + 9, shY - 6, 6.5, 0, Math.PI * 2); ctx.fill();
+    }
+    // Front muscular crawling/clawing arm with forearm blood streak
+    const ikAF = solveIK(shX - 4, shY - 1, fx, fy, 12.6, 13.0, -1);
+    drawTaperedLimb(ctx, shX - 4, shY - 1, ikAF.x, ikAF.y, 4.5, 3.5, jSkin, '#1a1814', null);
+    drawTaperedLimb(ctx, ikAF.x, ikAF.y, ikAF.ex, ikAF.ey, 3.5, 2.6, jSkin, '#1a1814', null);
+    ctx.strokeStyle = jBlood; ctx.lineWidth = 1.6;
+    ctx.beginPath(); ctx.moveTo(ikAF.x, ikAF.y); ctx.lineTo((ikAF.x + ikAF.ex) * 0.55, (ikAF.y + ikAF.ey) * 0.55); ctx.stroke();
+    drawJockeyClaws(ikAF.ex, ikAF.ey, isAir ? 0.3 : 0.68);
   } else if(z.kind === 'boomer'){
-    const fB = calcGaitFoot(z.walkPhase, true, spd, 0.75, 0.7);
-    const fF = calcGaitFoot(z.walkPhase, false, spd, 0.75, 0.7);
-    const ikB = solveIK(-3, -21, fB.x, fB.y, 11.5, 11.5, 1);
-    const ikF = solveIK(3, -21, fF.x, fF.y, 11.5, 11.5, 1);
-    drawTaperedLimb(ctx, -3, -21, ikB.x, ikB.y, 5.4, 4.4, '#363b40', null, null);
-    drawTaperedLimb(ctx, ikB.x, ikB.y, ikB.ex, ikB.ey, 4.4, 3.4, '#363b40', null, null);
-    drawTaperedLimb(ctx, 3, -21, ikF.x, ikF.y, 5.6, 4.5, '#42484f', null, null);
-    drawTaperedLimb(ctx, ikF.x, ikF.y, ikF.ex, ikF.ey, 4.5, 3.5, '#42484f', null, null);
-    ctx.fillStyle = '#7f9959';
-    ctx.beginPath(); ctx.ellipse(2, -31, 15.5, 15.0, 0, 0, Math.PI * 2); ctx.fill();
-    ctx.strokeStyle = rim; ctx.lineWidth = 1.6; ctx.stroke();
-    ctx.fillStyle = '#c2ff47';
-    ctx.beginPath(); ctx.arc(9, -31, 4.0, 0, Math.PI * 2); ctx.fill();
-    ctx.beginPath(); ctx.arc(-4, -27, 3.2, 0, Math.PI * 2); ctx.fill();
-    drawDetailedProfileHead(ctx, 3, -48, { gender:'male', hair:'bald', skin:'#8da36a', isZombie:true, bloodSeed:z.seed });
-    drawTaperedLimb(ctx, 4, -38, 17, -30, 4.2, 3.2, '#7f9959', null, null);
+    // Bloated pale-flesh Boomer (1000091388.jpg) covered in glossy crimson boils, tattered grey pants & crimson bile spray
+    const bob = spd > 0.04 ? -Math.abs(Math.sin(z.walkPhase * Math.PI * 2)) * 2.2 : Math.sin(gameTime * 2.6) * 0.7;
+    const hY = -22 + bob;
+    const fB = calcGaitFoot(z.walkPhase, true, spd, 0.78, 0.75);
+    const fF = calcGaitFoot(z.walkPhase, false, spd, 0.78, 0.75);
+    const ikB = solveIK(-4, hY, fB.x - 1, fB.y, 12.0, 12.0, 1);
+    const ikF = solveIK(4, hY, fF.x + 1, fF.y, 12.0, 12.0, 1);
+    // Back tattered dark-grey trouser leg + exposed knee + worn brown shoe
+    drawTaperedLimb(ctx, -4, hY, ikB.x, ikB.y, 6.2, 5.0, '#2e3338', '#141618', null);
+    drawTaperedLimb(ctx, ikB.x, ikB.y, ikB.ex, ikB.ey, 5.0, 4.0, '#2e3338', '#141618', null);
+    ctx.fillStyle = '#c9b3a0'; ctx.beginPath(); ctx.arc(ikB.x + 1.0, ikB.y, 2.8, 0, Math.PI * 2); ctx.fill();
+    drawCombatBoot(ctx, ikB.ex, ikB.ey + 1.5, fB.ang, '#3d332a', true);
+    // Back bloated arm reaching forward
+    const sw = spd > 0.04 ? Math.sin(z.walkPhase * Math.PI * 2) * 0.16 : 0;
+    if(!drawSvgPart(ctx, 'boomer_arm', 8, hY - 21, 21, 28, -0.58 - sw - atkP * 0.55, 9, 5)){
+      drawTaperedLimb(ctx, 8, hY - 21, 20, hY - 11, 4.2, 3.2, '#b8a491', '#1c1410', null);
+    }
+    // Front tattered dark-grey trouser leg + exposed pale knee + worn brown shoe
+    drawTaperedLimb(ctx, 4, hY, ikF.x, ikF.y, 6.4, 5.2, '#3b4148', '#141618', null);
+    drawTaperedLimb(ctx, ikF.x, ikF.y, ikF.ex, ikF.ey, 5.2, 4.1, '#3b4148', '#141618', null);
+    ctx.fillStyle = '#d4c2ae'; ctx.beginPath(); ctx.arc(ikF.x + 1.2, ikF.y, 3.3, 0, Math.PI * 2); ctx.fill();
+    drawCombatBoot(ctx, ikF.ex, ikF.ey + 1.5, fF.ang, '#4a3e33', false);
+    // High-polygon SVG bloated crimson-boil Boomer torso
+    if(!drawSvgPart(ctx, 'boomer_torso', 1, hY + 6, 44, 41, 0.04, 21, 36)){
+      ctx.fillStyle = '#d4c2ae'; ctx.beginPath(); ctx.ellipse(2, hY - 12, 16, 15, 0, 0, Math.PI * 2); ctx.fill();
+    }
+    // High-polygon SVG balding Boomer head spraying crimson bile
+    if(!drawSvgPart(ctx, 'boomer_head', 11, hY - 29, 24, 21.5, 0.05, 10, 11)){
+      ctx.fillStyle = '#d4c2ae'; ctx.beginPath(); ctx.arc(9, hY - 28, 7.5, 0, Math.PI * 2); ctx.fill();
+    }
+    // Front bloated arm with crimson boils & claw swipe
+    if(!drawSvgPart(ctx, 'boomer_arm', -5, hY - 20, 23, 30, -0.34 + sw - atkP * 0.75, 10, 6)){
+      drawTaperedLimb(ctx, -4, hY - 20, 14 + atkP * 9, hY - 9 - atkP * 5, 4.5, 3.4, '#d4c2ae', '#1c1410', null);
+    }
   } else if(z.kind === 'charger'){
-    const fB = calcGaitFoot(z.walkPhase, true, spd, 1.15, 1.1);
-    const fF = calcGaitFoot(z.walkPhase, false, spd, 1.15, 1.1);
-    const hY = -25;
-    const ikB = solveIK(-2, hY, fB.x, fB.y, 13.5, 13.5, 1);
-    const ikF = solveIK(2, hY, fF.x, fF.y, 13.5, 13.5, 1);
-    drawTaperedLimb(ctx, -2, hY, ikB.x, ikB.y, 5.4, 4.2, '#3a4b63', null, null);
-    drawTaperedLimb(ctx, ikB.x, ikB.y, ikB.ex, ikB.ey, 4.2, 3.4, '#3a4b63', null, null);
-    drawTaperedLimb(ctx, 2, hY, ikF.x, ikF.y, 5.6, 4.4, '#475c7a', null, null);
-    drawTaperedLimb(ctx, ikF.x, ikF.y, ikF.ex, ikF.ey, 4.4, 3.5, '#475c7a', null, null);
-    drawTaperedLimb(ctx, -2, hY - 14, 5, hY - 5, 2.0, 1.5, '#998276', null, null);
-    ctx.fillStyle = '#475c7a';
-    ctx.beginPath(); ctx.roundRect(-8, hY - 18, 17, 20, 4); ctx.fill();
-    ctx.strokeStyle = rim; ctx.lineWidth = 1.6; ctx.stroke();
-    drawDetailedProfileHead(ctx, 4, hY - 24, { gender:'male', hair:'bald', skin:'#a38b7d', isZombie:true, bloodSeed:z.seed });
-    const gSwing = z.charging ? 18 : 10;
-    const ikGiant = solveIK(3, hY - 13, 10 + gSwing, hY + 7, 15.5, 15.5, -1);
-    drawTaperedLimb(ctx, 3, hY - 13, ikGiant.x, ikGiant.y, 8.6, 7.6, '#b08f7e', '#38221b', null);
-    drawTaperedLimb(ctx, ikGiant.x, ikGiant.y, ikGiant.ex, ikGiant.ey, 8.2, 7.4, '#a38272', '#38221b', null);
-  } else {
-    const isSmoker = z.kind === 'smoker', isSpitter = z.kind === 'spitter';
-    const scaleH = isSmoker ? 1.12 : 1.0;
+    // Military Charger adapted from 1000091373.jpg: PASGT helmet, MOLLE vest w/ pouches, giant mutated right arm, withered left arm, torn olive cargo pants & combat boots
+    const bob = spd > 0.04 ? -Math.abs(Math.sin(z.walkPhase * Math.PI * 2)) * 3.4 : Math.sin(gameTime * 3.0) * 0.8;
+    const hY = -25.5 + bob;
+    const lean = z.charging ? 0.34 : 0.14;
+    const shX = 4 + (z.charging ? 4 : 0), shY = hY - 17;
+    const fB = calcGaitFoot(z.walkPhase, true, spd, 1.15, 1.12);
+    const fF = calcGaitFoot(z.walkPhase, false, spd, 1.15, 1.12);
+    const ikB = solveIK(-3, hY + 1, fB.x - 2, fB.y - 1, 13.8, 13.8, 1);
+    const ikF = solveIK(3, hY + 1, fF.x + 2, fF.y - 1, 13.8, 13.8, 1);
+    // Back tattered olive cargo pants leg + exposed knee + laced brown combat boot
+    drawTaperedLimb(ctx, -3, hY + 1, ikB.x, ikB.y, 5.8, 4.6, '#3d452f', '#151910', null);
+    drawTaperedLimb(ctx, ikB.x, ikB.y, ikB.ex, ikB.ey, 4.6, 3.6, '#3d452f', '#151910', null);
+    ctx.fillStyle = '#cfa591'; ctx.beginPath(); ctx.arc(ikB.x + 1.0, ikB.y, 2.6, 0, Math.PI * 2); ctx.fill();
+    drawCombatBoot(ctx, ikB.ex, ikB.ey + 1.5, fB.ang, '#42392e', true);
+    // Tiny withered left arm (far side, clawed small hand)
+    const ikSmall = solveIK(shX + 6, shY + 5, shX + 16, shY + 18 + Math.sin(gameTime * 4) * 1.5, 7.5, 7.5, -1);
+    drawTaperedLimb(ctx, shX + 6, shY + 5, ikSmall.x, ikSmall.y, 2.3, 1.7, '#b58d7b', '#2b1b14', null);
+    drawTaperedLimb(ctx, ikSmall.x, ikSmall.y, ikSmall.ex, ikSmall.ey, 1.7, 1.3, '#c79e8b', '#2b1b14', null);
+    // Front tattered olive cargo pants leg + exposed pale knee + laced combat boot
+    drawTaperedLimb(ctx, 3, hY + 1, ikF.x, ikF.y, 6.0, 4.8, '#4c563a', '#151910', null);
+    drawTaperedLimb(ctx, ikF.x, ikF.y, ikF.ex, ikF.ey, 4.8, 3.8, '#4c563a', '#151910', null);
+    ctx.fillStyle = '#d6ae9a'; ctx.beginPath(); ctx.arc(ikF.x + 1.4, ikF.y, 3.2, 0, Math.PI * 2); ctx.fill();
+    ctx.fillStyle = '#9e1b22'; ctx.beginPath(); ctx.arc(ikF.x - 1, ikF.y - 2.6, 1.5, 0, Math.PI * 2); ctx.fill();
+    drawCombatBoot(ctx, ikF.ex, ikF.ey + 1.5, fF.ang, '#4f4437', false);
+    // High-polygon SVG Charger torso (hunched flesh traps + olive MOLLE vest w/ 4 pouches)
+    if(!drawSvgPart(ctx, 'charger_torso', 1, hY + 4, 34, 32, lean, 16, 28)){
+      ctx.fillStyle = '#596142'; ctx.beginPath(); ctx.roundRect(-8, hY - 18, 18, 21, 4); ctx.fill();
+    }
+    // High-polygon SVG Charger head (olive PASGT military helmet + snarling fanged zombie face)
+    if(!drawSvgPart(ctx, 'charger_head', shX + 9.5, shY - 5.5, 22, 22, z.charging ? 0.25 : 0.08, 10, 11)){
+      ctx.fillStyle = '#586141'; ctx.beginPath(); ctx.arc(shX + 9, shY - 6, 7.5, 0, Math.PI * 2); ctx.fill();
+    }
+    // Giant mutated right arm (high-polygon SVG articulated dynamically for walk, charge, slam & attack)
+    const slamSwing = z.victim ? Math.sin(gameTime * 11) * 0.95 : 0;
+    const gArmRot = z.charging ? -0.95 : (-0.28 - atkP * 0.95 + slamSwing + (spd > 0.04 ? Math.sin(z.walkPhase * Math.PI * 2) * 0.22 : 0));
+    if(!drawSvgPart(ctx, 'charger_arm', shX - 7, shY - 1, 27, 45, gArmRot, 12, 8)){
+      const ikGiant = solveIK(shX - 4, shY + 2, shX + 12 + atkP * 14, hY + 8, 15.5, 15.5, -1);
+      drawTaperedLimb(ctx, shX - 4, shY + 2, ikGiant.x, ikGiant.y, 8.6, 7.6, '#d4ab97', '#18120e', null);
+      drawTaperedLimb(ctx, ikGiant.x, ikGiant.y, ikGiant.ex, ikGiant.ey, 8.2, 7.4, '#c49884', '#18120e', null);
+    }
+  } else if(z.kind === 'smoker'){
+    // Tall, gaunt hunched Smoker (1000091366.jpg) with high-polygon SVG torso & head + dynamic barbed crimson tongue
+    const sSkin = '#85a889', sSkinD = '#68876c', sPants = '#2b3038', sPantsD = '#1f2329', sShirt = '#495437';
+    const bob = spd > 0.04 ? -Math.abs(Math.sin(z.walkPhase * Math.PI * 2)) * 2.5 : Math.sin(gameTime * 2.8) * 0.6;
+    const hY = -27.5 + bob;
+    const shX = 4.5, shY = hY - 18.0;
     const fB = calcGaitFoot(z.walkPhase, true, spd, 1.0, 1.0);
     const fF = calcGaitFoot(z.walkPhase, false, spd, 1.0, 1.0);
-    const hY = -24 * scaleH;
-    const shY = hY - 16 * scaleH;
-    const ikB = solveIK(-1.5, hY, fB.x, fB.y, 12.8 * scaleH, 12.8 * scaleH, 1);
-    const ikF = solveIK(1.5, hY, fF.x, fF.y, 12.8 * scaleH, 12.8 * scaleH, 1);
-    const pCol = isSmoker ? '#364038' : (isSpitter ? '#4f3a47' : '#2b3342');
-    const tCol = isSmoker ? '#576b53' : (isSpitter ? '#854e6b' : '#333b4a');
-    const sk = isSmoker ? '#8ea885' : (isSpitter ? '#a7b897' : '#9aa39b');
-    drawTaperedLimb(ctx, -1.5, hY, ikB.x, ikB.y, 4.4, 3.4, shadeHex(pCol, -18), null, null);
-    drawTaperedLimb(ctx, ikB.x, ikB.y, ikB.ex, ikB.ey, 3.4, 2.6, shadeHex(pCol, -18), null, null);
-    drawCombatBoot(ctx, ikB.ex, ikB.ey + 1, fB.ang, '#191a1c', true);
-    drawTaperedLimb(ctx, 1.5, hY, ikF.x, ikF.y, 4.6, 3.5, pCol, null, null);
-    drawTaperedLimb(ctx, ikF.x, ikF.y, ikF.ex, ikF.ey, 3.5, 2.7, pCol, null, null);
-    drawCombatBoot(ctx, ikF.ex, ikF.ey + 1, fF.ang, '#1f2024', false);
-    ctx.fillStyle = tCol;
-    ctx.beginPath(); ctx.roundRect(-6.5, shY, 13.5, 17 * scaleH, 3.5); ctx.fill();
-    ctx.strokeStyle = rim; ctx.lineWidth = 1.5; ctx.stroke();
-    if(isSmoker){
-      ctx.fillStyle = '#8ef576';
-      ctx.beginPath(); ctx.arc(-4, shY + 5, 3.4, 0, Math.PI * 2); ctx.fill();
-      ctx.beginPath(); ctx.arc(4, shY + 11, 2.6, 0, Math.PI * 2); ctx.fill();
+    const ikB = solveIK(-2.0, hY, fB.x, fB.y, 14.2, 14.2, 1);
+    const ikF = solveIK(2.0, hY, fF.x, fF.y, 14.2, 14.2, 1);
+    drawTaperedLimb(ctx, -2.0, hY, ikB.x, ikB.y, 4.1, 3.1, sPantsD, '#111418', null);
+    drawTaperedLimb(ctx, ikB.x, ikB.y, ikB.ex, ikB.ey, 3.1, 2.4, sPantsD, '#111418', null);
+    ctx.fillStyle = sSkinD; ctx.beginPath(); ctx.arc(ikB.x + 0.8, ikB.y, 2.3, 0, Math.PI * 2); ctx.fill();
+    drawCombatBoot(ctx, ikB.ex, ikB.ey + 1, fB.ang, '#1c1b1a', true);
+    const sw = spd > 0.04 ? Math.sin(z.walkPhase * Math.PI * 2) * 3.0 : 0;
+    const ikAB = solveIK(shX + 2, shY + 3, shX + 16 + sw + atkP * 9, shY + 11 - atkP * 5, 10.0, 10.2, -1);
+    drawTaperedLimb(ctx, shX + 2, shY + 3, ikAB.x, ikAB.y, 2.7, 2.2, sSkinD, '#1a261c', null);
+    drawTaperedLimb(ctx, ikAB.x, ikAB.y, ikAB.ex, ikAB.ey, 2.2, 1.8, sSkinD, '#1a261c', null);
+    ctx.fillStyle = '#c81e25'; ctx.beginPath(); ctx.arc(ikAB.ex + 1.5, ikAB.ey + 1, 1.7, 0, Math.PI * 2); ctx.fill();
+    drawTaperedLimb(ctx, 2.0, hY, ikF.x, ikF.y, 4.3, 3.2, sPants, '#111418', null);
+    drawTaperedLimb(ctx, ikF.x, ikF.y, ikF.ex, ikF.ey, 3.2, 2.5, sPants, '#111418', null);
+    ctx.fillStyle = sSkin; ctx.beginPath(); ctx.arc(ikF.x + 1.0, ikF.y, 2.6, 0, Math.PI * 2); ctx.fill();
+    drawCombatBoot(ctx, ikF.ex, ikF.ey + 1, fF.ang, '#262422', false);
+    // High-polygon SVG Smoker hunched torso (ragged olive shirt + glowing green toxic back pustules + throat tendrils)
+    if(!drawSvgPart(ctx, 'smoker_torso', -1, hY + 3, 28, 29, 0.24, 13, 25)){
+      ctx.fillStyle = sShirt; ctx.beginPath(); ctx.roundRect(-6, hY - 18, 13, 19, 3); ctx.fill();
     }
-    drawDetailedProfileHead(ctx, 2, shY - 7.5, { gender:isSpitter ? 'female' : 'male', hair:isSpitter ? 'long' : (isSmoker ? 'messy' : 'short'), hairCol:isSpitter ? '#7a2c2c' : '#24292e', skin:sk, isZombie:true, bloodSeed:z.seed });
+    // High-polygon SVG Smoker skull head
+    if(!drawSvgPart(ctx, 'smoker_head', shX + 5.2, shY - 5.2, 18.5, 18.5, 0.08, 8.5, 9.2)){
+      ctx.fillStyle = sSkin; ctx.beginPath(); ctx.arc(shX + 4.8, shY - 5.5, 6.4, 0, Math.PI * 2); ctx.fill();
+    }
+    // Dynamic writhing barbed crimson-pink tongue dripping green saliva
+    if(!z.victim){
+      const tw = Math.sin(gameTime * 6.5 + (z.id || 0)) * 2.6;
+      const tx0 = shX + 9.5, ty0 = shY - 1.5;
+      ctx.strokeStyle = '#8c142b'; ctx.lineWidth = 3.6; ctx.lineCap = 'round';
+      ctx.beginPath(); ctx.moveTo(tx0, ty0); ctx.bezierCurveTo(tx0 + 8, ty0 + 9 + tw, tx0 + 13, ty0 - 7 - tw, tx0 + 21, ty0 + tw * 0.7); ctx.stroke();
+      ctx.strokeStyle = '#eb4465'; ctx.lineWidth = 2.0;
+      ctx.beginPath(); ctx.moveTo(tx0, ty0); ctx.bezierCurveTo(tx0 + 8, ty0 + 9 + tw, tx0 + 13, ty0 - 7 - tw, tx0 + 21, ty0 + tw * 0.7); ctx.stroke();
+      ctx.fillStyle = '#9ef01a'; ctx.beginPath(); ctx.arc(tx0 + 10, ty0 + 7 + tw * 0.6, 1.6, 0, Math.PI * 2); ctx.fill();
+    }
+    const ikAF = solveIK(shX - 1.5, shY + 3.5, shX + 13.5 - sw * 0.6 + atkP * 11, shY + 14.5 - atkP * 7, 10.2, 10.4, -1);
+    drawTaperedLimb(ctx, shX - 1.5, shY + 3.5, ikAF.x, ikAF.y, 3.0, 2.3, sShirt, '#141a10', null);
+    drawTaperedLimb(ctx, ikAF.x, ikAF.y, ikAF.ex, ikAF.ey, 2.3, 1.8, sSkin, '#1a261c', null);
+    ctx.fillStyle = '#c81e25'; ctx.beginPath(); ctx.arc(ikAF.ex + 1.5, ikAF.ey + 1.2, 1.9, 0, Math.PI * 2); ctx.fill();
+  } else {
+    // Spitter adapted from 1000091394.jpg: ragged brown trench coat, stretched pustule-covered neck, spewing corrosive crimson acid
+    const isSpitter = z.kind === 'spitter';
+    const bob = spd > 0.04 ? -Math.abs(Math.sin(z.walkPhase * Math.PI * 2)) * 2.4 : Math.sin(gameTime * 2.8) * 0.6;
+    const fB = calcGaitFoot(z.walkPhase, true, spd, 1.0, 1.0);
+    const fF = calcGaitFoot(z.walkPhase, false, spd, 1.0, 1.0);
+    const hY = -24.5 + bob;
+    const shY = hY - 16.5;
+    const ikB = solveIK(-2.0, hY, fB.x, fB.y, 13.0, 13.0, 1);
+    const ikF = solveIK(2.0, hY, fF.x, fF.y, 13.0, 13.0, 1);
+    const pCol = isSpitter ? '#363a40' : '#2b3342';
+    const coatCol = isSpitter ? '#6b5745' : '#333b4a';
+    const sk = isSpitter ? '#cfc4b4' : '#9aa39b';
+    // Back tattered charcoal trousers + exposed pale knee + dusty brown laced boot
+    drawTaperedLimb(ctx, -2.0, hY, ikB.x, ikB.y, 4.4, 3.4, shadeHex(pCol, -18), '#141618', null);
+    drawTaperedLimb(ctx, ikB.x, ikB.y, ikB.ex, ikB.ey, 3.4, 2.6, shadeHex(pCol, -18), '#141618', null);
+    if(isSpitter){ ctx.fillStyle = '#c4b4a3'; ctx.beginPath(); ctx.arc(ikB.x + 1.0, ikB.y, 2.3, 0, Math.PI * 2); ctx.fill(); }
+    drawCombatBoot(ctx, ikB.ex, ikB.ey + 1, fB.ang, isSpitter ? '#473c31' : '#191a1c', true);
+    // Back tattered coat sleeve arm reaching forward with dripping crimson hand
+    const sw = spd > 0.04 ? Math.sin(z.walkPhase * Math.PI * 2) * 3.0 : 0;
+    const ikAB = solveIK(4, shY + 4, 17 + sw + atkP * 10, shY + 13 - atkP * 6, 9.8, 9.5, -1);
+    drawTaperedLimb(ctx, 4, shY + 4, ikAB.x, ikAB.y, 3.4, 2.7, shadeHex(coatCol, -14), '#17120d', null);
+    drawTaperedLimb(ctx, ikAB.x, ikAB.y, ikAB.ex, ikAB.ey, 2.6, 2.0, '#bfb3a3', '#1a1410', null);
+    if(isSpitter){ ctx.fillStyle = '#c81e25'; ctx.beginPath(); ctx.arc(ikAB.ex + 1.4, ikAB.ey + 1.2, 1.6, 0, Math.PI * 2); ctx.fill(); }
+    // Front tattered charcoal trousers + exposed knee + laced brown boot
+    drawTaperedLimb(ctx, 2.0, hY, ikF.x, ikF.y, 4.6, 3.5, pCol, '#141618', null);
+    drawTaperedLimb(ctx, ikF.x, ikF.y, ikF.ex, ikF.ey, 3.5, 2.7, pCol, '#141618', null);
     if(isSpitter){
-      ctx.fillStyle = '#a8ff2e';
-      ctx.beginPath(); ctx.ellipse(7, shY - 4.2, 3.2, 2.0, 0.2, 0, Math.PI * 2); ctx.fill();
+      ctx.fillStyle = '#d4c3b2'; ctx.beginPath(); ctx.arc(ikF.x + 1.2, ikF.y, 2.7, 0, Math.PI * 2); ctx.fill();
+      ctx.fillStyle = '#a31c24'; ctx.beginPath(); ctx.arc(ikF.x - 0.8, ikF.y - 2.2, 1.3, 0, Math.PI * 2); ctx.fill();
     }
-    const ikA = solveIK(0, shY + 3, 15, shY + 7, 10, 9.5, -1);
-    drawTaperedLimb(ctx, 0, shY + 3, ikA.x, ikA.y, 3.3, 2.6, tCol, null, null);
-    drawTaperedLimb(ctx, ikA.x, ikA.y, ikA.ex, ikA.ey, 2.6, 2.1, sk, null, null);
+    drawCombatBoot(ctx, ikF.ex, ikF.ey + 1, fF.ang, isSpitter ? '#594b3d' : '#1f2024', false);
+    // High-polygon SVG tattered brown trench coat & elongated pustule neck
+    if(!(isSpitter && drawSvgPart(ctx, 'spitter_torso', -2, hY + 6, 34, 32, 0.08, 15, 26))){
+      ctx.fillStyle = coatCol; ctx.beginPath(); ctx.roundRect(-6.5, shY, 13.5, 17, 3.5); ctx.fill();
+    }
+    // High-polygon SVG balding Spitter head spewing corrosive crimson stream
+    if(isSpitter){
+      if(!drawSvgPart(ctx, 'spitter_head', 14.5, shY - 5.5, 26, 20.5, 0.06, 9, 10)){
+        ctx.fillStyle = sk; ctx.beginPath(); ctx.arc(12, shY - 6, 6.5, 0, Math.PI * 2); ctx.fill();
+      }
+    } else {
+      drawDetailedProfileHead(ctx, 2, shY - 7.5, { gender:'male', hair:'short', hairCol:'#24292e', skin:sk, isZombie:true, bloodSeed:z.seed });
+    }
+    // Front tattered coat arm with clawed blood-dripping fingers
+    const ikAF = solveIK(-4, shY + 4, 11 - sw * 0.6 + atkP * 11, shY + 17 - atkP * 7, 10.2, 9.6, -1);
+    drawTaperedLimb(ctx, -4, shY + 4, ikAF.x, ikAF.y, 3.6, 2.8, coatCol, '#17120d', null);
+    drawTaperedLimb(ctx, ikAF.x, ikAF.y, ikAF.ex, ikAF.ey, 2.7, 2.1, sk, '#1a1410', null);
+    if(isSpitter){ ctx.fillStyle = '#c81e25'; ctx.beginPath(); ctx.arc(ikAF.ex + 1.4, ikAF.ey + 1.4, 1.8, 0, Math.PI * 2); ctx.fill(); }
   }
   
   // Extra Special Infected dynamic animations & attack effects
@@ -2440,16 +2860,30 @@ function drawSpecialZombie(ctx, z){
         }
       }
     } else if(z.kind === 'spitter'){
-      const dr = (gameTime * 2.6) % 1;
-      ctx.fillStyle = 'rgba(74,222,128,' + (0.9 - dr * 0.7).toFixed(2) + ')';
-      ctx.beginPath(); ctx.arc(6, -32 + dr * 16, 2.2, 0, Math.PI * 2); ctx.fill();
+      const dr = (gameTime * 2.8) % 1;
+      ctx.fillStyle = 'rgba(225,35,45,' + (0.92 - dr * 0.65).toFixed(2) + ')';
+      ctx.beginPath(); ctx.arc(18, -36 + dr * 22, 2.4, 0, Math.PI * 2); ctx.fill();
+      ctx.fillStyle = 'rgba(220,226,232,' + (0.28 * (1 - dr)).toFixed(2) + ')';
+      ctx.beginPath(); ctx.arc(19 + Math.sin(gameTime * 4) * 2, -40 - dr * 10, 3.2, 0, Math.PI * 2); ctx.fill();
     } else if(z.kind === 'boomer'){
       const pu = 0.16 + 0.12 * Math.sin(gameTime * 7);
-      ctx.fillStyle = 'rgba(163,230,53,' + pu.toFixed(2) + ')';
+      ctx.fillStyle = 'rgba(205,28,38,' + pu.toFixed(2) + ')';
       ctx.beginPath(); ctx.arc(2, -24, 15, 0, Math.PI * 2); ctx.fill();
-    } else if(z.kind === 'tank' && z.atkAnim > 0){
-      ctx.strokeStyle = 'rgba(251,146,60,0.75)'; ctx.lineWidth = 3.2;
-      ctx.beginPath(); ctx.arc(16, -34, 24, -1.0, 0.9); ctx.stroke();
+    }
+    if(atkP > 0.12 && !z.victim){
+      const sy = z.kind === 'jockey' ? -20 : (z.kind === 'smoker' ? -36 : -30);
+      const sx = z.kind === 'charger' ? 14 : 11;
+      ctx.save();
+      ctx.lineCap = 'round';
+      for(let c = -1; c <= 1; c++){
+        const radC = 14 + c * 3.2;
+        ctx.strokeStyle = c === 0 ? ('rgba(248,113,113,' + (0.92 * atkP).toFixed(2) + ')') : ('rgba(254,226,226,' + (0.78 * atkP).toFixed(2) + ')');
+        ctx.lineWidth = c === 0 ? 2.6 : 1.7;
+        ctx.beginPath();
+        ctx.arc(sx, sy + c * 2.2, radC, -0.95 + (1 - atkP) * 0.4, 0.75 - (1 - atkP) * 0.2);
+        ctx.stroke();
+      }
+      ctx.restore();
     }
   }
   ctx.restore();
@@ -5325,7 +5759,7 @@ const MP = {
         s.healT > 0 ? Math.round(s.healT * 10) : 0,
         s.reviveT > 0 ? Math.round(s.reviveT * 10) : 0,
         s.flashT > 0 ? 1 : 0,
-        s.bileT > 0 ? 1 : 0,
+        s.bileT > 0 ? Math.min(255, Math.round(s.bileT * 10)) : 0,
         Math.round(s.walkPhase * 100) / 100,
         Math.round(s.speedRatio * 100) / 100,
         s.pinnedBy ? (['','hunter','smoker','jockey','charger'].indexOf(s.pinnedBy.kind) || 1) : 0,
@@ -5369,7 +5803,7 @@ const MP = {
       bList.push([Math.round(b.x), Math.round(b.y), Math.round(b.vx), Math.round(b.vy)]);
     }
     const epList = enemyProj.map(p => [p.kind === 'acid' ? 0 : 1, Math.round(p.x), Math.round(p.y)]);
-    const apList = acidPools.map(a => [Math.round(a.x), Math.round(a.y), Math.round(a.r), Math.round(a.life * 10) / 10]);
+    const apList = acidPools.map(a => [Math.round(a.x), Math.round(a.y), Math.round(a.r), Math.round(a.life * 10) / 10, a.kind === 'boomer' ? 1 : 0]);
     const itList = mapData.items.map(it => it.taken ? 1 : (it.type === 'weapon' ? [Math.round(it.x), Math.round(it.y), it.wid] : [Math.round(it.x), Math.round(it.y), 0]));
     const mvCars = [];
     for(let i = 0; i < mapData.cars.length; i++){
@@ -5424,7 +5858,7 @@ const MP = {
       s.healT = d[16] / 10;
       s.reviveT = d[17] / 10;
       if(d[18] && !s.isPlayer) s.flashT = 0.06;
-      s.bileT = d[19] ? 3 : 0;
+      s.bileT = (d[19] || 0) / 10;
       s.pinnedBy = d[22] ? { kind: (['','hunter','smoker','jockey','charger'][d[22]] || 'hunter') } : null;
       s.boarded = !!d[23];
       if(typeof d[24] === 'number') s.score = d[24];
@@ -5473,7 +5907,7 @@ const MP = {
       enemyProj = m.ep.map(p => ({ kind: p[0] === 0 ? 'acid' : 'rock', x:p[1], y:p[2] }));
     }
     if(Array.isArray(m.ap)){
-      acidPools = m.ap.map(a => ({ x:a[0], y:a[1], r:a[2], maxR:54, life:a[3] }));
+      acidPools = m.ap.map(a => ({ x:a[0], y:a[1], r:a[2], maxR: a[4] ? 132 : 54, life:a[3], maxLife: a[4] ? 0.5 : 6.5, kind: a[4] ? 'boomer' : 'acid' }));
     }
     if(Array.isArray(m.it)){
       while(mapData.items.length < m.it.length){
@@ -5716,7 +6150,7 @@ function triggerVersusSpecialAbility(z, aim, aimDistRatio){
       while(diff > Math.PI) diff -= Math.PI * 2;
       while(diff < -Math.PI) diff += Math.PI * 2;
       if(Math.abs(diff) <= 0.65 || d < 52){
-        s.bileT = 8.0;
+        s.bileT = 5.0;
         damageSurvivor(s, 6, 0, 0, false);
         hitNames.push(s.name);
       }
@@ -6531,12 +6965,30 @@ function startCampaign(mode, startPayload){
   stats = { time:0, commons:0, specials:0, shots:0, hits:0, dmgTaken:0, revives:0 };
   director = { state:'calm', timer:9, specTimer:8, comboTimer:25, tankSpawned:false, heliT:3.5, heliX:-450, heliY:430, heliActive:false };
   holdout = { wave: 1, toSpawn: 12, specialsLeft: 1, tankLeft: 0, spawnT: 1.5, breakT: 0, drop: null, dropNoticeT: 0, clientRemaining: 13 };
-  const botOutfits = [
-    { gender:'male', hair:'short', hairCol:'#231d19', top:'jacket', topCol:'#3b5249', pants:'jeans', headgear:'cap', skin:'#d4a889' },
-    { gender:'male', hair:'short', hairCol:'#1b1917', top:'vest', topCol:'#2b4568', pants:'tactical_black', headgear:'helmet', skin:'#d6ae92' },
-    { gender:'female', hair:'ponytail', hairCol:'#261914', top:'jacket', topCol:'#7a3d4c', pants:'striped_knee', headgear:'none', skin:'#dfb9a0' },
-    { gender:'male', hair:'messy', hairCol:'#1c1a18', top:'hoodie', topCol:'#46593f', pants:'camo', headgear:'cap', skin:'#c99e80' }
+  const BOT_SKIN_POOL = [
+    { top:'tactical', topCol:'#1e2530', pants:'navy_swat', headgear:'swat_helmet', face:'balaclava' },      // SWAT Asalto
+    { top:'tactical', topCol:'#1a1e24', pants:'tactical_black', headgear:'swat_helmet', face:'gasmask' },   // SWAT Antigás
+    { top:'vest', topCol:'#46593f', pants:'camo', headgear:'mil_helmet', face:'goggles' },                  // Soldado Selva
+    { top:'vest', topCol:'#967a54', pants:'sand', headgear:'desert_helmet', face:'bandana_face' },          // Soldado Desierto
+    { top:'tactical', topCol:'#22262e', pants:'urban_camo', headgear:'swat_helmet', face:'nvg' },           // Fuerzas Especiales
+    { top:'vest', topCol:'#3b5249', pants:'camo', headgear:'beret', face:'goggles' },                       // Comando Boina
+    { top:'medic', topCol:'#2c486b', pants:'tactical_black', headgear:'medic_helmet', face:'bandana_face' },// Médico Militar
+    { top:'vest', topCol:'#8c724d', pants:'sand', headgear:'desert_helmet', face:'goggles' },               // Operador Desierto
+    { top:'hazmat', topCol:'#d4a017', pants:'hazmat_yellow', headgear:'none', face:'gasmask' },             // Unidad NBQ
+    { top:'vest', topCol:'#3f4f38', pants:'camo', headgear:'mil_helmet', face:'nvg' }                       // Explorador Nocturno
   ];
+  const botIdentities = [
+    { gender:'male', hair:'buzz', hairCol:'#231d19', skin:'#d4a889' },
+    { gender:'male', hair:'short', hairCol:'#1b1917', skin:'#d6ae92' },
+    { gender:'female', hair:'ponytail', hairCol:'#261914', skin:'#dfb9a0' },
+    { gender:'male', hair:'messy', hairCol:'#1c1a18', skin:'#c99e80' }
+  ];
+  const shuffledPool = BOT_SKIN_POOL.slice();
+  for(let si = shuffledPool.length - 1; si > 0; si--){
+    const sj = Math.floor(Math.random() * (si + 1));
+    const tmp = shuffledPool[si]; shuffledPool[si] = shuffledPool[sj]; shuffledPool[sj] = tmp;
+  }
+  const botOutfits = botIdentities.map((idn, idx) => Object.assign({}, idn, shuffledPool[idx % shuffledPool.length]));
   const spawns = matchMode === 'holdout'
     ? [[680, 510], [635, 465], [635, 555], [595, 510]]
     : [[145, 510], [115, 455], [115, 565], [85, 510]];
@@ -6664,7 +7116,7 @@ function finishCampaign(won, fromNet){
   if(MP.isHost() && !fromNet) MP.sendRaw({ t:'end', won: !!won, scores });
   gameMode = 'end';
   resetAllInputs();
-  document.getElementById('hudLayer').classList.remove('active');
+  document.getElementById('hudLayer').classList.remove('active'); const _bfx = document.getElementById('bileScreenFx'); if(_bfx) _bfx.style.display = 'none';
   document.getElementById('ctrlLayer').classList.remove('active');
   if(won) unlockAch('survivor_win');
   if(won && typeof GoogleAuth !== 'undefined' && GoogleAuth.isSignedIn()) GoogleAuth.syncCloudProfile({ win: true, versusWin: matchMode === 'versus' });
@@ -7062,9 +7514,10 @@ function killZombie(z, idx, hitAng, heavy, killer){
     acidPools.push({ x: z.x, y: z.y, r: 44, maxR: 48, life: 6.5, dmg: 18 });
   } else if(z.kind === 'boomer'){
     SFX.boom();
+    acidPools.push({ x: z.x, y: z.y, r: 16, maxR: 132, life: 0.5, maxLife: 0.5, dmg: 0, kind: 'boomer' });
     for(let i = 0; i < squad.length; i++){
       const s = squad[i];
-      if(!s.dead && dist(s.x, s.y, z.x, z.y) < 115){ s.bileT = 9.0; }
+      if(!s.dead && dist(s.x, s.y, z.x, z.y) < 138){ s.bileT = 5.0; }
     }
     spawnHordeWave(randInt(36, 50));
   }
@@ -7182,7 +7635,7 @@ function updateBotAI(b, dt){
   let inAcid = null;
   for(let i = 0; i < acidPools.length; i++){
     const p = acidPools[i];
-    if(dist(b.x, b.y, p.x, p.y) < p.r + 44){ inAcid = p; break; }
+    if(p.kind !== 'boomer' && dist(b.x, b.y, p.x, p.y) < p.r + 44){ inAcid = p; break; }
   }
   if(inAcid){
     cancelHeal(b);
@@ -7449,10 +7902,17 @@ function updateZombies(dt){
     } else if(z.kind === 'boomer'){
       if(z.specCd <= 0 && canSee && realD < 165){
         z.specCd = 8.5;
+        z.atkAnim = 0.35;
         SFX.growl();
+        const vAng = Math.atan2(tgt.y - z.y, tgt.x - z.x);
+        for(let k = 0; k < 18; k++){
+          const sa = vAng + rand(-0.42, 0.42);
+          const sp = rand(180, 360);
+          particles.push({ x: z.x + Math.cos(vAng) * 12, y: z.y - 26, z: 16, vx: Math.cos(sa) * sp, vy: Math.sin(sa) * sp, vz: rand(10, 60), col: k % 2 ? '#c81e25' : '#8f1119', sz: rand(3.5, 7.0), life: rand(0.28, 0.52) });
+        }
         for(let si = 0; si < squad.length; si++){
           const s = squad[si];
-          if(!s.dead && dist(s.x, s.y, z.x, z.y) < 175 && hasLOS(z.x, z.y, s.x, s.y)) s.bileT = 9.0;
+          if(!s.dead && dist(s.x, s.y, z.x, z.y) < 175 && hasLOS(z.x, z.y, s.x, s.y)) s.bileT = 5.0;
         }
         spawnHordeWave(randInt(36, 48));
       }
@@ -7954,11 +8414,15 @@ function updateGame(dt){
   for(let i = acidPools.length - 1; i >= 0; i--){
     const a = acidPools[i];
     a.life -= dt;
-    a.r = Math.min(a.maxR, a.r + dt * 55);
+    a.r = Math.min(a.maxR, a.r + dt * (a.kind === 'boomer' ? 245 : 55));
     for(let si = 0; si < squad.length; si++){
       const s = squad[si];
       if(!s.dead && dist(s.x, s.y, a.x, a.y) < a.r + 8){
-        damageSurvivor(s, a.dmg * dt, 0, 0, false);
+        if(a.kind === 'boomer'){
+          s.bileT = 5.0;
+        } else {
+          damageSurvivor(s, a.dmg * dt, 0, 0, false);
+        }
       }
     }
     if(a.life <= 0) acidPools.splice(i, 1);
@@ -8168,9 +8632,49 @@ function renderWorld(isEditor){
   }
   for(let i = 0; i < acidPools.length; i++){
     const a = acidPools[i];
-    ctx.fillStyle = 'rgba(130,255,35,0.44)';
-    ctx.beginPath(); ctx.ellipse(a.x, a.y, a.r, a.r * 0.65, 0, 0, Math.PI * 2); ctx.fill();
-    ctx.strokeStyle = 'rgba(195,255,95,0.75)'; ctx.lineWidth = 1.5; ctx.stroke();
+    if(a.kind === 'boomer'){
+      const fa = clamp(a.life / (a.maxLife || 0.5), 0, 1);
+      const prog = 1 - fa;
+      ctx.save();
+      // Violent expanding crimson blood & viscera shockwave burst (0.5s)
+      ctx.fillStyle = 'rgba(165,12,22,' + (0.44 * fa).toFixed(2) + ')';
+      ctx.beginPath(); ctx.arc(a.x, a.y, a.r, 0, Math.PI * 2); ctx.fill();
+      // Outer ragged shockwave ring
+      ctx.strokeStyle = 'rgba(225,29,42,' + (0.95 * fa).toFixed(2) + ')';
+      ctx.lineWidth = 4.5 + 3.5 * fa;
+      ctx.beginPath(); ctx.arc(a.x, a.y, a.r, 0, Math.PI * 2); ctx.stroke();
+      // Inner secondary visceral pressure ring
+      ctx.strokeStyle = 'rgba(120,8,16,' + (0.85 * fa).toFixed(2) + ')';
+      ctx.lineWidth = 3.0;
+      ctx.beginPath(); ctx.arc(a.x, a.y, a.r * 0.72, 0, Math.PI * 2); ctx.stroke();
+      // Radial flying viscera chunks, meat tendrils & blood jets shooting outward
+      for(let b = 0; b < 14; b++){
+        const ba = b * (Math.PI * 2 / 14) + ((a.x + a.y) * 0.02);
+        const rIn = a.r * (0.48 + (b % 3) * 0.14);
+        const rOut = a.r * (0.98 + (b % 2) * 0.16);
+        const x1 = a.x + Math.cos(ba) * rIn, y1 = a.y + Math.sin(ba) * rIn;
+        const x2 = a.x + Math.cos(ba) * rOut, y2 = a.y + Math.sin(ba) * rOut;
+        ctx.strokeStyle = (b % 2 === 0) ? ('rgba(185,18,28,' + (0.9 * fa).toFixed(2) + ')') : ('rgba(125,10,18,' + (0.85 * fa).toFixed(2) + ')');
+        ctx.lineWidth = 2.6 + (b % 3) * 1.1;
+        ctx.lineCap = 'round';
+        ctx.beginPath(); ctx.moveTo(x1, y1); ctx.lineTo(x2, y2); ctx.stroke();
+        // Flying viscera lump at tip
+        ctx.fillStyle = (b % 3 === 0) ? ('rgba(235,68,78,' + (0.92 * fa).toFixed(2) + ')') : ('rgba(110,10,16,' + (0.92 * fa).toFixed(2) + ')');
+        ctx.beginPath(); ctx.ellipse(x2, y2, 4.4 + (b % 2) * 2.2, 2.8 + (b % 2) * 1.2, ba, 0, Math.PI * 2); ctx.fill();
+      }
+      ctx.restore();
+    } else {
+      const fa = clamp(a.life / 1.5, 0, 1);
+      ctx.fillStyle = 'rgba(190,26,28,' + (0.50 * fa).toFixed(2) + ')';
+      ctx.beginPath(); ctx.ellipse(a.x, a.y, a.r, a.r * 0.65, 0, 0, Math.PI * 2); ctx.fill();
+      ctx.fillStyle = 'rgba(255,96,42,' + (0.42 * fa).toFixed(2) + ')';
+      ctx.beginPath(); ctx.ellipse(a.x, a.y, a.r * 0.64, a.r * 0.40, 0, 0, Math.PI * 2); ctx.fill();
+      ctx.strokeStyle = 'rgba(255,142,84,' + (0.82 * fa).toFixed(2) + ')'; ctx.lineWidth = 1.8; ctx.stroke();
+      // Rising corrosive steam wisps
+      const stP = (gameTime * 1.4 + a.x * 0.01) % 1;
+      ctx.fillStyle = 'rgba(225,232,238,' + (0.28 * (1 - stP) * fa).toFixed(2) + ')';
+      ctx.beginPath(); ctx.arc(a.x + Math.sin(gameTime * 3 + a.y) * 8, a.y - 6 - stP * 22, 5 + stP * 5, 0, Math.PI * 2); ctx.fill();
+    }
   }
   for(let i = 0; i < ragdolls.length; i++){
     const r = ragdolls[i];
@@ -8409,6 +8913,26 @@ function renderWorld(isEditor){
   }
   ctx.restore();
   drawInfectedSurvivorRadar(ctx, viewW, viewH);
+  if(!isEditor) drawBileScreenOverlay(ctx, viewW, viewH);
+}
+function drawBileScreenOverlay(ctx, w, h){
+  const el = document.getElementById('bileScreenFx');
+  const svgEl = document.getElementById('bileScreenSvg');
+  const isInf = (typeof MP !== 'undefined' && MP.isLocalInfected());
+  const me = (player && !player.dead) ? player : (squad.find(s => s && s.isPlayer && !s.dead) || null);
+  const bt = (gameMode === 'play' && !isInf && me && me.bileT > 0) ? clamp(me.bileT, 0, 5) : 0;
+  if(el){
+    if(bt > 0){
+      const alpha = Math.min(1, bt / 1.4);
+      const dripPx = (5 - bt) * 10;
+      el.style.display = 'block';
+      el.style.opacity = alpha.toFixed(3);
+      if(svgEl) svgEl.style.transform = 'translateY(' + dripPx.toFixed(1) + 'px)';
+    } else if(el.style.display !== 'none'){
+      el.style.display = 'none';
+      el.style.opacity = '0';
+    }
+  }
 }
 function updateHUD(curFps){
   const sqEl = document.getElementById('squadHud');
@@ -8514,36 +9038,56 @@ function renderWardrobePreview(t){
   g.restore();
 }
 function renderWardrobeUI(){
+  if(!wardrobe.face) wardrobe.face = 'none';
+  const presets = [
+    { id:'swat', l:'SWAT', top:'tactical', topCol:'#1e2530', pants:'navy_swat', headgear:'swat_helmet', face:'balaclava' },
+    { id:'specops', l:'Fuerzas Esp.', top:'tactical', topCol:'#1a1e24', pants:'tactical_black', headgear:'swat_helmet', face:'gasmask' },
+    { id:'jungle', l:'Soldado Selva', top:'vest', topCol:'#46593f', pants:'camo', headgear:'mil_helmet', face:'goggles' },
+    { id:'desert', l:'Soldado Arena', top:'vest', topCol:'#967a54', pants:'sand', headgear:'desert_helmet', face:'bandana_face' },
+    { id:'commando', l:'Comando', top:'vest', topCol:'#3b5249', pants:'camo', headgear:'beret', face:'goggles' },
+    { id:'medic', l:'Médico', top:'medic', topCol:'#2c486b', pants:'tactical_black', headgear:'medic_helmet', face:'bandana_face' },
+    { id:'hazmat', l:'Hazmat NBQ', top:'hazmat', topCol:'#d4a017', pants:'hazmat_yellow', headgear:'none', face:'gasmask' },
+    { id:'civil', l:'Civil', top:'jacket', topCol:'#7a3d4c', pants:'jeans', headgear:'cap', face:'none' }
+  ];
   const hairs = wardrobe.gender === 'female'
     ? [{v:'ponytail',l:'Coleta'},{v:'long',l:'Largo'},{v:'bun',l:'Moño'},{v:'short',l:'Corto'}]
-    : [{v:'short',l:'Corto'},{v:'messy',l:'Despeinado'},{v:'buzz',l:'Rapado'},{v:'ponytail',l:'Coleta'}];
+    : [{v:'short',l:'Corto'},{v:'buzz',l:'Rapado'},{v:'messy',l:'Despeinado'}];
   if(!hairs.some(h => h.v === wardrobe.hair)) wardrobe.hair = hairs[0].v;
   const groups = [
+    { k:'headgear', l:'Casco / Cabeza', opts:[
+      {v:'none',l:'Ninguno'},{v:'swat_helmet',l:'Casco SWAT'},{v:'mil_helmet',l:'Casco Militar'},
+      {v:'desert_helmet',l:'Casco Arena'},{v:'medic_helmet',l:'Casco Médico'},{v:'beret',l:'Boina'},{v:'cap',l:'Gorra'}
+    ]},
+    { k:'face', l:'Accesorio de Cara', opts:[
+      {v:'none',l:'Ninguno'},{v:'gasmask',l:'Máscara Gas'},{v:'balaclava',l:'Pasamontañas'},
+      {v:'goggles',l:'Gafas Tácticas'},{v:'bandana_face',l:'Pañuelo'},{v:'nvg',l:'Visor Nocturno'}
+    ]},
     { k:'gender', l:'Género', opts:[{v:'male',l:'Hombre'},{v:'female',l:'Mujer'}] },
-    { k:'hair', l:'Peinado', opts:hairs },
-    { k:'hairCol', l:'Color de Cabello', opts:[{v:'#151518',l:'Negro'},{v:'#3d271c',l:'Castaño'},{v:'#6b462c',l:'Café'},{v:'#7a2424',l:'Rojizo'},{v:'#9c7e44',l:'Rubio'},{v:'#d4d8df',l:'Plata'},{v:'#2563eb',l:'Azul'},{v:'#b91c1c',l:'Carmesí'}] },
-    { k:'top', l:'Prenda Superior', opts:[{v:'jacket',l:'Chaqueta'},{v:'hoodie',l:'Capucha'},{v:'vest',l:'Chaleco Antibalas'},{v:'tactical',l:'SWAT Táctico'},{v:'medic',l:'Médico'},{v:'hazmat',l:'Traje Hazmat'}] },
-    { k:'topCol', l:'Color Prenda', opts:[{v:'#7a3d4c',l:'Vino'},{v:'#2c486b',l:'Azul'},{v:'#46593f',l:'Oliva'},{v:'#8c6c4a',l:'Arena'},{v:'#262a30',l:'Negro'},{v:'#9e2a2b',l:'Rojo'},{v:'#d4a017',l:'Amarillo'},{v:'#dde2e8',l:'Blanco'},{v:'#5b3a70',l:'Morado'}] },
-    { k:'pants', l:'Pantalón (Ambas Piernas)', opts:[{v:'striped_knee',l:'Rodilleras + Rayas'},{v:'jeans',l:'Jeans Azul'},{v:'cargo_gray',l:'Cargo Gris'},{v:'camo',l:'Camuflaje'},{v:'urban_camo',l:'Camo Urbano'},{v:'tactical_black',l:'Táctico Negro'},{v:'navy_swat',l:'SWAT Azul'},{v:'hazmat_yellow',l:'Hazmat'},{v:'sand',l:'Arena'}] },
-    { k:'headgear', l:'Accesorio Cabeza', opts:[{v:'none',l:'Ninguno'},{v:'cap',l:'Gorra'},{v:'bandana',l:'Bandana'},{v:'helmet',l:'Casco Visor'},{v:'mil_helmet',l:'Casco Militar'},{v:'gasmask',l:'Máscara Gas'},{v:'beret',l:'Boina'},{v:'beanie',l:'Gorro'},{v:'hardhat',l:'Casco Obra'}] }
+    { k:'hair', l:'Peinado', opts:hairs }
   ];
   const el = document.getElementById('wardrobeOpts');
-  el.innerHTML = groups.map(g => '<div class="opt-group"><div class="opt-label">' + g.l + '</div><div class="chip-row">' +
+  let htmlOut = '<div class="opt-group"><div class="opt-label">Traje Completo</div><div class="chip-row">' +
+    presets.map(p => {
+      const act = (wardrobe.top === p.top && wardrobe.pants === p.pants && wardrobe.topCol === p.topCol);
+      return '<button class="chip' + (act ? ' active' : '') + '" data-preset="' + p.id + '">' + p.l + '</button>';
+    }).join('') + '</div></div>';
+  htmlOut += groups.map(g => '<div class="opt-group"><div class="opt-label">' + g.l + '</div><div class="chip-row">' +
     g.opts.map(o => '<button class="chip' + (wardrobe[g.k] === o.v ? ' active' : '') + '" data-wk="' + g.k + '" data-wv="' + o.v + '">' + o.l + '</button>').join('') +
     '</div></div>').join('');
-  el.querySelectorAll('.chip').forEach(btn => {
-    btn.addEventListener('click', () => {
-      wardrobe[btn.dataset.wk] = btn.dataset.wv;
-      Store.set('wardrobe', wardrobe);
-      renderWardrobeUI();
-    });
-  });
-}
-function renderLogrosUI(){
-  document.getElementById('achGrid').innerHTML = ACH_LIST.map(a => {
-    const done = !!achUnlocked[a.id];
-    return '<div class="ach-card' + (done ? ' done' : '') + '"><div class="ach-ico">' + (done ? '★' : '•') + '</div><div class="ach-txt"><h4>' + a.name + '</h4><p>' + a.desc + '</p></div></div>';
-  }).join('');
+  el.innerHTML = htmlOut;
+  el.querySelectorAll('[data-preset]').forEach(btn => btn.addEventListener('click', () => {
+    const p = presets.find(x => x.id === btn.dataset.preset);
+    if(!p) return;
+    wardrobe.top = p.top; wardrobe.topCol = p.topCol; wardrobe.pants = p.pants;
+    wardrobe.headgear = p.headgear; wardrobe.face = p.face;
+    Store.set('wardrobe', wardrobe);
+    renderWardrobeUI();
+  }));
+  el.querySelectorAll('[data-wk]').forEach(btn => btn.addEventListener('click', () => {
+    wardrobe[btn.dataset.wk] = btn.dataset.wv;
+    Store.set('wardrobe', wardrobe);
+    renderWardrobeUI();
+  }));
 }
 function renderSettingsUI(){
   const b = document.getElementById('settingsBody');
@@ -8627,7 +9171,7 @@ function openMapEditor(ret){
   rebuildMapRuntime(false);
   document.getElementById('menuScreen').classList.remove('active');
   document.getElementById('menuBgCanvas').style.display = 'none';
-  document.getElementById('hudLayer').classList.remove('active');
+  document.getElementById('hudLayer').classList.remove('active'); const _bfx = document.getElementById('bileScreenFx'); if(_bfx) _bfx.style.display = 'none';
   document.getElementById('ctrlLayer').classList.remove('active');
   document.getElementById('mapEditorLayer').classList.add('active');
   updateEditorSelBar();
@@ -8989,7 +9533,52 @@ function renderArsenalModal(){
   });
 }
 
+function renderInfectedModal(){
+  const grid = document.getElementById('infectedGrid');
+  if(!grid) return;
+  const specs = [
+    { kind:'hunter', name:'Hunter', role:'Asesino', hp:260, spd:162, abil:'Salto letal', desc:'Se agacha y salta a gran distancia para derribar e inmovilizar a un superviviente.' },
+    { kind:'smoker', name:'Smoker', role:'Atrapador', hp:250, spd:104, abil:'Lengua larga', desc:'Atrapa supervivientes de pie con su lengua y los arrastra fuera del grupo.' },
+    { kind:'boomer', name:'Boomer', role:'Horda', hp:90, spd:86, abil:'Vómito / Explosión', desc:'Vomita bilis que atrae hordas de infectados y explota al morir.' },
+    { kind:'spitter', name:'Spitter', role:'Área', hp:150, spd:126, abil:'Charco ácido', desc:'Escupe ácido corrosivo que cubre el suelo y daña rápidamente a quien lo pisa.' },
+    { kind:'jockey', name:'Jockey', role:'Control', hp:310, spd:148, abil:'Brinco / Control', desc:'Torso sin piernas que camina con las manos y salta para montarse sobre un superviviente.' },
+    { kind:'charger', name:'Charger', role:'Impacto', hp:600, spd:112, abil:'Embestida', desc:'Embiste en línea recta empujando al grupo (5 daño) y azota a su víctima (25 daño).' },
+    { kind:'tank', name:'Tank', role:'Jefe', hp:8000, spd:132, abil:'Roca / Carros', desc:'Coloso imparable que lanza rocas gigantes y golpea vehículos contra el equipo.' }
+  ];
+  grid.innerHTML = '';
+  specs.forEach((sp, idx) => {
+    const card = document.createElement('div');
+    card.className = 'ars-card';
+    card.innerHTML =
+      '<div class="ars-head"><span class="ars-name">' + sp.name + '</span><span class="ars-kind">' + sp.role + '</span></div>' +
+      '<canvas class="inf-canvas" width="220" height="120"></canvas>' +
+      '<div class="ars-stats">' +
+        '<div class="ars-st"><span>Vida</span><b>' + sp.hp + '</b></div>' +
+        '<div class="ars-st"><span>Velocidad</span><b>' + sp.spd + '</b></div>' +
+        '<div class="ars-st" style="grid-column:span 2;color:#f87171;"><span>Habilidad</span><b>' + sp.abil + '</b></div>' +
+      '</div>' +
+      '<div class="inf-desc">' + sp.desc + '</div>';
+    grid.appendChild(card);
+    const cv = card.querySelector('canvas');
+    const cctx = cv.getContext('2d');
+    cctx.clearRect(0, 0, cv.width, cv.height);
+    cctx.save();
+    const sc = sp.kind === 'tank' ? 1.38 : (sp.kind === 'smoker' ? 1.65 : 1.78);
+    const oy = sp.kind === 'tank' ? 108 : 106;
+    cctx.translate(106, oy);
+    cctx.scale(sc, sc);
+    drawSpecialZombie(cctx, {
+      id: 900 + idx, kind: sp.kind, x: 0, y: 0, dir: 1, zH: 0,
+      walkPhase: 0.18, speedRatio: 0.25, seed: idx + 1,
+      crouching: false, pouncing: false, victim: null, ghost: false,
+      charging: false, rockRipT: 0, atkAnim: 0
+    });
+    cctx.restore();
+  });
+}
+
   document.getElementById('btnArmas').addEventListener('click', () => { renderArsenalModal(); document.getElementById('modalArmas').classList.add('active'); });
+  document.getElementById('btnInfectados').addEventListener('click', () => { renderInfectedModal(); document.getElementById('modalInfectados').classList.add('active'); });
   document.getElementById('btnVestimenta').addEventListener('click', () => { renderWardrobeUI(); document.getElementById('modalVestimenta').classList.add('active'); });
   document.getElementById('btnAjustes').addEventListener('click', () => { renderSettingsUI(); document.getElementById('modalAjustes').classList.add('active'); });
   document.getElementById('btnPrevAnim').addEventListener('click', () => {
@@ -9013,7 +9602,7 @@ function renderArsenalModal(){
     }
     resetAllInputs();
     closeAllModals();
-    document.getElementById('hudLayer').classList.remove('active');
+    document.getElementById('hudLayer').classList.remove('active'); const _bfx = document.getElementById('bileScreenFx'); if(_bfx) _bfx.style.display = 'none';
     document.getElementById('ctrlLayer').classList.remove('active');
     document.getElementById('menuBgCanvas').style.display = 'block';
     document.getElementById('menuScreen').classList.add('active');
@@ -9029,7 +9618,7 @@ function renderArsenalModal(){
     if(MP.active) await MP.disconnect();
     resetAllInputs();
     closeAllModals();
-    document.getElementById('hudLayer').classList.remove('active');
+    document.getElementById('hudLayer').classList.remove('active'); const _bfx = document.getElementById('bileScreenFx'); if(_bfx) _bfx.style.display = 'none';
     document.getElementById('ctrlLayer').classList.remove('active');
     document.getElementById('menuBgCanvas').style.display = 'block';
     document.getElementById('menuScreen').classList.add('active');
