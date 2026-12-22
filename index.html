@@ -33,10 +33,14 @@ canvas { display: block; }
 .menu-btns { display: grid; grid-template-columns: repeat(3, minmax(96px, 136px)); gap: 10px; width: min(430px, 92vw); margin-bottom: 14px; }
 .bw-btn { background: rgba(16,16,20,0.86); backdrop-filter: blur(8px); -webkit-backdrop-filter: blur(8px); color: #f4f4f5; border: 1.4px solid rgba(255,255,255,0.34); border-radius: 12px; padding: 12px 14px; font-size: 0.82rem; font-weight: 800; letter-spacing: 1.3px; text-transform: uppercase; cursor: pointer; transition: transform 0.08s, background 0.14s, border-color 0.14s, color 0.12s; }
 #menuScreen .bw-btn.primary { background: linear-gradient(135deg, #ffffff 0%, #e4e4e7 100%); color: #09090b; border-color: #ffffff; box-shadow: 0 6px 24px rgba(255,255,255,0.22); font-size: 0.96rem; padding: 14px 16px; letter-spacing: 2.2px; }
-.fr-panel-list { display: flex; flex-direction: column; gap: 7px; max-height: 50vh; overflow-y: auto; -webkit-overflow-scrolling: touch; padding-right: 2px; }
-.fr-panel-row { display: flex; align-items: center; justify-content: space-between; gap: 8px; padding: 8px 10px; border-radius: 10px; background: rgba(255,255,255,0.06); border: 1px solid rgba(255,255,255,0.16); }
-.fr-panel-info { display: flex; align-items: center; gap: 8px; min-width: 0; }
-.fr-dot { width: 9px; height: 9px; border-radius: 50%; flex-shrink: 0; }
+.fr-panel-list { display: flex; flex-direction: column; gap: 10px; max-height: 56vh; overflow-y: auto; -webkit-overflow-scrolling: touch; padding-right: 4px; }
+.fr-panel-row { display: flex; align-items: center; justify-content: space-between; gap: 10px; padding: 12px 14px; border-radius: 12px; background: rgba(255,255,255,0.07); border: 1px solid rgba(255,255,255,0.18); min-height: 54px; }
+.fr-panel-info { display: flex; align-items: center; gap: 10px; min-width: 0; font-size: 0.92rem; }
+.fr-dot { width: 11px; height: 11px; border-radius: 50%; flex-shrink: 0; }
+#gauthModalContent .gauth-status { font-size: 0.88rem; line-height: 1.45; }
+#gauthModalContent .gauth-id { font-size: 0.95rem; padding: 10px 12px; }
+#gauthModalContent .bw-btn { min-height: 44px; font-size: 0.9rem; }
+#gauthModalContent .mp-input { font-size: 0.95rem; padding: 11px 12px; }
 .fr-dot.on { background: #22c55e; box-shadow: 0 0 8px rgba(34,197,94,0.85); }
 .fr-dot.off { background: #71717a; }
 .fr-name { font-size: 0.8rem; font-weight: 800; color: #fff; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
@@ -482,9 +486,9 @@ canvas { display: block; }
 </button>
 
 <div id="modalGoogleAuth" class="modal-backdrop">
-  <div class="modal-box" style="max-width:360px;">
-    <div class="modal-head"><h3>Cuenta de Google</h3><button class="modal-close" data-close="modalGoogleAuth">✕</button></div>
-    <div class="modal-body" style="display:flex;flex-direction:column;gap:9px;">
+  <div class="modal-box" style="max-width:460px;width:94vw;">
+    <div class="modal-head"><h3 style="font-size:1.05rem;">Mi Perfil</h3><button class="modal-close" data-close="modalGoogleAuth">✕</button></div>
+    <div class="modal-body" style="display:flex;flex-direction:column;gap:12px;padding:16px;">
       <div id="gauthModalContent"></div>
     </div>
   </div>
@@ -496,6 +500,9 @@ canvas { display: block; }
     <span id="btnInfSpawnIcon"></span>
   </button>
   <div class="inf-btn-row" id="infCombatBtns" style="display:none;">
+    <button class="inf-btn spec" id="btnInfCarPush" aria-label="Empujar carro" style="display:none;background:radial-gradient(circle at 35% 30%,#f59e0b,#b45309);border-color:#fde68a;">
+      <svg viewBox="0 0 24 24" width="28" height="28" fill="none" stroke="#fff" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 17h14v-5l-2-4H7l-2 4v5z"/><circle cx="7.5" cy="17" r="1.8"/><circle cx="16.5" cy="17" r="1.8"/><path d="M2 12h2M20 9l2-2M20 13l2 1"/></svg>
+    </button>
     <button class="inf-btn spec" id="btnInfSpecial" aria-label="Habilidad">
       <span id="btnInfSpecIcon"></span>
       <span class="inf-cd-badge" id="btnInfSpecCd"></span>
@@ -600,22 +607,17 @@ canvas { display: block; }
           <div class="mp-banner-txt" id="mpRoomBanner">SALA: —</div>
           <button class="bw-btn small" id="btnMpCopyIp">Copiar</button>
         </div>
-        <div class="mp-mode-switch">
-          <button class="mp-mode-btn active" id="btnMpModeCamp"><span class="mp-m-ico">🗺️</span><span class="mp-m-lbl">Campaña</span></button>
-          <button class="mp-mode-btn" id="btnMpModeHold"><span class="mp-m-ico">♾️</span><span class="mp-m-lbl">Oleadas</span></button>
-          <button class="mp-mode-btn" id="btnMpModeVersus"><span class="mp-m-ico">⚔️</span><span class="mp-m-lbl">Versus 4v4</span></button>
-        </div>
+        <button class="mp-mode-single" id="btnMpModeCycle" type="button" style="display:flex;align-items:center;justify-content:space-between;width:100%;padding:9px 14px;border-radius:10px;background:rgba(255,255,255,0.1);border:1.5px solid rgba(255,255,255,0.3);color:#fff;font-weight:800;font-size:0.86rem;cursor:pointer;">
+          <span id="mpModeCycleLabel">🗺️ MODO: CAMPAÑA</span>
+          <span id="mpModeCycleHint" style="font-size:0.74rem;color:#cbd5e1;font-weight:700;">Cambiar ▸</span>
+        </button>
         <div class="mp-roster" id="mpRoster"></div>
-        <div class="mp-invite-bar" id="mpFriendsInviteBar">
-          <div style="display:flex;align-items:center;justify-content:space-between;gap:6px;margin-bottom:4px;">
-            <div class="mp-invite-hdr" style="margin:0;">Invitar amigos</div>
-            <button class="bw-btn small" id="btnMpRoomFriendsPanel" style="padding:3px 8px;font-size:0.62rem;">👥 Ver lista</button>
-          </div>
-          <div class="mp-invite-chips" id="mpFriendsInviteChips"></div>
+        <div id="mpFriendsInviteBar" style="display:none;">
+          <button class="bw-btn small" id="btnMpRoomFriendsPanel" style="width:100%;padding:8px 12px;font-size:0.8rem;">👥 Invitar amigos</button>
         </div>
         <div class="mp-room-actions">
           <button class="bw-btn" id="btnMpSwapTeam" style="display:none;">Cambiar equipo</button>
-          <button class="bw-btn primary" style="flex:1;" id="btnMpStart">Iniciar Campaña</button>
+          <button class="bw-btn primary" style="flex:1;" id="btnMpStart">Jugar</button>
           <button class="bw-btn danger" id="btnMpLeave">Salir</button>
         </div>
       </div>
@@ -625,14 +627,14 @@ canvas { display: block; }
   </div>
 </div>
 <div id="modalFriendsPanel" class="modal-backdrop">
-  <div class="modal-box" style="max-width:410px;">
-    <div class="modal-head"><h3>Invitar Amigos</h3><button class="modal-close" data-close="modalFriendsPanel">✕</button></div>
-    <div class="modal-body" style="display:flex;flex-direction:column;gap:8px;">
-      <div class="fr-add-bar">
-        <input class="mp-input" id="frPanelAddInp" type="text" inputmode="numeric" maxlength="10" placeholder="Agregar por ID (ej. 2)" autocomplete="off">
-        <button class="bw-btn small primary" id="btnFrPanelAdd">Agregar</button>
+  <div class="modal-box" style="max-width:480px;width:94vw;">
+    <div class="modal-head"><h3 style="font-size:1.05rem;">Amigos</h3><button class="modal-close" data-close="modalFriendsPanel">✕</button></div>
+    <div class="modal-body" style="display:flex;flex-direction:column;gap:12px;padding:16px;">
+      <div class="fr-add-bar" style="gap:8px;">
+        <input class="mp-input" id="frPanelAddInp" type="text" inputmode="numeric" maxlength="10" placeholder="ID de amigo (ej. 2)" autocomplete="off" style="font-size:0.92rem;padding:11px 12px;">
+        <button class="bw-btn primary" id="btnFrPanelAdd" style="padding:11px 16px;font-size:0.86rem;white-space:nowrap;">Agregar</button>
       </div>
-      <div id="frPanelStatus" style="font-size:0.68rem;color:#a1a1aa;min-height:14px;"></div>
+      <div id="frPanelStatus" style="font-size:0.82rem;color:#a1a1aa;min-height:16px;"></div>
       <div class="fr-panel-list" id="frPanelList"></div>
     </div>
   </div>
@@ -678,7 +680,10 @@ const SFX = {
     } catch(e){}
   },
   shot(wid){
-    if(wid === 'remington' || wid === 'benelli' || wid === 'spas12') this.tone(135, 0.16, 'sawtooth', 0.13, 34);
+    if(wid === 'remington' || wid === 'benelli' || wid === 'spas12' || wid === 'sawnoff') this.tone(125, 0.17, 'sawtooth', 0.14, 30);
+    else if(wid === 'deagle') { this.tone(180, 0.18, 'sawtooth', 0.14, 42); this.tone(360, 0.06, 'square', 0.06, 90); }
+    else if(wid === 'barrett') { this.tone(145, 0.34, 'sawtooth', 0.17, 22); this.tone(410, 0.10, 'square', 0.07, 80); }
+    else if(wid === 'vector') this.tone(420, 0.045, 'square', 0.06, 145);
     else if(wid === 'aa12') this.tone(118, 0.13, 'sawtooth', 0.12, 30);
     else if(wid === 'l96') { this.tone(195, 0.28, 'sawtooth', 0.15, 26); this.tone(440, 0.08, 'square', 0.05, 95); }
     else if(wid === 'm14' || wid === 'scar') this.tone(220, 0.14, 'sawtooth', 0.11, 48);
@@ -705,6 +710,7 @@ const SFX = {
 const WEAPONS = {
   beretta: { name:'Beretta M9', dmg:28, rate:0.24, mag:15, res:999, inf:true, spread:0.055, stillSpread:0.022, pellets:1, spd:940, range:0.75, pierce:1, recoil:0.7, auto:false, tier:0, reload:1.2, mx:14, my:-1.8, kind:'pistol' },
   dual_beretta: { name:'Beretta M9 x2', dmg:28, rate:0.14, mag:30, res:999, inf:true, spread:0.062, stillSpread:0.026, pellets:1, spd:940, range:0.75, pierce:1, recoil:0.65, auto:false, tier:1, reload:1.55, mx:14, my:-1.8, kind:'pistol', dual:true },
+  deagle: { name:'Desert Eagle .50', dmg:78, rate:0.34, mag:7, res:999, inf:true, spread:0.048, stillSpread:0.016, pellets:1, spd:1120, range:0.88, pierce:2, recoil:1.6, auto:false, tier:2, reload:1.45, mx:16, my:-2.0, kind:'pistol' },
   uzi: { name:'IMI Uzi', dmg:22, rate:0.082, mag:32, res:288, inf:false, spread:0.125, stillSpread:0.06, pellets:1, spd:910, range:0.65, pierce:1, recoil:0.55, auto:true, tier:1, reload:1.45, mx:18, my:-1.5, kind:'smg' },
   mp5: { name:'HK MP5A5', dmg:26, rate:0.088, mag:30, res:270, inf:false, spread:0.08, stillSpread:0.036, pellets:1, spd:940, range:0.72, pierce:1, recoil:0.52, auto:true, tier:2, reload:1.45, mx:22, my:-1.6, kind:'smg' },
   p90: { name:'FN P90', dmg:24, rate:0.066, mag:50, res:350, inf:false, spread:0.092, stillSpread:0.044, pellets:1, spd:950, range:0.72, pierce:1, recoil:0.48, auto:true, tier:2, reload:1.75, mx:20, my:-1.6, kind:'smg' },
@@ -719,9 +725,13 @@ const WEAPONS = {
   m14: { name:'M14 EBR', dmg:76, rate:0.24, mag:20, res:160, inf:false, spread:0.055, stillSpread:0.015, pellets:1, spd:1180, range:1.05, pierce:2, recoil:1.35, auto:false, tier:3, reload:2.0, mx:30, my:-2.0, kind:'sniper' },
   scar: { name:'FN SCAR-H', dmg:56, rate:0.145, mag:20, res:180, inf:false, spread:0.068, stillSpread:0.022, pellets:1, spd:1100, range:0.95, pierce:1, recoil:1.1, auto:true, tier:3, reload:1.85, mx:28, my:-2.0, kind:'rifle' },
   l96: { name:'L96A1', dmg:185, rate:0.92, mag:10, res:60, inf:false, spread:0.045, stillSpread:0.006, pellets:1, spd:1340, range:1.25, pierce:3, recoil:2.1, auto:false, tier:3, reload:2.3, mx:33, my:-2.2, kind:'sniper' },
-  m249: { name:'M249 SAW', dmg:36, rate:0.082, mag:100, res:300, inf:false, spread:0.115, stillSpread:0.055, pellets:1, spd:1040, range:0.9, pierce:1, recoil:0.92, auto:true, tier:3, reload:3.1, boxMag:true, mx:30, my:-2.0, kind:'lmg' }
+  m249: { name:'M249 SAW', dmg:36, rate:0.082, mag:100, res:300, inf:false, spread:0.115, stillSpread:0.055, pellets:1, spd:1040, range:0.9, pierce:1, recoil:0.92, auto:true, tier:3, reload:3.1, boxMag:true, mx:30, my:-2.0, kind:'lmg' },
+  vector: { name:'KRISS Vector', dmg:22, rate:0.055, mag:33, res:264, inf:false, spread:0.052, stillSpread:0.020, pellets:1, spd:1020, range:0.76, pierce:1, recoil:0.45, auto:true, tier:2, reload:1.65, mx:19, my:-1.8, kind:'smg' },
+  famas: { name:'FAMAS F1', dmg:32, rate:0.08, mag:30, res:300, inf:false, spread:0.046, stillSpread:0.015, pellets:1, spd:1180, range:0.92, pierce:1, recoil:0.78, auto:true, tier:2, reload:1.95, mx:24, my:-2.0, kind:'rifle' },
+  sawnoff: { name:'Recortada', dmg:24, rate:0.32, mag:2, res:48, inf:false, spread:0.175, stillSpread:0.125, pellets:10, spd:880, range:0.42, pierce:1, recoil:2.2, auto:false, tier:2, reload:1.1, shellReload:true, shellTime:0.36, mx:19, my:-1.8, kind:'shotgun' },
+  barrett: { name:'Barrett M82 .50', dmg:260, rate:1.05, mag:5, res:35, inf:false, spread:0.032, stillSpread:0.005, pellets:1, spd:1650, range:1.35, pierce:4, recoil:3.2, auto:false, tier:3, reload:2.85, mx:34, my:-2.2, kind:'sniper' }
 };
-const RANDOM_POOL = ['beretta','uzi','mp5','p90','remington','benelli','spas12','aa12','m16','m4a1','ak47','galil','m14','scar','l96','m249'];
+const RANDOM_POOL = ['beretta','deagle','uzi','mp5','p90','vector','remington','benelli','spas12','aa12','sawnoff','m16','m4a1','ak47','galil','famas','m14','scar','l96','barrett','m249'];
 const ACH_LIST = [
   { id:'first_blood', name:'Primera Sangre', desc:'Elimina tu primer infectado en Los Médanos.' },
   { id:'horde50', name:'Limpieza Urbana', desc:'Elimina 50 infectados en una campaña.' },
@@ -774,7 +784,7 @@ function unlockAch(id){
   clearTimeout(t._tm);
   t._tm = setTimeout(() => t.classList.remove('show'), 2400);
 }
-const ZCELL = 48, ZGW = Math.ceil(MAP_W / ZCELL), ZGH = Math.ceil(MAP_H / ZCELL);
+const ZCELL = 24, ZGW = Math.ceil(MAP_W / ZCELL), ZGH = Math.ceil(MAP_H / ZCELL);
 const BCELL = 32, BGW = Math.ceil(MAP_W / BCELL), BGH = Math.ceil(MAP_H / BCELL);
 let zNavStatic = new Uint8Array(ZGW * ZGH);
 let zNavCar = new Uint8Array(ZGW * ZGH);
@@ -967,7 +977,7 @@ function rebuildMapRuntime(randomizeWeapons){
   bNavStatic.fill(0);
   for(let i = 0; i < mapData.colliders.length; i++){
     const r = mapData.colliders[i];
-    const padZ = 10, padB = 8;
+    const padZ = 2, padB = 6;
     const zx0 = clamp(Math.floor((r.x - padZ) / ZCELL), 0, ZGW - 1);
     const zx1 = clamp(Math.floor((r.x + r.w + padZ) / ZCELL), 0, ZGW - 1);
     const zy0 = clamp(Math.floor((r.y - padZ) / ZCELL), 0, ZGH - 1);
@@ -1070,17 +1080,31 @@ function collideWorld(ent, rad, skipCars, skipLowWalls){
   }
 }
 const bfsQ = new Int32Array(BGW * BGH + 16);
-function computeFlow(tx, ty, gw, gh, cell, statNav, carNav, outField){
+function computeFlow(tx, ty, gw, gh, cell, statNav, carNav, outField, extraTargets){
   outField.fill(99999);
-  const sgx = clamp(Math.floor(tx / cell), 0, gw - 1);
-  const sgy = clamp(Math.floor(ty / cell), 0, gh - 1);
   let head = 0, tail = 0;
-  const sIdx = sgy * gw + sgx;
-  outField[sIdx] = 0;
-  bfsQ[tail++] = sIdx;
-  const dirs = [-1, 1, -gw, gw];
+  const seedPt = (px, py) => {
+    const sgx = clamp(Math.floor(px / cell), 0, gw - 1);
+    const sgy = clamp(Math.floor(py / cell), 0, gh - 1);
+    const sIdx = sgy * gw + sgx;
+    if(outField[sIdx] > 0){ outField[sIdx] = 0; bfsQ[tail++] = sIdx; }
+    // If survivor hugs a wall/car cell, also seed adjacent free cells
+    if(statNav[sIdx] || carNav[sIdx]){
+      for(let dy = -1; dy <= 1; dy++) for(let dx = -1; dx <= 1; dx++){
+        const nx = sgx + dx, ny = sgy + dy;
+        if(nx < 0 || nx >= gw || ny < 0 || ny >= gh) continue;
+        const ni = ny * gw + nx;
+        if(!statNav[ni] && !carNav[ni] && outField[ni] > 1){ outField[ni] = 1; bfsQ[tail++] = ni; }
+      }
+    }
+  };
+  if(Array.isArray(extraTargets) && extraTargets.length){
+    for(let i = 0; i < extraTargets.length; i++) seedPt(extraTargets[i].x, extraTargets[i].y);
+  } else {
+    seedPt(tx, ty);
+  }
   let steps = 0;
-  while(head < tail && steps < 9000){
+  while(head < tail && steps < 20000){
     steps++;
     const cur = bfsQ[head++];
     const cx = cur % gw, cy = (cur - cx) / gw;
@@ -1100,14 +1124,40 @@ function computeFlow(tx, ty, gw, gh, cell, statNav, carNav, outField){
 function sampleFlowDir(x, y, gw, gh, cell, field){
   const gx = clamp(Math.floor(x / cell), 0, gw - 1);
   const gy = clamp(Math.floor(y / cell), 0, gh - 1);
-  let best = field[gy * gw + gx], bx = 0, by = 0;
+  const curV = field[gy * gw + gx];
+  let best = curV, bx = 0, by = 0;
+  // Check 4 cardinal neighbors first, plus diagonals ONLY if both adjacent cardinal cells are passable (no wall corner cutting!)
   for(let dy = -1; dy <= 1; dy++){
     for(let dx = -1; dx <= 1; dx++){
       if(dx === 0 && dy === 0) continue;
       const nx = gx + dx, ny = gy + dy;
       if(nx < 0 || nx >= gw || ny < 0 || ny >= gh) continue;
       const v = field[ny * gw + nx];
-      if(v < best){ best = v; bx = dx; by = dy; }
+      if(v >= 99999) continue;
+      if(dx !== 0 && dy !== 0){
+        if(field[gy * gw + nx] >= 99999 || field[ny * gw + gx] >= 99999) continue;
+      }
+      if(v < best){
+        best = v;
+        bx = (nx + 0.5) * cell - x;
+        by = (ny + 0.5) * cell - y;
+      }
+    }
+  }
+  // If standing on a blocked/padded wall edge cell, pull toward nearest valid flow cell within 2 cells
+  if(bx === 0 && by === 0 && curV >= 99999){
+    let best2 = 99999;
+    for(let dy = -2; dy <= 2; dy++){
+      for(let dx = -2; dx <= 2; dx++){
+        const nx = gx + dx, ny = gy + dy;
+        if(nx < 0 || nx >= gw || ny < 0 || ny >= gh) continue;
+        const v = field[ny * gw + nx];
+        if(v < best2){
+          best2 = v;
+          bx = (nx + 0.5) * cell - x;
+          by = (ny + 0.5) * cell - y;
+        }
+      }
     }
   }
   const l = Math.hypot(bx, by);
@@ -1163,26 +1213,26 @@ function solveIK(ax, ay, tx, ty, L1, L2, bendDir){
 }
 function calcGaitFoot(walkPhase, isBack, speedRatio, strideMult, liftMult){
   const off = isBack ? 0.5 : 0.0;
-  const idleX = isBack ? -4.2 : 4.6;
+  const idleX = isBack ? -2.2 : 2.6;
   const idleY = 0;
   const blend = clamp(speedRatio * 2.4, 0, 1);
   if(blend < 0.02) return { x: idleX, y: idleY, ang: 0, lift: 0 };
   const u = ((walkPhase + off) % 1 + 1) % 1;
-  const sHalf = (5.0 + 8.0 * clamp(speedRatio, 0, 1.3)) * (strideMult || 1);
-  const liftH = (5.0 + 7.2 * clamp(speedRatio, 0, 1.3)) * (liftMult || 1);
+  const sHalf = (4.4 + 7.2 * clamp(speedRatio, 0, 1.25)) * (strideMult || 1);
+  const liftH = (3.6 + 5.4 * clamp(speedRatio, 0, 1.25)) * (liftMult || 1);
   let fx = 0, fy = 0, ang = 0;
   if(u < 0.54){
     const p = u / 0.54;
     fx = sHalf * (1 - 2 * p);
     fy = 0;
-    if(p < 0.18) ang = 0.24 * (1 - p / 0.18);
-    else if(p > 0.72) ang = -0.38 * ((p - 0.72) / 0.28);
+    if(p < 0.18) ang = 0.20 * (1 - p / 0.18);
+    else if(p > 0.72) ang = -0.32 * ((p - 0.72) / 0.28);
     else ang = 0;
   } else {
     const p = (u - 0.54) / 0.46;
     fx = -sHalf + 2 * sHalf * (0.5 - 0.5 * Math.cos(p * Math.PI));
     fy = -Math.sin(p * Math.PI) * liftH;
-    ang = -0.32 * (1 - p) + 0.24 * p;
+    ang = -0.26 * (1 - p) + 0.20 * p;
   }
   return {
     x: idleX * (1 - blend) + fx * blend,
@@ -1397,6 +1447,21 @@ function drawDetailedProfileHead(ctx, hx, hy, cfg){
       ctx.beginPath(); ctx.roundRect(2.6, -2.8, 5.2, 4.8, 1.4); ctx.fill();
       ctx.strokeStyle = '#18222e'; ctx.lineWidth = 0.9; ctx.stroke();
     }
+  } else if(hg === 'gasmask'){
+    ctx.fillStyle = '#24272c';
+    ctx.beginPath(); ctx.arc(3.8, 1.5, 4.2, 0, Math.PI * 2); ctx.fill();
+    ctx.fillStyle = '#38bdf8';
+    ctx.beginPath(); ctx.ellipse(4.4, -0.4, 2.4, 1.7, 0, 0, Math.PI * 2); ctx.fill();
+    ctx.fillStyle = '#475569';
+    ctx.beginPath(); ctx.arc(6.6, 3.0, 2.1, 0, Math.PI * 2); ctx.fill();
+  } else if(hg === 'beret'){
+    ctx.fillStyle = '#991b1b';
+    ctx.beginPath(); ctx.ellipse(-1.2, -6.2, 7.6, 3.3, -0.18, 0, Math.PI * 2); ctx.fill();
+    ctx.strokeStyle = '#450a0a'; ctx.lineWidth = 0.8; ctx.stroke();
+  } else if(hg === 'beanie'){
+    ctx.fillStyle = '#374151';
+    ctx.beginPath(); ctx.arc(-0.4, -2.6, 7.6, Math.PI * 0.92, Math.PI * 2.04, false); ctx.closePath(); ctx.fill();
+    ctx.fillStyle = '#1f2937'; ctx.fillRect(-7.8, -4.4, 14.8, 2.2);
   } else if(hg === 'hardhat'){
     ctx.fillStyle = '#e0a91b';
     ctx.beginPath(); ctx.arc(-0.5, -3.2, 7.8, Math.PI, Math.PI * 2, false); ctx.closePath(); ctx.fill();
@@ -1410,11 +1475,19 @@ function getPantsPalette(style){
   if(style === 'camo') return { thigh:'#48563c', shin:'#404d35', knee:true, kneeCol:'#2f3828', stripes:'#2e3826', boot:'#1b1a16' };
   if(style === 'tactical_black') return { thigh:'#23262b', shin:'#23262b', knee:true, kneeCol:'#14161a', stripes:null, boot:'#121316' };
   if(style === 'striped_knee') return { thigh:'#4b4e54', shin:'#9e9498', knee:true, kneeCol:'#3d4354', stripes:'#6e4954', boot:'#1b1c1f' };
+  if(style === 'urban_camo') return { thigh:'#666c73', shin:'#5a6066', knee:true, kneeCol:'#34383d', stripes:'#3d4247', boot:'#17191c' };
+  if(style === 'hazmat_yellow') return { thigh:'#c79a1e', shin:'#b88c16', knee:true, kneeCol:'#24272b', stripes:null, boot:'#181a1c' };
+  if(style === 'navy_swat') return { thigh:'#1f324d', shin:'#1b2b42', knee:true, kneeCol:'#121a26', stripes:null, boot:'#121316' };
   return { thigh:'#8a795d', shin:'#8a795d', knee:true, kneeCol:'#5e523e', stripes:null, boot:'#262018' };
 }
 const WGRIP = {
   beretta: { b:[-0.3,1.6], f:[0.9,3.8] },
   dual_beretta: { b:[-0.3,1.6], f:[0.9,3.8] },
+  deagle: { b:[-0.4,1.6], f:[1.2,3.6] },
+  vector: { b:[2.2,4.2], f:[11.5,0.6] },
+  famas: { b:[0.6,3.8], f:[11.0,0.4] },
+  sawnoff: { b:[2.5,1.4], f:[9.0,0.8] },
+  barrett: { b:[1.5,3.8], f:[14.5,0.2] },
   uzi: { b:[3.9,4.6], f:[12.5,-1.6] },
   mp5: { b:[9.8,5.0], f:[15.5,-1.4] },
   p90: { b:[-2.6,4.0], f:[9.0,-1.2] },
@@ -1521,6 +1594,34 @@ function drawWeaponDetailed(ctx, wid, muzzleFlash){
     rr(0, -6.9, 12, 1.2, MH, 0.6);
     grip(-3.2, 2.4, 3.2, 4.6, PL);
     mag([[5, 1.0], [9.5, 1.0], [9.0, 6.8], [5.4, 6.8]], '#23262c');
+  } else if(wid === 'deagle'){
+    grip(-2.8, -0.4, 4.8, 6.8, '#23262b');
+    body(-2.2, -3.9, 17.8, 3.9, '#b8c0c8', 0.8);
+    rr(-1.8, -4.6, 2.0, 0.9, '#8b939c', 0.3); rr(13.2, -4.6, 1.4, 1.0, '#8b939c', 0.3);
+    rr(-2.0, -0.2, 12.2, 2.1, '#7c848d', 0.5);
+  } else if(wid === 'vector'){
+    grip(-2.5, 0.6, 4.0, 5.8, PL);
+    rr(-11.5, -2.6, 9.0, 3.0, '#2a2e35', 0.8);
+    body(-3.0, -3.8, 17.5, 5.4, '#323740', 0.9);
+    rr(6.5, 1.2, 4.8, 7.6, '#1f2228', 0.6);
+    rr(14.5, -2.6, 5.2, 2.0, ML, 0.4);
+  } else if(wid === 'famas'){
+    rr(-12.5, -3.6, 12.0, 5.2, '#282c32', 0.9);
+    body(-1.0, -3.8, 18.5, 4.4, '#30353d', 0.8);
+    rr(-6.0, -6.6, 17.5, 2.4, '#22262c', 0.8);
+    rr(17.5, -2.6, 7.2, 1.8, ML, 0.4);
+    rr(-7.5, 1.2, 3.8, 6.2, '#1f2228', 0.5);
+  } else if(wid === 'sawnoff'){
+    grip(-4.5, 0.2, 5.8, 5.2, '#6b4423');
+    body(0.5, -3.4, 18.5, 3.6, '#393e46', 0.7);
+    rr(2.5, 0.1, 10.5, 2.2, '#5c3a1d', 0.5);
+  } else if(wid === 'barrett'){
+    rr(-15.0, -3.8, 13.0, 5.4, '#2b3036', 1.0);
+    body(-2.0, -4.4, 24.0, 5.2, '#353b42', 0.8);
+    rr(22.0, -3.0, 12.5, 2.2, '#4a525c', 0.4);
+    rr(33.0, -3.8, 3.6, 3.8, '#23272c', 0.4);
+    rr(1.0, -7.6, 13.5, 2.8, '#1e2228', 0.8);
+    rr(4.0, 0.8, 6.5, 5.8, '#22262b', 0.6);
   } else if(wid === 'm249'){
     grip(-4.0, 1.2, 3.8, 5.8, PL);
     body(-14, -4.4, 36, 5.8, '#2b3036', 0.9);
@@ -1623,8 +1724,44 @@ function drawSurvivorModel(ctx, s, isPreview){
   const topCol = cfg.topCol || '#7a3d4c';
   const topDark = shadeHex(topCol, -26);
   const skin = cfg.skin || '#dbb79e';
+  const infOutline = !isPreview && typeof MP !== 'undefined' && MP.isLocalInfected() && !s.dead && !s.boarded;
   ctx.save();
   ctx.translate(s.x, s.y);
+  if(infOutline){
+    // Zero-lag vector humanoid silhouette outline (replaces slow shadowBlur!)
+    const hpPct = s.incap ? 0 : (s.hp / Math.max(1, s.maxHp));
+    const silCol = s.bileT > 0 ? '#a3e635' : ((s.incap || hpPct < 0.25) ? '#ef4444' : (hpPct <= 0.60 ? '#eab308' : '#22c55e'));
+    ctx.save();
+    ctx.scale(dir, 1);
+    ctx.strokeStyle = silCol;
+    ctx.fillStyle = silCol;
+    ctx.lineJoin = 'round';
+    ctx.lineCap = 'round';
+    ctx.lineWidth = s.incap ? 3.2 : 2.6;
+    if(s.incap){
+      ctx.globalAlpha = 0.20;
+      ctx.beginPath(); ctx.roundRect(-21, -16, 36, 17, 7); ctx.fill();
+      ctx.globalAlpha = 0.92;
+      ctx.stroke();
+      ctx.beginPath(); ctx.arc(10, -14, 7.5, 0, Math.PI * 2); ctx.stroke();
+    } else {
+      ctx.globalAlpha = 0.16;
+      ctx.beginPath();
+      ctx.roundRect(-9.5, -42, 19, 22, 6);
+      ctx.roundRect(-8.0, -22, 7.0, 22, 3.5);
+      ctx.roundRect(1.0, -22, 7.0, 22, 3.5);
+      ctx.fill();
+      ctx.beginPath(); ctx.arc(1.2, -48.8, 8.2, 0, Math.PI * 2); ctx.fill();
+      ctx.globalAlpha = 0.92;
+      ctx.beginPath();
+      ctx.moveTo(-8.0, 0); ctx.lineTo(-9.5, -38); ctx.quadraticCurveTo(-9.5, -44, -5.5, -44);
+      ctx.arc(1.2, -48.8, 8.2, Math.PI * 0.78, Math.PI * 2.22, false);
+      ctx.quadraticCurveTo(9.5, -44, 9.5, -38); ctx.lineTo(8.0, 0);
+      ctx.lineTo(1.5, 0); ctx.lineTo(0, -16); ctx.lineTo(-1.5, 0); ctx.closePath();
+      ctx.stroke();
+    }
+    ctx.restore();
+  }
   ctx.fillStyle = 'rgba(0,0,0,0.34)';
   ctx.beginPath(); ctx.ellipse(0, 1.5, s.incap ? 19 : 13, s.incap ? 6 : 4.5, 0, 0, Math.PI * 2); ctx.fill();
   ctx.scale(dir, 1);
@@ -1733,18 +1870,17 @@ function drawSurvivorModel(ctx, s, isPreview){
     }
   }
   const spd = s.speedRatio || 0;
-  const conc = s.stillT >= 1.0 && !isPreview;
-  const bob = spd > 0.05 ? -Math.abs(Math.sin(s.walkPhase * Math.PI * 2)) * 2.4 : Math.sin(gameTime * 2.4 + (s.id || 0)) * 0.5;
-  const hipX = conc ? -1.5 : 0;
-  const hipY = -23.5 + bob + (conc ? 2.2 : 0);
-  const leanX = conc ? 3.5 : (1.2 + spd * 2.8);
+  const breath = Math.sin(gameTime * 2.5 + (s.id || 0)) * 0.45;
+  const strideBob = spd > 0.05 ? (Math.cos(s.walkPhase * Math.PI * 4) * 1.15 * clamp(spd, 0, 1.2)) : breath;
+  const hipX = 0;
+  const hipY = -25.6 + strideBob;
+  const leanX = 0.45 + spd * 1.35;
   const shX = hipX + leanX;
-  const shY = hipY - 15.0;
+  const shY = hipY - 15.6 + (spd <= 0.05 ? breath * 0.5 : 0);
   const fBack = calcGaitFoot(s.walkPhase, true, spd, 1.0, 1.0);
   const fFront = calcGaitFoot(s.walkPhase, false, spd, 1.0, 1.0);
-  if(conc){ fBack.x = -6.8; fFront.x = 7.4; }
-  const ikBack = solveIK(hipX - 1.5, hipY + 1, fBack.x, fBack.y - 1.5, 12.6, 12.6, 1);
-  const ikFront = solveIK(hipX + 1.5, hipY + 1, fFront.x, fFront.y - 1.5, 12.6, 12.6, 1);
+  const ikBack = solveIK(hipX - 1.2, hipY + 1.0, fBack.x, fBack.y - 1.4, 11.75, 11.75, 1);
+  const ikFront = solveIK(hipX + 1.2, hipY + 1.0, fFront.x, fFront.y - 1.4, 11.75, 11.75, 1);
   drawTaperedLimb(ctx, hipX - 1.5, hipY + 1, ikBack.x, ikBack.y, 4.7, 3.8, shadeHex(pants.thigh, -18), 'rgba(0,0,0,0.22)', null);
   drawTaperedLimb(ctx, ikBack.x, ikBack.y, ikBack.ex, ikBack.ey, 3.6, 2.9, shadeHex(pants.shin, -18), 'rgba(0,0,0,0.22)', pants.stripes ? shadeHex(pants.stripes, -18) : null);
   if(pants.knee) drawKneepad(ctx, ikBack.x, ikBack.y, Math.atan2(ikBack.ey - ikBack.y, ikBack.ex - ikBack.x) - 1.57, shadeHex(pants.kneeCol, -14));
@@ -1832,7 +1968,20 @@ function drawSurvivorModel(ctx, s, isPreview){
     ctx.fill();
     ctx.strokeStyle = 'rgba(0,0,0,0.25)'; ctx.lineWidth = 0.7; ctx.stroke();
   }
-  if(cfg.top === 'vest'){
+  if(cfg.top === 'medic'){
+    ctx.fillStyle = '#d8dee6';
+    ctx.fillRect(shX - 5.2, shY + 1.0, 10.4, 12.5);
+    ctx.fillStyle = '#dc2626';
+    ctx.fillRect(shX - 1.2, shY + 4.0, 2.4, 6.5);
+    ctx.fillRect(shX - 3.2, shY + 6.0, 6.4, 2.4);
+  }
+  if(cfg.top === 'hazmat'){
+    ctx.fillStyle = '#d4a017';
+    ctx.fillRect(shX - 5.4, shY + 0.5, 10.8, 13.5);
+    ctx.fillStyle = '#202428';
+    ctx.fillRect(shX - 5.4, shY + 10.5, 10.8, 2.2);
+  }
+  if(cfg.top === 'vest' || cfg.top === 'tactical'){
     const vc = '#2c2f2a';
     const strapC = '#20221e';
     ctx.fillStyle = strapC;
@@ -1953,10 +2102,10 @@ function drawCommonZombie(ctx, z){
   const v = Z_VARIANTS[z.variant % Z_VARIANTS.length];
   const dir = z.dir >= 0 ? 1 : -1;
   const spd = z.speedRatio || 0;
-  const bob = spd > 0.04 ? -Math.abs(Math.sin(z.walkPhase * Math.PI * 2)) * 2.2 : Math.sin(gameTime * 1.9 + z.seed) * 0.6;
-  const lurch = z.alert ? (2.6 + Math.sin(z.walkPhase * Math.PI * 2) * 1.1) : 1.0;
-  const hipX = 0, hipY = -23.5 + bob;
-  const shX = hipX + lurch, shY = hipY - 14.8;
+  const bob = spd > 0.04 ? (Math.cos(z.walkPhase * Math.PI * 4) * 1.25 * clamp(spd, 0, 1.2)) : Math.sin(gameTime * 1.9 + z.seed) * 0.5;
+  const lurch = z.alert ? (1.6 + Math.sin(z.walkPhase * Math.PI * 2) * 0.75) : 0.7;
+  const hipX = 0, hipY = -25.4 + bob;
+  const shX = hipX + lurch, shY = hipY - 15.3;
   ctx.save();
   ctx.translate(z.x, z.y);
   ctx.fillStyle = 'rgba(0,0,0,0.32)';
@@ -1964,8 +2113,8 @@ function drawCommonZombie(ctx, z){
   ctx.scale(dir, 1);
   const fBack = calcGaitFoot(z.walkPhase, true, spd, 0.95, 0.95);
   const fFront = calcGaitFoot(z.walkPhase, false, spd, 0.95, 0.95);
-  const ikBack = solveIK(hipX - 1.4, hipY + 1, fBack.x, fBack.y - 1.5, 12.5, 12.5, 1);
-  const ikFront = solveIK(hipX + 1.4, hipY + 1, fFront.x, fFront.y - 1.5, 12.5, 12.5, 1);
+  const ikBack = solveIK(hipX - 1.2, hipY + 1.0, fBack.x, fBack.y - 1.4, 11.75, 11.75, 1);
+  const ikFront = solveIK(hipX + 1.2, hipY + 1.0, fFront.x, fFront.y - 1.4, 11.75, 11.75, 1);
   drawTaperedLimb(ctx, hipX - 1.4, hipY + 1, ikBack.x, ikBack.y, 4.5, 3.6, shadeHex(v.pants, -18), 'rgba(0,0,0,0.22)', null);
   drawTaperedLimb(ctx, ikBack.x, ikBack.y, ikBack.ex, ikBack.ey, 3.5, 2.8, shadeHex(v.pants, -22), 'rgba(0,0,0,0.22)', null);
   drawCombatBoot(ctx, ikBack.ex, ikBack.ey + 1.2, fBack.ang, '#1c1a18', true);
@@ -2474,23 +2623,50 @@ function drawProp(ctx, p){
   }
   ctx.restore();
 }
-function drawGroundItem(ctx, it){
+function drawGroundItem(ctx, it, isSelected){
   if(it.taken) return;
   ctx.save();
   ctx.translate(it.x, it.y);
   ctx.fillStyle = 'rgba(0,0,0,0.32)';
   ctx.beginPath(); ctx.ellipse(0, 3, 14, 5, 0, 0, Math.PI * 2); ctx.fill();
+  const selCol = it.type === 'medkit' ? '#4ade80' : (it.type === 'ammo_pile' ? '#facc15' : '#38bdf8');
+  if(isSelected){
+    const pulse = 0.7 + 0.3 * Math.sin(gameTime * 7.5);
+    ctx.save();
+    ctx.strokeStyle = selCol;
+    ctx.fillStyle = selCol;
+    ctx.globalAlpha = 0.18 * pulse;
+    ctx.beginPath(); ctx.roundRect(-18, -12, 36, 20, 7); ctx.fill();
+    ctx.globalAlpha = 0.92;
+    ctx.lineWidth = 2.0;
+    ctx.stroke();
+    ctx.restore();
+  }
   if(it.type === 'weapon'){
+    ctx.save();
     ctx.scale(0.85, 0.85);
     drawWeaponDetailed(ctx, it.wid, 0);
+    ctx.restore();
   } else if(it.type === 'medkit'){
     ctx.fillStyle = '#e8eaed'; ctx.fillRect(-10, -7, 20, 13);
-    ctx.strokeStyle = '#222'; ctx.lineWidth = 1; ctx.strokeRect(-10, -7, 20, 13);
+    ctx.strokeStyle = isSelected ? selCol : '#222'; ctx.lineWidth = isSelected ? 1.8 : 1; ctx.strokeRect(-10, -7, 20, 13);
     ctx.fillStyle = '#c72424'; ctx.fillRect(-2, -5, 4, 9); ctx.fillRect(-4.5, -2.5, 9, 4);
   } else if(it.type === 'ammo_pile'){
     ctx.fillStyle = '#48543a'; ctx.fillRect(-14, -9, 28, 14);
-    ctx.strokeStyle = '#22281c'; ctx.lineWidth = 1.2; ctx.strokeRect(-14, -9, 28, 14);
+    ctx.strokeStyle = isSelected ? selCol : '#22281c'; ctx.lineWidth = isSelected ? 1.8 : 1.2; ctx.strokeRect(-14, -9, 28, 14);
     ctx.fillStyle = '#d1ae45'; ctx.fillRect(-9, -4, 18, 4);
+  }
+  if(isSelected){
+    const lbl = it.type === 'weapon' ? ((WEAPONS[it.wid] && WEAPONS[it.wid].name) || it.wid) : (it.type === 'medkit' ? 'Botiquín' : 'Munición');
+    ctx.font = '800 10px system-ui, sans-serif';
+    const tw = ctx.measureText(lbl).width + 10;
+    ctx.fillStyle = 'rgba(10,14,20,0.86)';
+    ctx.beginPath(); ctx.roundRect(-tw * 0.5, -24, tw, 15, 5); ctx.fill();
+    ctx.strokeStyle = it.type === 'medkit' ? '#4ade80' : (it.type === 'ammo_pile' ? '#facc15' : '#38bdf8');
+    ctx.lineWidth = 1.1; ctx.stroke();
+    ctx.fillStyle = '#f8fafc';
+    ctx.textAlign = 'center'; ctx.textBaseline = 'middle';
+    ctx.fillText(lbl, 0, -16.5);
   }
   ctx.restore();
 }
@@ -2587,12 +2763,15 @@ function findHiddenSpawn(minDist, maxDist){
   const cw = canvas.width / (window.devicePixelRatio || 1), ch = canvas.height / (window.devicePixelRatio || 1);
   const viewMinX = cam.x - cw * 0.56, viewMaxX = cam.x + cw * 0.56;
   const viewMinY = cam.y - ch * 0.56, viewMaxY = cam.y + ch * 0.56;
-  const liveSq = squad.filter(s => !s.dead);
-  for(let tries = 0; tries < 48; tries++){
+  const liveSq = squad.filter(s => !s.dead && !s.boarded);
+  const leadSq = liveSq.length ? liveSq.reduce((a, b) => a.x > b.x ? a : b, liveSq[0]) : (player || squad[0]);
+  const refX = leadSq ? leadSq.x : 400;
+  const refY = leadSq ? leadSq.y : MAP_H * 0.5;
+  for(let tries = 0; tries < 56; tries++){
     const a = rand(0, Math.PI * 2);
-    const d = rand(minDist || 480, maxDist || 960);
-    const px = clamp(player.x + Math.cos(a) * d, 60, MAP_W - 60);
-    const py = clamp(player.y + Math.sin(a) * d, 60, MAP_H - 60);
+    const d = rand(minDist || 360, maxDist || 720);
+    const px = clamp(refX + Math.cos(a) * d, 60, MAP_W - 60);
+    const py = clamp(refY + Math.sin(a) * d, 60, MAP_H - 60);
     if(px > viewMinX && px < viewMaxX && py > viewMinY && py < viewMaxY) continue;
     const gx = clamp(Math.floor(px / ZCELL), 0, ZGW - 1);
     const gy = clamp(Math.floor(py / ZCELL), 0, ZGH - 1);
@@ -3096,20 +3275,9 @@ const GoogleAuth = {
 
   renderRoomFriends(){
     const bar = document.getElementById('mpFriendsInviteBar');
-    const chips = document.getElementById('mpFriendsInviteChips');
-    if(!bar || !chips) return;
-    const friends = (this.user && Array.isArray(this.user.friends)) ? this.user.friends : [];
-    const show = typeof MP !== 'undefined' && MP.active && MP.isHost() && this.isSignedIn() && friends.length > 0;
-    bar.classList.toggle('show', show);
-    if(!show) return;
-    chips.innerHTML = '';
-    friends.forEach(f => {
-      const b = document.createElement('button');
-      b.className = 'mp-invite-chip';
-      b.innerHTML = '<span class="id">#' + f.playerId + '</span> ' + String(f.nickname || 'Amigo').replace(/</g, '&lt;') + ' · Invitar';
-      b.onclick = () => this.inviteFriendToRoom(f.uid, f.nickname, b);
-      chips.appendChild(b);
-    });
+    if(!bar) return;
+    const show = typeof MP !== 'undefined' && MP.active && MP.isHost() && this.isSignedIn();
+    bar.style.display = show ? 'block' : 'none';
   },
 
   startPresenceHeartbeat(){
@@ -3140,7 +3308,7 @@ const GoogleAuth = {
     const friends = (this.user && Array.isArray(this.user.friends)) ? this.user.friends : [];
     if(!friends.length){
       list.innerHTML = '<div style="font-size:0.74rem;color:#a1a1aa;padding:10px;text-align:center;">Aún no tienes amigos agregados. Escribe su ID arriba para agregarlo.</div>';
-      if(st) st.textContent = 'Tu ID de jugador: #' + (this.user.playerId || '—');
+      if(st) st.textContent = 'Tu ID: #' + (this.user.playerId || '—');
       return;
     }
     if(st) st.textContent = 'Actualizando estado en línea...';
@@ -3278,11 +3446,11 @@ const GoogleAuth = {
     if(!modal || !body || !this.user) return;
     const suggested = this.cleanNick((this.user.name || '').split(/\s+/)[0]) || '';
     body.innerHTML =
-      '<div class="gauth-status"><b>Cuenta nueva detectada.</b> Elige tu apodo permanente para jugar. Una vez guardado en tu cuenta de Google <b>no se podrá cambiar</b>.</div>' +
-      '<div class="gauth-id">Tu ID de jugador: #' + (this.user.playerId || 1) + '</div>' +
+      '<div class="gauth-status"><b>Elige tu nombre</b> para jugar. Solo se elige una vez y queda fijo en tu cuenta.</div>' +
+      '<div class="gauth-id">Tu ID: #' + (this.user.playerId || 1) + '</div>' +
       '<input class="mp-input" id="gauthNewNickInp" type="text" maxlength="14" value="' + suggested.replace(/"/g, '&quot;') + '" placeholder="Tu apodo permanente" autocomplete="off">' +
       '<div id="gauthNickErr" style="font-size:0.68rem;color:#fca5a5;"></div>' +
-      '<button class="bw-btn primary" id="btnGauthConfirmNick">Confirmar apodo para siempre</button>';
+      '<button class="bw-btn primary" id="btnGauthConfirmNick">Guardar nombre</button>';
     document.getElementById('btnGauthConfirmNick').onclick = () => {
       const val = (document.getElementById('gauthNewNickInp') || {}).value || '';
       this.savePermanentNickname(val);
@@ -3749,7 +3917,7 @@ const MP = {
     if(next === 'versus'){
       while(this.slots.length < 8){
         const idx = this.slots.length;
-        this.slots.push({ slot: idx, team: 'infected', name: 'Libre (Infectado)', isHuman: false, cid: null, outfit: null, addr: null });
+        this.slots.push({ slot: idx, team: 'infected', name: 'Libre', isHuman: false, cid: null, outfit: null, addr: null });
       }
     } else {
       // Kick or move infected slots if shrinking to 4
@@ -3780,7 +3948,7 @@ const MP = {
     const targetRange = wantInfected ? this.slots.slice(4, 8) : this.slots.slice(0, 4);
     const dst = targetRange.find(x => !x.isHuman);
     if(!dst) return;
-    const bots = ['Mateo', 'Rosa', 'Carlos'];
+    const bots = ['Diego', 'Mateo', 'Rosa', 'Carlos'];
     dst.isHuman = true;
     dst.name = src.name;
     dst.cid = src.cid;
@@ -3795,7 +3963,7 @@ const MP = {
     src.cid = null;
     src.outfit = null;
     src.addr = null;
-    src.name = fromSlot < 4 ? (bots[fromSlot - 1] || 'Bot') : 'Libre (Infectado)';
+    src.name = fromSlot < 4 ? (bots[fromSlot] || 'Diego') : 'Libre';
     this.broadcastLobby();
     this.renderRoomUI();
   },
@@ -3823,7 +3991,7 @@ const MP = {
     ];
     if(this.roomMode === 'versus'){
       for(let i = 4; i < 8; i++){
-        this.slots.push({ slot: i, team: 'infected', name: 'Libre (Infectado)', isHuman: false, cid: null, outfit: null, addr: null });
+        this.slots.push({ slot: i, team: 'infected', name: 'Libre', isHuman: false, cid: null, outfit: null, addr: null });
       }
     }
     this.peers = {};
@@ -4103,7 +4271,7 @@ const MP = {
         this.initSlotsHost();
         this.startHeartbeat();
         const extra = ips.length > 1 ? (' (otras: ' + ips.slice(1).join(', ') + ')') : '';
-        this.setStatus('Sala lista. Tus amigos solo escriben ' + this.hostIp + extra);
+        this.setStatus('Sala lista • IP: ' + this.hostIp + extra);
         this.renderRoomUI();
         return;
       } catch(e){}
@@ -4649,10 +4817,10 @@ const MP = {
       try { this.peerConns[addr].close(); } catch(e){}
       delete this.peerConns[addr];
     }
-    const bots = ['Tú', 'Mateo', 'Rosa', 'Carlos'];
+    const bots = ['Diego', 'Mateo', 'Rosa', 'Carlos'];
     if(this.slots[slotIdx]){
       this.slots[slotIdx].isHuman = false;
-      this.slots[slotIdx].name = slotIdx >= 4 ? 'Libre (Infectado)' : (bots[slotIdx] || ('Bot ' + slotIdx));
+      this.slots[slotIdx].name = slotIdx >= 4 ? 'Libre' : (bots[slotIdx] || ('Bot ' + slotIdx));
       if(slotIdx >= 4 && this.versusInf[slotIdx]){ const vz = zombies.find(z => z.playerSlot === slotIdx); if(vz) vz.playerSlot = null; delete this.versusInf[slotIdx]; }
       this.slots[slotIdx].cid = null;
       this.slots[slotIdx].outfit = null;
@@ -4660,6 +4828,7 @@ const MP = {
     }
     if(gameMode === 'play' && squad[slotIdx]){
       squad[slotIdx].isHuman = false;
+      squad[slotIdx].isPlayer = false;
       squad[slotIdx].netInput = null;
       squad[slotIdx].name = bots[slotIdx] || ('Bot ' + slotIdx);
     }
@@ -4754,9 +4923,9 @@ const MP = {
     const copyBtn = document.getElementById('btnMpCopyIp');
     const startBtn = document.getElementById('btnMpStart');
     const leaveBtn = document.getElementById('btnMpLeave');
-    const btnCamp = document.getElementById('btnMpModeCamp');
-    const btnHold = document.getElementById('btnMpModeHold');
-    const btnVersus = document.getElementById('btnMpModeVersus');
+    const btnModeCycle = document.getElementById('btnMpModeCycle');
+    const modeCycleLbl = document.getElementById('mpModeCycleLabel');
+    const modeCycleHint = document.getElementById('mpModeCycleHint');
     const btnSwap = document.getElementById('btnMpSwapTeam');
     const isCode = this.transport === 'peerjs' || this.transport === 'firestore_rtc';
     const lbl = this.isHost() ? (isCode ? 'CÓDIGO: ' : 'TU IP: ') : (isCode ? 'SALA: ' : 'IP: ');
@@ -4765,24 +4934,22 @@ const MP = {
     banner.textContent = lbl + val + '  (' + this.humanCount() + '/' + this.maxPlayers() + ')' + passTag;
     copyBtn.textContent = isCode ? 'Copiar código' : 'Copiar IP';
     copyBtn.style.display = this.hostIp && !this.hostIp.startsWith('Sin ') ? '' : 'none';
-    if(btnCamp && btnHold){
-      btnCamp.classList.toggle('active', this.roomMode === 'campaign');
-      btnHold.classList.toggle('active', this.roomMode === 'holdout');
-      if(btnVersus) btnVersus.classList.toggle('active', this.roomMode === 'versus');
-      btnCamp.disabled = !this.isHost();
-      btnHold.disabled = !this.isHost();
-      if(btnVersus) btnVersus.disabled = !this.isHost();
+    if(btnModeCycle && modeCycleLbl){
+      const modeNames = { campaign: '🗺️ MODO: CAMPAÑA', holdout: '♾️ MODO: OLEADAS', versus: '⚔️ MODO: VERSUS 4V4' };
+      modeCycleLbl.textContent = modeNames[this.roomMode] || '🗺️ MODO: CAMPAÑA';
+      btnModeCycle.disabled = !this.isHost();
+      if(modeCycleHint) modeCycleHint.style.display = this.isHost() ? '' : 'none';
     }
     if(btnSwap){
       btnSwap.style.display = this.roomMode === 'versus' ? '' : 'none';
-      btnSwap.textContent = this.mySlot >= 4 ? 'Pasar a Supervivientes' : 'Pasar a Infectados';
+      btnSwap.textContent = this.mySlot >= 4 ? 'Cambiar equipo' : 'Cambiar equipo';
     }
     startBtn.style.display = this.isHost() ? '' : 'none';
-    startBtn.textContent = this.roomMode === 'holdout' ? 'Iniciar Oleadas' : (this.roomMode === 'versus' ? 'Iniciar Versus' : 'Iniciar Campaña');
+    startBtn.textContent = this.roomMode === 'holdout' ? 'Jugar' : (this.roomMode === 'versus' ? 'Jugar' : 'Jugar');
     leaveBtn.textContent = this.isHost() ? 'Cerrar' : 'Salir';
     const roster = document.getElementById('mpRoster');
     const slotsToShow = this.slots.length ? this.slots : [
-      { slot:0, name:'Anfitrión', isHuman:true },
+      { slot:0, name:'Diego', isHuman:false },
       { slot:1, name:'Mateo', isHuman:false },
       { slot:2, name:'Rosa', isHuman:false },
       { slot:3, name:'Carlos', isHuman:false }
@@ -4852,6 +5019,7 @@ const MP = {
             vi.specialDist = typeof m.sd === 'number' ? m.sd : 0.75;
           }
           if(m.mat) vi.wantMaterialize = true;
+          if(m.cp) vi.wantCarPush = true;
         }
         return;
       }
@@ -4921,13 +5089,13 @@ const MP = {
         this.roomPass = m.hasPass ? '****' : '';
         this.renderRoomUI();
         if(gameMode !== 'play'){
-          this.setStatus('Conectado (' + this.humanCount() + '/4). Esperando que el anfitrión inicie...');
+          this.setStatus('Conectado (' + this.humanCount() + '/4). Esperando al anfitrión...');
         }
       } else if(m.t === 'start'){
         clearEndAutoLobby();
         if(typeof m.yourSlot === 'number') this.mySlot = m.yourSlot;
         if(Array.isArray(m.slots)) this.slots = m.slots;
-        if(m.matchMode) this.roomMode = m.matchMode === 'holdout' ? 'holdout' : 'campaign';
+        if(m.matchMode) this.roomMode = (m.matchMode === 'holdout' || m.matchMode === 'versus') ? m.matchMode : 'campaign';
         if(gameMode !== 'play'){
           startCampaign('mp_client', m);
         } else {
@@ -5300,14 +5468,14 @@ function spawnVersusPlayerZombie(slot, forceTank){
       zombies.splice(i, 1);
     }
   }
-  const alive = squad.filter(s => !s.dead);
+  const alive = squad.filter(s => !s.dead && !s.boarded);
   const lead = alive.length ? alive.reduce((a,b) => a.x > b.x ? a : b, alive[0]) : squad[0];
   const baseX = lead ? lead.x : 400;
   const baseY = lead ? lead.y : MAP_H * 0.5;
-  let sx = clamp(baseX + rand(320, 520), 140, MAP_W - 140);
-  let sy = clamp(baseY + rand(-220, 220), 110, MAP_H - 110);
-  const pt = findHiddenSpawn(340, 620);
-  if(pt){ sx = pt.x; sy = pt.y; }
+  let sx = clamp(baseX + rand(240, 460), 120, MAP_W - 120);
+  let sy = clamp(baseY + rand(-220, 220), 100, MAP_H - 100);
+  const pt = findHiddenSpawn(260, 540);
+  if(pt && dist(pt.x, pt.y, baseX, baseY) <= 640){ sx = pt.x; sy = pt.y; }
   const kind = forceTank ? 'tank' : VERSUS_SPECIALS[randInt(0, VERSUS_SPECIALS.length - 1)];
   const z = spawnZombie(kind, sx, sy, true);
   if(!z.netId) z.netId = nextZNetId++;
@@ -5610,6 +5778,28 @@ function updateVersusHost(dt){
     }
     if(z.rockRipT > 0) z.rockRipT = Math.max(0, z.rockRipT - dt);
 
+    const tankCarAction = z.kind === 'tank' && (vi.wantCarPush || (inp.f && z.carPushCd <= 0));
+    if(vi.wantCarPush) vi.wantCarPush = false;
+    if(tankCarAction && z.carPushCd <= 0){
+      let nearC = null, nearCD = 135;
+      for(let ci = 0; ci < mapData.cars.length; ci++){
+        const c = mapData.cars[ci];
+        const cd = dist(z.x, z.y, c.x, c.y);
+        if(cd < nearCD){ nearCD = cd; nearC = c; }
+      }
+      if(nearC){
+        const pa = Math.atan2(nearC.y - z.y, nearC.x - z.x);
+        nearC.ignoreTankT = 2.0;
+        nearC.vx = Math.cos(pa) * 560;
+        nearC.vy = Math.sin(pa) * 560;
+        nearC.angVel = (Math.random() < 0.5 ? -1 : 1) * rand(2.8, 5.4);
+        z.atkAnim = 0.42;
+        z.carPushCd = 0.9;
+        z.atkCd = 0.55;
+        SFX.carHit();
+        cam.shake = Math.max(cam.shake, 11);
+      }
+    }
     if(inp.f && z.atkCd <= 0){
       const reach = z.kind === 'tank' ? 58 : 42;
       const dmg = z.kind === 'tank' ? 24 : 11;
@@ -5673,27 +5863,7 @@ function drawInfectedAimAndFx(ctx){
   // 2. Infected player live aim reticle & survivor highlights
   if(!MP.isLocalInfected() || gameMode !== 'play') return;
   const myZ = zombies.find(z => z.playerSlot === MP.mySlot);
-  // Highlight alive survivors in L4D2 Infected vision colors: Green (>60%), Yellow (25-60%), Red (<25% / incap)
-  for(let i = 0; i < squad.length; i++){
-    const s = squad[i];
-    if(!s || s.dead || s.boarded) continue;
-    const hpPct = s.incap ? 0 : (s.hp / Math.max(1, s.maxHp));
-    const ringCol = (s.incap || hpPct < 0.25) ? 'rgba(239,68,68,0.92)' : (hpPct <= 0.60 ? 'rgba(234,179,8,0.88)' : 'rgba(34,197,94,0.86)');
-    const glowCol = (s.incap || hpPct < 0.25) ? 'rgba(239,68,68,0.20)' : (hpPct <= 0.60 ? 'rgba(234,179,8,0.16)' : 'rgba(34,197,94,0.14)');
-    ctx.save();
-    ctx.fillStyle = glowCol;
-    ctx.beginPath(); ctx.arc(s.x, s.y - 22, 20, 0, Math.PI * 2); ctx.fill();
-    ctx.strokeStyle = s.bileT > 0 ? 'rgba(163,230,53,0.95)' : ringCol;
-    ctx.lineWidth = 2.4;
-    ctx.beginPath(); ctx.arc(s.x, s.y - 22, 18, 0, Math.PI * 2); ctx.stroke();
-    if(s.bileT > 0){
-      ctx.fillStyle = '#bef264';
-      ctx.font = 'bold 9px system-ui, sans-serif';
-      ctx.textAlign = 'center';
-      ctx.fillText('VOMITADO', s.x, s.y - 44);
-    }
-    ctx.restore();
-  }
+  // Silhouette health outline is now rendered directly on the character model in drawSurvivorModel
 
   if(!myZ || myZ.ghost) return;
   const ang = INF_UI.aiming ? INF_UI.aimAng : (MP._lastInfAim || (myZ.dir >= 0 ? 0 : Math.PI));
@@ -5851,6 +6021,17 @@ function updateVersusHudUI(){
     const cd = z.specCd || 0;
     if(btnSpawn) btnSpawn.style.display = 'none';
     if(combatRow) combatRow.style.display = 'flex';
+    const btnCar = document.getElementById('btnInfCarPush');
+    if(btnCar){
+      if(z.kind === 'tank'){
+        const nearCar = mapData.cars.some(c => dist(z.x, z.y, c.x, c.y) < 135);
+        btnCar.style.display = 'flex';
+        btnCar.style.opacity = nearCar ? '1' : '0.42';
+        btnCar.style.boxShadow = nearCar ? '0 0 18px rgba(245,158,11,0.85)' : 'none';
+      } else {
+        btnCar.style.display = 'none';
+      }
+    }
     if(btnSpec){
       btnSpec.classList.toggle('cd', cd > 0.1);
       const ik = INF_ICONS[z.kind] ? z.kind : 'hunter';
@@ -5965,16 +6146,18 @@ function updateGameClient(dt){
       myZ.speedRatio = clamp(mv / Math.max(1, spd * dt), 0, 1.3);
     }
     MP.inpTimer -= dt;
-    if(MP.inpTimer <= 0 || infAtk !== MP.lastSentFiring || MP._wantInfSpecial || MP._wantInfMaterialize){
+    if(MP.inpTimer <= 0 || infAtk !== MP.lastSentFiring || MP._wantInfSpecial || MP._wantInfMaterialize || MP._wantInfCarPush){
       const sp = !!MP._wantInfSpecial;
       const mat = !!MP._wantInfMaterialize;
+      const cp = !!MP._wantInfCarPush;
       const sendAim = sp && typeof MP._specialAim === 'number' ? MP._specialAim : aim;
       const sendDist = sp && typeof MP._specialDist === 'number' ? MP._specialDist : INF_UI.aimDist;
       MP._wantInfSpecial = false;
       MP._wantInfMaterialize = false;
+      MP._wantInfCarPush = false;
       MP.inpTimer = 0.04;
       MP.lastSentFiring = infAtk;
-      MP.sendRaw({ t:'inf_inp', ix: Math.round(ix * 100) / 100, iy: Math.round(iy * 100) / 100, aim: Math.round(sendAim * 100) / 100, sd: Math.round(sendDist * 100) / 100, f: infAtk ? 1 : 0, sp: sp ? 1 : 0, mat: mat ? 1 : 0 });
+      MP.sendRaw({ t:'inf_inp', ix: Math.round(ix * 100) / 100, iy: Math.round(iy * 100) / 100, aim: Math.round(sendAim * 100) / 100, sd: Math.round(sendDist * 100) / 100, f: infAtk ? 1 : 0, sp: sp ? 1 : 0, mat: mat ? 1 : 0, cp: cp ? 1 : 0 });
     }
   } else {
     MP.inpTimer -= dt;
@@ -6018,38 +6201,55 @@ function updateGameClient(dt){
       if(s.speedRatio < 0.06 && !s.incap && !s.pinnedBy) s.stillT = (s.stillT || 0) + dt;
       else s.stillT = 0;
     } else {
-      // Dead-reckoning extrapolation + smooth correction for teammates & bots
-      if(!s.dead && !s.incap){
-        s.x += (s.vx || 0) * dt;
-        s.y += (s.vy || 0) * dt;
-      }
+      // Dead-reckoning extrapolation + smooth exponential correction for teammates & bots
       if(typeof s.tx === 'number'){
+        if(!s.dead && !s.incap){
+          s.tx += (s.vx || 0) * dt;
+          s.ty += (s.vy || 0) * dt;
+        }
         const err = dist(s.x, s.y, s.tx, s.ty);
-        if(err > 130){ s.x = s.tx; s.y = s.ty; }
+        if(err > 140){ s.x = s.tx; s.y = s.ty; }
         else {
-          const k = Math.min(1, dt * 14);
+          const k = 1 - Math.exp(-15 * dt);
           s.x += (s.tx - s.x) * k;
           s.y += (s.ty - s.y) * k;
         }
+      } else if(!s.dead && !s.incap){
+        s.x += (s.vx || 0) * dt;
+        s.y += (s.vy || 0) * dt;
       }
       const mv = dist(s.x, s.y, ox, oy);
       s.walkPhase = (s.walkPhase || 0) + mv * 0.023;
     }
   }
 
+  const expK = 1 - Math.exp(-15 * dt);
+  const softK = 1 - Math.exp(-5.5 * dt);
   for(let i = 0; i < zombies.length; i++){
     const z = zombies[i];
-    const ox = z.x, oy = z.y;
-    z.x += (z.vx || 0) * dt;
-    z.y += (z.vy || 0) * dt;
-    if(typeof z.tx === 'number'){
-      const err = dist(z.x, z.y, z.tx, z.ty);
-      if(err > 150){ z.x = z.tx; z.y = z.ty; }
-      else {
-        const k = Math.min(1, dt * 14);
-        z.x += (z.tx - z.x) * k;
-        z.y += (z.ty - z.y) * k;
+    // Local human Infected: keep client-side prediction & only apply soft reconciliation!
+    if(MP.isLocalInfected() && z.playerSlot === MP.mySlot){
+      if(typeof z.tx === 'number'){
+        const err = dist(z.x, z.y, z.tx, z.ty);
+        if(err > 140 || z.charging || z.pouncing || z.victim){ z.x = z.tx; z.y = z.ty; }
+        else if(err > 22){ z.x += (z.tx - z.x) * softK; z.y += (z.ty - z.y) * softK; }
       }
+      continue;
+    }
+    const ox = z.x, oy = z.y;
+    // Dead-reckoning prediction on target + smooth exponential convergence
+    if(typeof z.tx === 'number'){
+      z.tx += (z.vx || 0) * dt;
+      z.ty += (z.vy || 0) * dt;
+      const err = dist(z.x, z.y, z.tx, z.ty);
+      if(err > 155){ z.x = z.tx; z.y = z.ty; }
+      else {
+        z.x += (z.tx - z.x) * expK;
+        z.y += (z.ty - z.y) * expK;
+      }
+    } else {
+      z.x += (z.vx || 0) * dt;
+      z.y += (z.vy || 0) * dt;
     }
     const mv = dist(z.x, z.y, ox, oy);
     z.walkPhase = (z.walkPhase || 0) + mv * 0.032;
@@ -6148,6 +6348,7 @@ function startCampaign(mode, startPayload){
   director = { state:'calm', timer:9, specTimer:8, comboTimer:25, tankSpawned:false, heliT:3.5, heliX:-450, heliY:430, heliActive:false };
   holdout = { wave: 1, toSpawn: 12, specialsLeft: 1, tankLeft: 0, spawnT: 1.5, breakT: 0, drop: null, dropNoticeT: 0, clientRemaining: 13 };
   const botOutfits = [
+    { gender:'male', hair:'short', hairCol:'#231d19', top:'jacket', topCol:'#3b5249', pants:'jeans', headgear:'cap', skin:'#d4a889' },
     { gender:'male', hair:'short', hairCol:'#1b1917', top:'vest', topCol:'#2b4568', pants:'tactical_black', headgear:'helmet', skin:'#d6ae92' },
     { gender:'female', hair:'ponytail', hairCol:'#261914', top:'jacket', topCol:'#7a3d4c', pants:'striped_knee', headgear:'none', skin:'#dfb9a0' },
     { gender:'male', hair:'messy', hairCol:'#1c1a18', top:'hoodie', topCol:'#46593f', pants:'camo', headgear:'cap', skin:'#c99e80' }
@@ -6155,28 +6356,34 @@ function startCampaign(mode, startPayload){
   const spawns = matchMode === 'holdout'
     ? [[680, 510], [635, 465], [635, 555], [595, 510]]
     : [[145, 510], [115, 455], [115, 565], [85, 510]];
-  const defaultNames = ['Tú', 'Mateo', 'Rosa', 'Carlos'];
+  const defaultNames = ['Diego', 'Mateo', 'Rosa', 'Carlos'];
   if(isMpHost || isMpClient){
-    const mySlot = isMpClient ? MP.mySlot : 0;
+    const mySlot = MP.mySlot;
     const slotDefs = (startPayload && startPayload.slots) ? startPayload.slots : MP.slots;
     squad = [];
     for(let i = 0; i < 4; i++){
-      const sd = slotDefs[i] || { slot:i, name: defaultNames[i], isHuman: i === 0, outfit: null };
-      const isMe = i === mySlot;
-      const outfit = isMe ? cloneObj(wardrobe) : (sd.outfit ? cloneObj(sd.outfit) : (i === 0 ? cloneObj(wardrobe) : botOutfits[(i - 1) % botOutfits.length]));
-      const s = makeSurvivor(i, sd.name || defaultNames[i], isMe, spawns[i][0], spawns[i][1], outfit);
-      s.isHuman = !!sd.isHuman;
+      const sd = slotDefs[i] || { slot:i, name: defaultNames[i], isHuman: false, outfit: null };
+      const isHumanSlot = !!sd.isHuman;
+      const isMe = isHumanSlot && (i === mySlot);
+      const outfit = isMe
+        ? cloneObj(wardrobe)
+        : (isHumanSlot && sd.outfit ? cloneObj(sd.outfit) : cloneObj(botOutfits[i % botOutfits.length]));
+      const sName = isHumanSlot ? (sd.name || defaultNames[i]) : defaultNames[i];
+      const s = makeSurvivor(i, sName, isMe, spawns[i][0], spawns[i][1], outfit);
+      s.isHuman = isHumanSlot;
       s.score = 0;
       squad.push(s);
     }
-    player = squad[mySlot] || squad[0];
+    player = (mySlot >= 0 && mySlot < 4 && squad[mySlot]) ? squad[mySlot] : squad[0];
   } else {
-    player = makeSurvivor(0, 'Tú', true, spawns[0][0], spawns[0][1], cloneObj(wardrobe));
+    const soloName = (typeof GoogleAuth !== 'undefined' && GoogleAuth.isSignedIn() && GoogleAuth.user && GoogleAuth.user.nickname)
+      ? GoogleAuth.user.nickname : 'Diego';
+    player = makeSurvivor(0, soloName, true, spawns[0][0], spawns[0][1], cloneObj(wardrobe));
     squad = [
       player,
-      makeSurvivor(1, 'Mateo', false, spawns[1][0], spawns[1][1], botOutfits[0]),
-      makeSurvivor(2, 'Rosa', false, spawns[2][0], spawns[2][1], botOutfits[1]),
-      makeSurvivor(3, 'Carlos', false, spawns[3][0], spawns[3][1], botOutfits[2])
+      makeSurvivor(1, 'Mateo', false, spawns[1][0], spawns[1][1], cloneObj(botOutfits[1])),
+      makeSurvivor(2, 'Rosa', false, spawns[2][0], spawns[2][1], cloneObj(botOutfits[2])),
+      makeSurvivor(3, 'Carlos', false, spawns[3][0], spawns[3][1], cloneObj(botOutfits[3]))
     ];
   }
   extraction = null;
@@ -6184,7 +6391,8 @@ function startCampaign(mode, startPayload){
   cam.x = player.x; cam.y = player.y; cam.shake = 0;
   const szStart = mapData.safeZone || { x: 7578, y: 435, w: 220, h: 320 };
   const fRef0 = squad.find(x => x.isHuman && !x.dead) || squad.find(x => !x.dead) || player;
-  computeFlow(fRef0.x, fRef0.y, ZGW, ZGH, ZCELL, zNavStatic, zNavCar, zFlow);
+  const liveForFlow = squad.filter(x => !x.dead && !x.boarded);
+  computeFlow(fRef0.x, fRef0.y, ZGW, ZGH, ZCELL, zNavStatic, zNavCar, zFlow, liveForFlow.length ? liveForFlow : null);
   computeFlow(fRef0.x, fRef0.y, BGW, BGH, BCELL, bNavStatic, bNavCar, bFlow);
   computeFlow(szStart.x + szStart.w * 0.5, szStart.y + szStart.h * 0.5, BGW, BGH, BCELL, bNavStatic, bNavCar, safeFlow);
   closeAllModals();
@@ -6285,10 +6493,11 @@ function finishCampaign(won, fromNet){
     titleEl.textContent = matchMode === 'holdout'
       ? ('OLEADAS • RONDA ' + holdout.wave)
       : (won ? '¡EVACUACIÓN COMPLETADA!' : 'EQUIPO CAÍDO');
+    const localWasInf = MP.isLocalInfected();
     const ranked = squad.map((s, idx) => ({
       name: s.name || ('Superviviente ' + (idx + 1)),
       score: Math.round(s.score || 0),
-      isMe: s === player
+      isMe: !localWasInf && !!s.isPlayer
     })).sort((a, b) => b.score - a.score);
     const maxPts = Math.max(100, ranked[0] ? ranked[0].score : 100);
     statsEl.className = 'mp-score-bars';
@@ -7138,7 +7347,7 @@ function updateZombies(dt){
       continue;
     }
     let dirX = 0, dirY = 0;
-    if(canSee || realD < 110){
+    if(canSee){
       const a = Math.atan2(tgt.y - z.y, tgt.x - z.x);
       dirX = Math.cos(a); dirY = Math.sin(a);
     } else {
@@ -7160,6 +7369,28 @@ function updateZombies(dt){
       if(z.kind === 'common') SFX.biteAt(z.x, z.y);
       damageSurvivor(tgt, z.kind === 'common' ? 2 : 11, 0, 0, false);
       spawnBlood(tgt.x, tgt.y, 4, Math.atan2(tgt.y - z.y, tgt.x - z.x), 0.7, false);
+    }
+  }
+  // Soft zombie-to-zombie separation (light physical body presence without blocking hallways)
+  const zLen = zombies.length;
+  for(let i = 0; i < zLen; i++){
+    const a = zombies[i];
+    if(a.ghost || a.victim || a.pouncing || a.charging) continue;
+    for(let j = i + 1; j < zLen; j++){
+      const b = zombies[j];
+      if(b.ghost || b.victim || b.pouncing || b.charging) continue;
+      const dx = b.x - a.x, dy = b.y - a.y;
+      const minD = ((a.rad || 13) + (b.rad || 13)) * 0.62;
+      const d2 = dx * dx + dy * dy;
+      if(d2 < minD * minD){
+        const d = Math.sqrt(d2) || 0.01;
+        const push = Math.min(2.0, (minD - d) * 0.26);
+        const nx = dx / d, ny = dy / d;
+        a.x = clamp(a.x - nx * push, 30, MAP_W - 30);
+        a.y = clamp(a.y - ny * push, 30, MAP_H - 30);
+        b.x = clamp(b.x + nx * push, 30, MAP_W - 30);
+        b.y = clamp(b.y + ny * push, 30, MAP_H - 30);
+      }
     }
   }
 }
@@ -7462,7 +7693,8 @@ function updateGame(dt){
     flowTimer = 0.35;
   const szStart = mapData.safeZone || { x: 7578, y: 435, w: 220, h: 320 };
   const fRef0 = squad.find(x => x.isHuman && !x.dead) || squad.find(x => !x.dead) || player;
-  computeFlow(fRef0.x, fRef0.y, ZGW, ZGH, ZCELL, zNavStatic, zNavCar, zFlow);
+  const liveForFlow = squad.filter(x => !x.dead && !x.boarded);
+  computeFlow(fRef0.x, fRef0.y, ZGW, ZGH, ZCELL, zNavStatic, zNavCar, zFlow, liveForFlow.length ? liveForFlow : null);
   computeFlow(fRef0.x, fRef0.y, BGW, BGH, BCELL, bNavStatic, bNavCar, bFlow);
   computeFlow(szStart.x + szStart.w * 0.5, szStart.y + szStart.h * 0.5, BGW, BGH, BCELL, bNavStatic, bNavCar, safeFlow);
   }
@@ -7705,11 +7937,22 @@ function renderWorld(isEditor){
     }
     ctx.restore();
   }
+  const showItemSel = !isEditor && typeof MP !== 'undefined' && !MP.isLocalInfected() && player && !player.dead && !player.incap;
+  let selGroundItem = null;
+  if(showItemSel){
+    let bestD = 68;
+    for(let i = 0; i < mapData.items.length; i++){
+      const it = mapData.items[i];
+      if(it.taken) continue;
+      const d = dist(player.x, player.y, it.x, it.y);
+      if(d < bestD){ bestD = d; selGroundItem = it; }
+    }
+  }
   for(let i = 0; i < mapData.items.length; i++){
     const it = mapData.items[i];
     if(it.taken || it.x < vMinX || it.x > vMaxX) continue;
-    if(!isEditor && !hasLOS(player.x, player.y - 20, it.x, it.y)) continue;
-    drawGroundItem(ctx, it);
+    if(!isEditor && !MP.isLocalInfected() && !hasLOS(player.x, player.y - 20, it.x, it.y)) continue;
+    drawGroundItem(ctx, it, it === selGroundItem);
   }
   const drawList = [];
   for(let i = 0; i < mapData.colliders.length; i++){
@@ -7992,11 +8235,11 @@ function renderWardrobeUI(){
   const groups = [
     { k:'gender', l:'Género', opts:[{v:'male',l:'Hombre'},{v:'female',l:'Mujer'}] },
     { k:'hair', l:'Peinado', opts:hairs },
-    { k:'hairCol', l:'Color de Cabello', opts:[{v:'#151518',l:'Negro'},{v:'#3d271c',l:'Castaño'},{v:'#6b462c',l:'Café'},{v:'#7a2424',l:'Rojizo'},{v:'#9c7e44',l:'Rubio'}] },
-    { k:'top', l:'Prenda Superior', opts:[{v:'jacket',l:'Chaqueta'},{v:'hoodie',l:'Capucha'},{v:'vest',l:'Chaleco Antibalas'}] },
-    { k:'topCol', l:'Color Prenda', opts:[{v:'#7a3d4c',l:'Vino'},{v:'#2c486b',l:'Azul'},{v:'#46593f',l:'Oliva'},{v:'#8c6c4a',l:'Arena'},{v:'#262a30',l:'Negro'}] },
-    { k:'pants', l:'Pantalón (Ambas Piernas)', opts:[{v:'striped_knee',l:'Rodilleras + Rayas'},{v:'jeans',l:'Jeans Azul'},{v:'cargo_gray',l:'Cargo Gris'},{v:'camo',l:'Camuflaje'},{v:'tactical_black',l:'Táctico Negro'},{v:'sand',l:'Arena'}] },
-    { k:'headgear', l:'Accesorio Cabeza', opts:[{v:'none',l:'Ninguno'},{v:'cap',l:'Gorra'},{v:'bandana',l:'Bandana'},{v:'helmet',l:'Casco Visor'}] }
+    { k:'hairCol', l:'Color de Cabello', opts:[{v:'#151518',l:'Negro'},{v:'#3d271c',l:'Castaño'},{v:'#6b462c',l:'Café'},{v:'#7a2424',l:'Rojizo'},{v:'#9c7e44',l:'Rubio'},{v:'#d4d8df',l:'Plata'},{v:'#2563eb',l:'Azul'},{v:'#b91c1c',l:'Carmesí'}] },
+    { k:'top', l:'Prenda Superior', opts:[{v:'jacket',l:'Chaqueta'},{v:'hoodie',l:'Capucha'},{v:'vest',l:'Chaleco Antibalas'},{v:'tactical',l:'SWAT Táctico'},{v:'medic',l:'Médico'},{v:'hazmat',l:'Traje Hazmat'}] },
+    { k:'topCol', l:'Color Prenda', opts:[{v:'#7a3d4c',l:'Vino'},{v:'#2c486b',l:'Azul'},{v:'#46593f',l:'Oliva'},{v:'#8c6c4a',l:'Arena'},{v:'#262a30',l:'Negro'},{v:'#9e2a2b',l:'Rojo'},{v:'#d4a017',l:'Amarillo'},{v:'#dde2e8',l:'Blanco'},{v:'#5b3a70',l:'Morado'}] },
+    { k:'pants', l:'Pantalón (Ambas Piernas)', opts:[{v:'striped_knee',l:'Rodilleras + Rayas'},{v:'jeans',l:'Jeans Azul'},{v:'cargo_gray',l:'Cargo Gris'},{v:'camo',l:'Camuflaje'},{v:'urban_camo',l:'Camo Urbano'},{v:'tactical_black',l:'Táctico Negro'},{v:'navy_swat',l:'SWAT Azul'},{v:'hazmat_yellow',l:'Hazmat'},{v:'sand',l:'Arena'}] },
+    { k:'headgear', l:'Accesorio Cabeza', opts:[{v:'none',l:'Ninguno'},{v:'cap',l:'Gorra'},{v:'bandana',l:'Bandana'},{v:'helmet',l:'Casco Visor'},{v:'mil_helmet',l:'Casco Militar'},{v:'gasmask',l:'Máscara Gas'},{v:'beret',l:'Boina'},{v:'beanie',l:'Gorro'},{v:'hardhat',l:'Casco Obra'}] }
   ];
   const el = document.getElementById('wardrobeOpts');
   el.innerHTML = groups.map(g => '<div class="opt-group"><div class="opt-label">' + g.l + '</div><div class="chip-row">' +
@@ -8297,13 +8540,24 @@ function bindUI(){
   document.getElementById('mpIpInput').addEventListener('keydown', e => {
     if(e.key === 'Enter'){ e.preventDefault(); MP.joinIp(document.getElementById('mpIpInput').value, document.getElementById('mpPortInput').value); }
   });
-  document.getElementById('btnMpModeCamp').addEventListener('click', () => MP.setRoomMode('campaign'));
-  document.getElementById('btnMpModeHold').addEventListener('click', () => MP.setRoomMode('holdout'));
-  document.getElementById('btnMpModeVersus').addEventListener('click', () => MP.setRoomMode('versus'));
+  document.getElementById('btnMpModeCycle').addEventListener('click', () => {
+    const order = ['campaign', 'holdout', 'versus'];
+    const next = order[(order.indexOf(MP.roomMode) + 1) % order.length];
+    MP.setRoomMode(next);
+  });
   (function bindInfectedButtons(){
     const bSpawn = document.getElementById('btnInfSpawn');
     const bClaw = document.getElementById('btnInfClaw');
     const bSpec = document.getElementById('btnInfSpecial');
+    const bCar = document.getElementById('btnInfCarPush');
+    if(bCar){
+      bCar.addEventListener('pointerdown', e => {
+        e.preventDefault();
+        if(!MP.isLocalInfected()) return;
+        if(MP.isHost() && MP.versusInf[MP.mySlot]) MP.versusInf[MP.mySlot].wantCarPush = true;
+        else MP._wantInfCarPush = true;
+      });
+    }
     if(bSpawn){
       bSpawn.addEventListener('pointerdown', e => {
         e.preventDefault();
